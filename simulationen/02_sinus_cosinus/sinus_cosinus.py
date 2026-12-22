@@ -58,7 +58,7 @@ SPECS = {
         ("d", r"$d$", -3, 3, 0.1, 0),
     ],
     "Physik": [
-        ("A", r"$A$ / m", 0, 0.5, 0.01, 0.2),
+        ("A", r"$\hat{s}$ / m", 0, 0.5, 0.01, 0.2),
         ("f", r"$f$ / Hz", 0.2, 3, 0.05, 0.5),
         ("phi", r"$\varphi_0$ / rad", -np.pi, np.pi, None, 0),
     ],
@@ -237,13 +237,13 @@ class Simulation:
             amp, center = A, 0
             ax.set_xlabel(r"$t$ / s", fontsize=12)
             ax.set_ylabel(r"$s$ / m", fontsize=12)
-            self.formula.set_text(r"$s_{\mathrm{sin}}(t)=A\,\sin\,\left(\omega\,t+\varphi_0\right)$"
-                                  r"     $s_{\mathrm{cos}}(t)=A\,\cos\,\left(\omega\,t+\varphi_0\right)$")
+            self.formula.set_text(r"$s_{\mathrm{sin}}(t)=\hat{s}\,\sin\,\left(\omega\,t+\varphi_0\right)$"
+                                  r"     $s_{\mathrm{cos}}(t)=\hat{s}\,\cos\,\left(\omega\,t+\varphi_0\right)$")
             ax.xaxis.set_major_locator(MultipleLocator(1))
             ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: de(x)))
             ax.set_ylim(-.68, .68)
             info = [
-                (r"Amplitude $A$", f"{de(A,3)} m"),
+                (r"Amplitude $\hat{s}$", f"{de(A,3)} m"),
                 (r"Frequenz $f$", f"{de(f,3)} Hz"),
                 (r"Periodendauer $T=1/f$", f"{de(period,3)} s"),
                 (r"Kreisfrequenz $\omega=2\,\pi\,f$", f"{de(omega,3)} rad/s"),
@@ -274,7 +274,7 @@ class Simulation:
                 ax.annotate("", (peak,center+amp), (peak,center),
                             arrowprops=dict(arrowstyle="<->", lw=1.5, color=color))
                 ax.text(peak + .012*(x[-1]-x[0]), center+amp/2,
-                        r"$|a|$" if self.mode=="Mathematik" else r"$A$",
+                        r"$|a|$" if self.mode=="Mathematik" else r"$\hat{s}$",
                         color=color, va="center", fontsize=11)
             if peak+period <= x[-1]:
                 y = center-amp - .045*(ax.get_ylim()[1]-ax.get_ylim()[0])
