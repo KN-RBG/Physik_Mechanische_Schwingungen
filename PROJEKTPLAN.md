@@ -5,7 +5,7 @@ Abgestimmt auf Unterrichtsskript Kapitel 4, Kursstufe JG1/JG2.
 | Nr. | Simulation | Inhalt | Status |
 |---|---|---|---|
 | 01 | Federschwerependel – Grundlagen | Unbelastete Feder, Ruhelage, Auslenkung, Einzelkräfte, Rückstellkraft und lineares Kraftgesetz. Zeitdiagramm und Kraft-Auslenkungs-Diagramm. | Python freigegeben, HTML verfügbar; HTML-Praxistest offen |
-| 02 | Sinus- und Cosinusfunktionen | Bogenmaß, Parameter, Amplitude, Phase, Frequenz und Periodendauer. Vorhandene Simulation überarbeiten. | Python-Prototyp verfügbar; Praxistest offen |
+| 02 | Sinus- und Cosinusfunktionen | Bogenmaß, Parameter, Amplitude, Phase, Frequenz und Periodendauer. Vorhandene Simulation überarbeiten. | Python freigegeben, HTML verfügbar; HTML-Praxistest offen |
 | 03 | Zeigerdiagramm | Kreisbewegung, Projektion auf die Schwingungsachse, Phasenwinkel. Vorhandene Simulation erweitern. | geplant |
 | 04 | Bewegungsgleichungen harmonischer Schwingungen | Zusammenhang s(t), v(t), a(t); Tangenten und Phasenverschiebungen. | geplant |
 | 05 | Periodendauer und Richtgröße | Einfluss von Masse, Richtgröße und Amplitude; geeignete Linearisierungen. | geplant |
@@ -19,4 +19,4 @@ Die schwingende Flüssigkeitssäule und das schwingende Reagenzglas entfallen. F
 
 ## Standards und Ablauf
 
-Python-Prototyp → Praxistest → HTML-Version → Portal (HTML-, Python- und QR-Links) sowie zentrales Handbuch (PDF/LaTeX) ergänzen. Dezimalkomma, kursiv gesetzte Größen und normale Einheiten, mathematische Indizes, direkte Eingabefelder und Schieberegler. Auslenkungen nach oben bzw. rechts positiv. Diagramme entsprechend der Bewegung aufbauen. CSV-Export nur bei Bedarf. Virtuelle Experimente bleiben zurückgestellt.
+Python-Prototyp → Praxistest → HTML-Version → Portal (HTML-, Python- und QR-Links) sowie zentrales Handbuch (PDF/LaTeX) ergänzen. Dezimalkomma, kursiv gesetzte Größen und normale Einheiten, mathematische Indizes, kleine TeX-Abstände zwischen Faktoren, direkte Eingabefelder und Schieberegler. Auslenkungen nach oben bzw. rechts positiv. Diagramme entsprechend der Bewegung aufbauen. CSV-Export nur bei Bedarf. Virtuelle Experimente bleiben zurückgestellt.
