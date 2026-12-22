@@ -1,3 +1,17 @@
 # 04 – Bewegungsgleichungen harmonischer Schwingungen
 
-Geplant. Zusammenhang s(t), v(t), a(t); Tangenten und Phasenverschiebungen.
+## Python-Prototyp (Praxistest offen)
+[Python-Datei](bewegungsgleichungen.py)
+
+`pip install numpy matplotlib`  
+`python bewegungsgleichungen.py`
+
+- Ideale horizontale harmonische Schwingung, Auslenkung von der Ruhelage sowie optional Geschwindigkeits- und Beschleunigungsvektoren (getrennt skaliert).
+- Synchrone Zeitdiagramme für s(t), v(t) und a(t), jeweils mit physikalischen Einheiten.
+- Schieberegler und direkte Eingaben für Amplitude, Frequenz, Anfangsphase und Zeit; Zeitmarke auch per Klick ins Diagramm.
+- Tangenten und Steigungsdreiecke zu s(t) und v(t), aktueller Wert der jeweiligen Ableitung.
+- Optionaler Phasenvergleich durch markierte Maxima.
+- Zwei Perioden; Frequenzänderung erhält die durchlaufene Phase. Animation mit Start/Pause, Anfang, Reset und einstellbarem Wiedergabetempo.
+- Render- und Logiktest mit Agg erfolgreich; interaktiver Praxistest offen.
+
+HTML-Version und Portalaktualisierung folgen nach Freigabe.
