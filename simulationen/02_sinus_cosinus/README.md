@@ -1,6 +1,6 @@
 # 02 – Sinus- und Cosinusfunktionen
 
-## Python-Prototyp (Praxistest offen)
+## Python-Version (freigegeben)
 
 [Python-Datei herunterladen](sinus_cosinus.py)
 
@@ -11,6 +11,12 @@
 - Physik: Auslenkung über der Zeit, Amplitude, Frequenz, Periodendauer, Kreisfrequenz und Anfangsphase.
 - Beide Ansichten lassen sich unabhängig einstellen; Schieberegler und direkte Eingaben (Dezimalkomma, auch π bzw. pi/2).
 - Amplituden- und Periodenmarkierungen optional, soweit sichtbar.
-- Python-Agg-Render- und Logiktest erfolgreich; interaktiver Test auf dem Zielgerät noch offen.
+- Python-Agg-Render- und Logiktest erfolgreich; Python-Fassung freigegeben.
 
-HTML-Version und Portalaktualisierung folgen nach Freigabe.
+## HTML-Version
+
+[Browser-Simulation öffnen](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/02_sinus_cosinus/simulation.html)
+
+[Bestehender Portal-Link (QR-Code unverändert)](https://kn-rbg.github.io/Physik_Simulationen/simulationen/sinusfunktion/index.html)
+
+JavaScript-Syntax und Eingabelogik getestet; visueller Browser-Praxistest offen. TeX-Abstände zwischen Faktoren und feste Abstände zur Periodenbeschriftung in beiden Versionen.
