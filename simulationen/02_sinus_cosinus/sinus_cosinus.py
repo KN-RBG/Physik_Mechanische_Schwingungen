@@ -44,9 +44,9 @@ def pi_label(x, _pos):
     sign = "-" if n < 0 else ""
     n = abs(n)
     if n % 2 == 0:
-        coeff = "" if n == 2 else str(n//2)
+        coeff = "" if n == 2 else str(n//2) + r"\,"
         return rf"${sign}{coeff}\pi$"
-    coeff = "" if n == 1 else str(n)
+    coeff = "" if n == 1 else str(n) + r"\,"
     return rf"${sign}\frac{{{coeff}\pi}}{{2}}$"
 
 # Parameter: Schlüssel, Beschriftung, Minimum, Maximum, Schritt, Standard
@@ -210,16 +210,16 @@ class Simulation:
             amp, center = abs(a), d
             ax.set_xlabel(r"$x$ / rad", fontsize=12)
             ax.set_ylabel(r"$f(x)$", fontsize=12)
-            self.formula.set_text(r"$f_{\mathrm{sin}}(x)=a\sin\!\left[b(x-c)\right]+d$"
-                                  r"     $f_{\mathrm{cos}}(x)=a\cos\!\left[b(x-c)\right]+d$")
+            self.formula.set_text(r"$f_{\mathrm{sin}}(x)=a\,\sin\,\left[b\,\left(x-c\right)\right]+d$"
+                                  r"     $f_{\mathrm{cos}}(x)=a\,\cos\,\left[b\,\left(x-c\right)\right]+d$")
             ax.xaxis.set_major_locator(MultipleLocator(np.pi/2))
             ax.xaxis.set_major_formatter(FuncFormatter(pi_label))
-            ylim = max(3.5, abs(d)+amp+0.65)
+            ylim = max(3.5, (abs(d)+amp)/0.75 + 0.2)
             ax.set_ylim(-ylim, ylim)
             period_text = f"{de(period,3)} rad" if amp else "nicht definiert"
             info = [
                 (r"Amplitude $|a|$", de(amp)),
-                (r"Periode $2\pi/b$", period_text),
+                (r"Periode $2\,\pi/b$", period_text),
                 (r"Verschiebung $c$", f"{de(c,3)} rad"),
                 (r"Mittellinie $d$", de(d)),
             ]
@@ -237,19 +237,19 @@ class Simulation:
             amp, center = A, 0
             ax.set_xlabel(r"$t$ / s", fontsize=12)
             ax.set_ylabel(r"$s$ / m", fontsize=12)
-            self.formula.set_text(r"$s_{\mathrm{sin}}(t)=A\sin(\omega t+\varphi_0)$"
-                                  r"     $s_{\mathrm{cos}}(t)=A\cos(\omega t+\varphi_0)$")
+            self.formula.set_text(r"$s_{\mathrm{sin}}(t)=A\,\sin\,\left(\omega\,t+\varphi_0\right)$"
+                                  r"     $s_{\mathrm{cos}}(t)=A\,\cos\,\left(\omega\,t+\varphi_0\right)$")
             ax.xaxis.set_major_locator(MultipleLocator(1))
             ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: de(x)))
-            ax.set_ylim(-.62, .62)
+            ax.set_ylim(-.68, .68)
             info = [
                 (r"Amplitude $A$", f"{de(A,3)} m"),
                 (r"Frequenz $f$", f"{de(f,3)} Hz"),
                 (r"Periodendauer $T=1/f$", f"{de(period,3)} s"),
-                (r"Kreisfrequenz $\omega=2\pi f$", f"{de(omega,3)} rad/s"),
+                (r"Kreisfrequenz $\omega=2\,\pi\,f$", f"{de(omega,3)} rad/s"),
                 (r"Anfangsphase $\varphi_0$", f"{de(phi,3)} rad = {de(np.degrees(phi),1)}°"),
             ]
-            explanation = "Die Frequenz bestimmt, wie\nschnell die Schwingung verläuft.\nDie Anfangsphase legt den\nStartpunkt der Schwingung fest.\nZusammenhang: φ₀ = −bc."
+            explanation = "Die Frequenz bestimmt, wie\nschnell die Schwingung verläuft.\nDie Anfangsphase legt den\nStartpunkt der Schwingung fest.\nZusammenhang: $\\varphi_0=-b\\,c$."
             first_peak = ((np.pi/2 if self.curves["Sinus"] else 0)-phi)/omega
         ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: de(x)))
         ax.set_xlim(x[0], x[-1])
@@ -280,8 +280,10 @@ class Simulation:
                 y = center-amp - .045*(ax.get_ylim()[1]-ax.get_ylim()[0])
                 ax.annotate("", (peak+period,y), (peak,y),
                             arrowprops=dict(arrowstyle="<->", lw=1.4, color=color))
-                ax.text(peak+period/2, y, r"$T$" if self.mode=="Physik" else r"$2\pi/b$",
-                        color=color, ha="center", va="top", fontsize=11)
+                ax.annotate(r"$T$" if self.mode=="Physik" else r"$2\,\pi/b$",
+                            xy=(peak+period/2, y), xytext=(0, -7),
+                            textcoords="offset points", color=color,
+                            ha="center", va="top", fontsize=11)
                 ax.axvline(peak, color=color, alpha=.28, ls="--", lw=.8)
                 ax.axvline(peak+period, color=color, alpha=.28, ls="--", lw=.8)
         right.text(.06,.94,"Aktuelle Größen", transform=right.transAxes,
