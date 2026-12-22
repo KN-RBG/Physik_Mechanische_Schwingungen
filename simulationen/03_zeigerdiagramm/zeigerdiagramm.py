@@ -63,7 +63,7 @@ class Zeigerdiagramm:
         self.fig.canvas.manager.set_window_title("03 – Zeigerdiagramm")
         self.fig.text(.045,.963,"03 – Zeigerdiagramm und harmonische Schwingung",
                       fontsize=19,weight="bold",color=DARK)
-        self.fig.text(.045,.913,r"$s(t)=A\,\sin\,\left(\omega\,t+\varphi_0\right)$"
+        self.fig.text(.045,.913,r"$s(t)=\hat{s}\,\sin\,\left(\omega\,t+\varphi_0\right)$"
                       r"     $\varphi=\omega\,t+\varphi_0$"
                       r"     $\omega=2\,\pi\,f$",
                       fontsize=16,color=DARK)
@@ -77,7 +77,7 @@ class Zeigerdiagramm:
         self.fig.text(.67,.239,"Aktuelle Größen",fontsize=12,weight="bold",color=DARK)
         self.info=self.fig.text(.67,.213,"",fontsize=10.5,color=DARK,va="top",linespacing=1.32)
         self.sliders={};self.fields={}
-        specs=[("A",r"$A$ / m",.05,.5,.005,.35),("f",r"$f$ / Hz",.2,2,.05,.5),
+        specs=[("A",r"$\hat{s}$ / m",.05,.5,.005,.35),("f",r"$f$ / Hz",.2,2,.05,.5),
                ("phi0",r"$\varphi_0$ / rad",-np.pi,np.pi,None,0),
                ("t",r"$t$ / s",0,2/self.p["f"],None,0)]
         for i,(k,label,low,high,step,init) in enumerate(specs):
@@ -222,7 +222,7 @@ class Zeigerdiagramm:
         c.add_patch(Circle((0,0),A,fill=False,color=RED,lw=1.8,zorder=3))
         c.add_patch(FancyArrowPatch((0,0),(x,s),arrowstyle="-|>",mutation_scale=17,shrinkA=0,shrinkB=0,color=RED,lw=2.3,zorder=6))
         c.plot([x],[s],"o",color=RED,ms=5,zorder=7)
-        c.text(.55*x-.038*np.sin(phi),.55*s+.038*np.cos(phi),r"$A$",color=RED,fontsize=11,ha="center",va="center",zorder=8)
+        c.text(.55*x-.038*np.sin(phi),.55*s+.038*np.cos(phi),r"$\hat{s}$",color=RED,fontsize=11,ha="center",va="center",zorder=8)
         ang=(np.degrees(phi)%360) if phi>=0 else -(abs(np.degrees(phi))%360)
         ar=.47*A
         if abs(ang)>1e-6:
