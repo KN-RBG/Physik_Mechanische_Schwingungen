@@ -1,0 +1,94 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Federschwerependel – Grundlagen | Physik Kursstufe</title><style>
+
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1600px;margin:1rem auto;display:grid;grid-template-columns:288px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.85rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}button,select,input{font:inherit;color:#19344b}button,select{border:1px solid #afc2d0;border-radius:5px;padding:.4rem .6rem;width:100%;background:#eef5fa;cursor:pointer}select{background:white}button:hover{background:#dcebf4}button.primary{background:#186a9c;color:white;border-color:#186a9c}.control{margin:.5rem 0}.row{display:flex;align-items:center;justify-content:space-between;gap:.45rem}.row label{font-size:.92rem}input[type=range]{width:100%;accent-color:#1765a3;display:block;margin:.25rem 0}input[type=text]{width:5.1rem;text-align:right;padding:.25rem;border:1px solid #afc2d0;border-radius:4px;background:white;font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:#1765a3}.radio{display:flex;align-items:flex-start;gap:.4rem;margin:.3rem 0;font-size:.92rem}.radio input{flex-shrink:0;margin:.26em 0 0}.column{display:grid;gap:.8rem;min-width:0}h2{font-size:1.08rem;margin:0 0 .55rem}svg{width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:#253946;font-size:13px}svg .tiny{font-size:11px}svg .tick{font-size:11px}.chart{touch-action:none;user-select:none;cursor:crosshair;max-height:300px}sub{font-size:.72em;vertical-align:-.28em;line-height:0}sup{font-size:.72em;line-height:0}.note{font-size:.85rem;color:#506579;margin:.5rem 0 0}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.5rem 0}.warning{display:none}[hidden]{display:none!important}.desc{font-size:.82rem;margin:0;color:#506579}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.8rem;align-items:start}.circuit-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.circuit-grid h3{font-size:.95rem;text-align:center;margin:0 0 .2rem}.plot-key{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .8rem;font-size:.85rem}.plot-key span{white-space:nowrap}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}td{padding:.32rem .15rem;border-bottom:1px solid #e1e7eb}td:last-child{text-align:right;white-space:nowrap}.formula{font-size:1.05rem;margin:.6rem 0;color:#246da3;line-height:1.85}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.18;margin:0 .14em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .17em .1em}.frac>span+span{padding:.1em .17em 0}.sqrt{display:inline-flex;align-items:center;vertical-align:middle}.sqrt>.root{font-size:2.3em;line-height:1}.sqrt>.radicand{border-top:1px solid currentColor;padding:.1em .2em .04em 0;white-space:nowrap}.compare{font-weight:600;color:#253946;margin:.8rem 0 .45rem}aside{max-height:calc(100vh - 100px);overflow:auto;position:sticky;top:.5rem}@media(max-width:1120px){main{grid-template-columns:250px minmax(0,1fr)}.workspace{grid-template-columns:1fr}.circuit-grid{max-width:620px;margin:auto}}@media(max-width:650px){main{grid-template-columns:1fr;padding:0 .6rem}.warning{display:block}aside{max-height:none;position:static}.circuit-grid{gap:.15rem}.formula{font-size:.95rem}}
+
+.workspace{grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr)}.chart{max-height:none}.schematic{max-height:210px}.phasor{max-height:230px}.plot-key{margin:.25rem 0}.axis-note{font-size:.8rem;color:#506579;margin:.25rem 0}.formula{color:#253946}.math{font-style:italic}.scale-label{font-size:.9rem}.workspace .column section{min-width:0} @media(max-width:1050px){.workspace{grid-template-columns:1fr}.schematic,.phasor{max-height:220px}.chart{max-height:350px}}
+.formula{font-size:.98rem}.schematic{max-height:170px}.phasor{max-height:190px}.plot-key{gap:.15rem .65rem}td{padding:.22rem .15rem}.chart{max-height:255px}
+
+.schematic{max-height:230px}.phasor{max-height:175px}.plot-key span{white-space:nowrap}#stopfreq{margin-top:.4rem} .chart{max-height:255px}
+
+.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr)}.schematic{max-height:340px}.chart{max-height:340px}.plot-key{gap:.5rem 1rem}.formula{font-size:1.04rem}.desc{margin:0}.workspace .column section{min-width:0}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr}}
+</style></head>
+<body><header><a href="https://kn-rbg.github.io/Physik_Simulationen/">← Physik-Simulationen</a><h1>Federschwerependel – Grundlagen</h1></header>
+<main><aside class="panel"><h2>Einstellungen</h2>
+<fieldset><legend>Messung und Wiedergabe</legend><div class="buttons"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button></div><div id="time-control"></div><label>Wiedergabegeschwindigkeit<select id="speed"><option value=".1">0,1 ×</option><option value=".25">0,25 ×</option><option value=".5">0,5 ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option></select></label></fieldset>
+<fieldset><legend>Darstellung</legend><label class="radio"><input type="checkbox" id="individual" checked> Einzelkräfte</label><label class="radio"><input type="checkbox" id="resultant" checked> Resultierende Kraft</label><label class="radio"><input type="checkbox" id="show"> Kraftgesetz einblenden</label></fieldset>
+<fieldset><legend>Versuchsparameter</legend><div id="params"></div><p class="note">Amplitude höchstens bis zur unbelasteten Federlänge.</p></fieldset><button id="reset">Zurücksetzen</button><p class="note warning">Für die Untersuchung wird ein PC oder Laptop empfohlen.</p></aside>
+<div class="workspace"><div class="column">
+<section class="panel"><h2>Federschwerependel</h2><svg id="circuit" class="schematic" viewBox="0 0 450 310" role="img" aria-label="Unbelastete Feder, Ruhelage und Bewegung mit Kraftpfeilen"></svg><p class="axis-note">Kraftpfeile: gemeinsamer Maßstab, seitlich versetzt.</p></section>
+<section class="panel"><h2>Momentanwerte</h2><table><tbody id="values"></tbody></table><div id="formulas"></div><p class="note">Ideale, masselose Feder ohne Dämpfung. Die Amplitude ist so begrenzt, dass die Feder nicht gestaucht wird.</p></section></div>
+<div class="column"><section class="panel"><h2>Auslenkung im Zeitverlauf</h2><svg id="timeplot" class="chart" viewBox="0 0 610 230" role="img" aria-label="Zeit-Auslenkungs-Diagramm"></svg><p class="axis-note">Zeitmarke durch Klicken oder Ziehen einstellen.</p></section>
+<section class="panel"><h2>Rückstellkraft und Auslenkung</h2><svg id="forceplot" class="chart" viewBox="0 0 610 230" role="img" aria-label="Kraft-Auslenkungs-Diagramm"></svg></section></div></div></main>
+<script>
+"use strict";
+const BLUE="#246da3",RED="#ba3b42",GREEN="#21815e",ORANGE="#b97536",PURPLE="#805ca4",INK="#253946",GREY="#7a8791",GRID="#dce3e8",G=9.81,L0=.30;
+const DEFAULT={m:.25,D:12,A:8,N:2,t:0};
+const params=[["m","<i>m</i>","kg","Masse",.10,.60,.01,2],["D","<i>D</i>","N/m","Federhärte",5,30,.5,1],["A","<i>ŝ</i>","cm","Amplitude",0,15,.1,1],["N","<i>N</i>","","Anzahl der Perioden",1,4,1,0]];
+const $=id=>document.getElementById(id);let p={...DEFAULT},playing=false,last=0,raf=null,drag=false;const controls={};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function fmt(x,d=2){return x.toFixed(d).replace(".",",")}
+function num(x,d=2){if(Math.abs(x)<1e-10)return "0";return x.toFixed(d).replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"").replace(".",",")}
+function ampMax(p){return Math.min(15,Math.floor(1000*p.m*G/p.D+1e-10)/10)}
+function omega(p){return Math.sqrt(p.D/p.m)}
+function period(p){return 2*Math.PI/omega(p)}
+function model(p,t){const w=omega(p),A=p.A/100,s=A*Math.cos(w*t),v=-A*w*Math.sin(w*t),a=-w*w*s,extension=p.m*G/p.D-s,Fg=-p.m*G,Ff=p.D*extension;return {s,v,a,extension,L:L0+extension,Fg,Ff,Fr:Fg+Ff,omega:w,T:period(p),f:1/period(p)}}
+const coords=(x)=>Number(x.toFixed(3));
+function ln(x1,y1,x2,y2,c=INK,w=2,dash=""){return '<line x1="'+coords(x1)+'" y1="'+coords(y1)+'" x2="'+coords(x2)+'" y2="'+coords(y2)+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round"/>'}
+function txt(x,y,s,c=INK,anchor="middle",size=13,extra=""){return '<text x="'+coords(x)+'" y="'+coords(y)+'" text-anchor="'+anchor+'" style="fill:'+c+';font-size:'+size+'px" '+extra+'>'+s+'</text>'}
+function circle(x,y,r,fill,stroke="none",w=1){return '<circle cx="'+coords(x)+'" cy="'+coords(y)+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+function rect(x,y,w,h,fill,stroke){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'}
+function arrow(x1,y1,x2,y2,c,w=2.5){let a=Math.atan2(y2-y1,x2-x1),len=Math.min(9,Math.hypot(x2-x1,y2-y1)*.65),half=len*4/9;return ln(x1,y1,x2,y2,c,w)+'<polygon fill="'+c+'" points="'+[x2,y2,x2-len*Math.cos(a)+half*Math.sin(a),y2-len*Math.sin(a)-half*Math.cos(a),x2-len*Math.cos(a)-half*Math.sin(a),y2-len*Math.sin(a)+half*Math.cos(a)].map(coords).join(",")+'"/>'}
+function path(points,c,w=2,dash="",opacity=1){return '<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+opacity+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' stroke-linejoin="round" stroke-linecap="round" points="'+points.map(q=>q.map(coords).join(",")).join(" ")+'"/>'}
+const mi=s=>'<tspan font-style="italic">'+s+'</tspan>', sub=s=>'<tspan baseline-shift="sub" font-size="9">'+s+'</tspan>';
+
+
+function spring(x,y0,y1,c=INK){const lead=Math.min(8,(y1-y0)*.12);return ln(x,y0,x,y0+lead,c,1.4)+path(Array.from({length:421},(_,i)=>{const u=i/420;return [x+7*Math.sin(2*Math.PI*14*u)*Math.sin(Math.PI*u)**.25,y0+lead+(y1-y0-2*lead)*u]}),c,1.4)+ln(x,y1-lead,x,y1,c,1.4)}
+function schematic(p,m,individual,resultant){const top=42,eq=L0+p.m*G/p.D,maxlen=eq+p.A/100,scl=178/Math.max(maxlen,.42),yeq=top+eq*scl+12,y=top+m.L*scl+12;let s="";
+for(const [x,lab] of [[47,"unbelastet"],[147,"Ruhelage"],[250,"Bewegung"]]){s+=txt(x,15,lab,GREY,"middle",11)+ln(x-36,top,x+36,top,INK,2);for(let k=0;k<7;k++)s+=ln(x-33+k*10,top,x-25+k*10,top-8,GREY,.9)}
+s+=spring(47,top,top+L0*scl,GREY)+spring(147,top,yeq-12,GREY)+spring(250,top,y-12);
+s+=ln(104,yeq,435,yeq,BLUE,.9,"5 4")+txt(107,yeq+15,"NN",BLUE,"start",10);
+s+=rect(125,yeq-12,44,24,"#e3e9ee",GREY)+rect(228,y-12,44,24,"#68a38b",INK);
+s+=arrow(250,285,250,265,PURPLE,1.5)+txt(250,302,mi("s")+" > 0 nach oben",PURPLE,"middle",11);
+if(Math.abs(m.s)>1e-7)s+=arrow(294,yeq,294,y,PURPLE,1.8)+txt(300,(yeq+y)/2+4,mi("s"),PURPLE,"start",12);else s+=txt(295,yeq-7,mi("s")+" = 0",PURPLE,"middle",11);
+const fs=46/Math.max(p.m*G+p.D*p.A/100,.01);
+function force(x,key,lab,c){const v=m[key],yy=y-fs*v;let z=Math.abs(v)>1e-9?arrow(x,y,x,yy,c,2.4):circle(x,y,3,c);return z+txt(x,yy+(v>=0?-7:15),mi("F")+sub(lab),c,"middle",11)}
+if(individual)s+=force(340,"Fg","G",RED)+force(378,"Ff","F",BLUE);if(resultant)s+=force(420,"Fr","res",GREEN);return s}
+const plot={x:65,y:13,w:515,h:174};
+function niceStep(span,n=5){let x=span/n,base=10**Math.floor(Math.log10(x));return [1,2,2.5,5,10].find(v=>v*base>=x-1e-12)*base}
+function linearTicks(lo,hi,n){let step=niceStep(hi-lo,n),a=[];for(let i=Math.ceil(lo/step-1e-10);i<=Math.floor(hi/step+1e-10);i++)a.push(i*step);return a}
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',sqrt=a=>'<span class="sqrt"><span class="root">√</span><span class="radicand">'+a+'</span></span>';
+
+function axes(lo,hi,low,high,xlabel,ylabel){const {x,y,w,h}=plot,X=v=>x+w*(v-lo)/(hi-lo),Y=v=>y+h*(high-v)/(high-low);let s="";
+for(const v of linearTicks(lo,hi,7))s+=ln(X(v),y,X(v),y+h,GRID,.8)+txt(X(v),y+h+16,num(v),INK,"middle",11);
+for(const v of linearTicks(low,high,5))s+=ln(x,Y(v),x+w,Y(v),GRID,.8)+txt(x-8,Y(v)+4,num(v),INK,"end",11);
+s+=ln(x,y,x,y+h,INK,1)+ln(x,y+h,x+w,y+h,INK,1)+ln(x,Y(0),x+w,Y(0),GREY,.8)+txt(x+w/2,222,xlabel)+txt(15,y+h/2,ylabel,INK,"middle",13,'transform="rotate(-90 15 '+(y+h/2)+')"');return {s,X,Y}}
+
+function timeplot(p,m){const end=p.N*m.T,amp=Math.max(p.A,1),{s,X,Y}=axes(0,end,-1.25*amp,1.25*amp,mi("t")+" / s",mi("s")+" / cm"),n=Math.max(2,Math.ceil(650*p.t/end)),tt=Array.from({length:n+1},(_,i)=>p.t*i/n);
+return s+ln(X(0),Y(p.A),X(end),Y(p.A),PURPLE,1,"2 4")+ln(X(0),Y(-p.A),X(end),Y(-p.A),PURPLE,1,"2 4")+ln(X(p.t),plot.y,X(p.t),plot.y+plot.h,GREY,1,"2 4")+path(tt.map(t=>[X(t),Y(model(p,t).s*100)]),PURPLE,2.5)+circle(X(p.t),Y(m.s*100),4.5,PURPLE)}
+function forceplot(p,m,show){const amp=Math.max(p.A,1),lim=1.35*amp,fmax=1.35*p.D*amp/100,{s,X,Y}=axes(-lim,lim,-fmax,fmax,mi("s")+" / cm",mi("F")+sub("res")+" / N");let out=s+ln(X(0),plot.y,X(0),plot.y+plot.h,GREY,1);
+if(show)out+=ln(X(-lim),Y(fmax),X(lim),Y(-fmax),GREY,1.4,"6 4")+txt(plot.x+plot.w-8,plot.y+14,mi("F")+sub("res")+" = −"+mi("D")+" "+mi("s"),GREEN,"end",12);
+const min=p.t>=m.T/2?-p.A:m.s*100;return out+ln(X(min),Y(-p.D*min/100),X(p.A),Y(-p.D*p.A/100),GREEN,2.5)+ln(X(m.s*100),Y(0),X(m.s*100),Y(m.Fr),GREY,1,"2 4")+ln(X(0),Y(m.Fr),X(m.s*100),Y(m.Fr),GREY,1,"2 4")+circle(X(m.s*100),Y(m.Fr),4.5,GREEN)}
+function rows(m,show){const vals=[["<i>s</i>",num(m.s*100)+" cm",PURPLE],["<i>F</i><sub>G</sub>",num(m.Fg)+" N",RED],["<i>F</i><sub>F</sub>",num(m.Ff)+" N",BLUE],["<i>F</i><sub>res</sub>",num(m.Fr)+" N",GREEN],["<i>T</i>",num(m.T,3)+" s",INK],["<i>f</i>",num(m.f,3)+" Hz",INK],["<i>ω</i>",num(m.omega,3)+" rad/s",INK]];
+return [vals.map(([a,b,c])=>'<tr style="color:'+c+'"><td>'+a+'</td><td>'+b+'</td></tr>').join(""),show?'<p class="formula"><i>F</i><sub>res</sub> = <i>F</i><sub>F</sub> + <i>F</i><sub>G</sub> = −<i>D</i> <i>s</i></p>':""]}
+function end(){return p.N*period(p)}
+function stop(){playing=false;if(raf!==null){cancelAnimationFrame(raf);raf=null}$("play").textContent="Start"}
+function sync(key){const c=controls[key],v=key==="t"?p.t:p[key];if(key==="t")c.range.max=end();if(key==="A"){c.max=ampMax(p);c.range.max=c.max}c.range.value=v;c.field.value=fmt(v,c.digits)}
+function syncAll(){Object.keys(controls).forEach(sync)}
+function setTime(t){p.t=clamp(t,0,end());sync("t");render()}
+function change(key,value,fromRange){stop();const c=controls[key];if(!Number.isFinite(value)){sync(key);return}if(key==="t"){setTime(value);return}if(fromRange||key==="N")value=Math.round(value/c.step)*c.step;value=clamp(value,c.min,c.max);if(p[key]!==value){p[key]=value;p.t=0}p.A=Math.min(p.A,ampMax(p));syncAll();render()}
+function control(parent,key,lab,unit,desc,min,max,step,digits){const div=document.createElement("div");div.className="control";div.innerHTML='<p class="desc">'+desc+'</p><div class="row"><label for="'+key+'-field">'+lab+(unit?" / "+unit:"")+'</label><input id="'+key+'-field" type="text" inputmode="decimal" aria-label="'+desc+'"></div><input id="'+key+'-range" type="range" min="'+min+'" max="'+max+'" step="'+(key==="t"?"any":step)+'" aria-label="'+desc+'">';$(parent).append(div);
+ const field=$(key+"-field"),range=$(key+"-range");controls[key]={field,range,min,max,step,digits};range.addEventListener("input",()=>change(key,Number(range.value),true));function confirm(){const s=field.value.trim().replace(",",".");if(s!==""&&Number.isFinite(Number(s))){const n=Number(s),old=key==="t"?p.t:p[key];if(Math.abs(old-n)>10**(-digits)/2)change(key,n,false);else sync(key)}else sync(key)}
+ field.addEventListener("change",confirm);field.addEventListener("keydown",e=>{if(e.key==="Enter"){confirm();field.blur()}});sync(key)}
+function step(now){if(!playing)return;const dt=Math.min(.25,(now-last)/1000);last=now;setTime(p.t+dt*Number($("speed").value));if(p.t>=end())stop();else raf=requestAnimationFrame(step)}
+function svgX(e,el){const pt=el.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(el.getScreenCTM().inverse()).x}
+
+
+function render(){const m=model(p,p.t),show=$("show").checked;$("circuit").innerHTML=schematic(p,m,$("individual").checked,$("resultant").checked);$("timeplot").innerHTML=timeplot(p,m);$("forceplot").innerHTML=forceplot(p,m,show);const [table,f]=rows(m,show);$("values").innerHTML=table;$("formulas").innerHTML=f}
+function reset(){stop();p={...DEFAULT};for(const id of ["individual","resultant"])$(id).checked=true;$("show").checked=false;$("speed").value="1";syncAll();render()}
+function init(){control("time-control","t","<i>t</i>","s","Zeit",0,end(),.001,3);params.forEach(q=>control("params",...q));
+$("play").addEventListener("click",()=>{if(playing){stop();return}if(p.t>=end())setTime(0);playing=true;last=performance.now();$("play").textContent="Pause";raf=requestAnimationFrame(step)});
+$("rewind").addEventListener("click",()=>{stop();setTime(0)});$("reset").addEventListener("click",reset);for(const id of ["show","individual","resultant"])$(id).addEventListener("change",render);
+const t=$("timeplot"),pick=e=>setTime(clamp((svgX(e,t)-plot.x)/plot.w,0,1)*end());t.addEventListener("pointerdown",e=>{stop();drag=true;t.setPointerCapture(e.pointerId);pick(e)});t.addEventListener("pointermove",e=>{if(drag)pick(e)});for(const ev of ["pointerup","pointercancel","lostpointercapture"])t.addEventListener(ev,()=>drag=false);render()}
+init();
+</script></body></html>

@@ -1,6 +1,8 @@
 # 01 – Federschwerependel: Grundlagen
 
-Python-Prototyp zur Erprobung, HTML folgt nach Freigabe.
+Python freigegeben, HTML verfügbar; HTML-Praxistest offen.
+
+[HTML-Version starten](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/01_federschwerependel/simulation.html).
 
 [Python-Datei herunterladen](federschwerependel.py). Start: `python federschwerependel.py`; benötigt Python 3, NumPy, Matplotlib, Pillow und Tkinter. Selbsttest: `python federschwerependel.py --test`.
 

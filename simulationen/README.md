@@ -2,7 +2,7 @@
 
 | Nr. | Thema | Python | HTML |
 |---|---|---|---|
-| 01 | [Federschwerependel – Grundlagen](01_federschwerependel/README.md) | [Prototyp](01_federschwerependel/federschwerependel.py); Praxistest offen | ausstehend |
+| 01 | [Federschwerependel – Grundlagen](01_federschwerependel/README.md) | freigegeben | [verfügbar](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/01_federschwerependel/simulation.html); Praxistest offen |
 | 02 | [Sinus- und Cosinusfunktionen](02_sinus_cosinus/README.md) | geplant | ausstehend |
 | 03 | [Zeigerdiagramm](03_zeigerdiagramm/README.md) | geplant | ausstehend |
 | 04 | [Bewegungsgleichungen harmonischer Schwingungen](04_bewegungsgleichungen/README.md) | geplant | ausstehend |
