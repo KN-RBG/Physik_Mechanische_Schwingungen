@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 01 | [Federschwerependel – Grundlagen](01_federschwerependel/README.md) | freigegeben | [verfügbar](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/01_federschwerependel/simulation.html); Praxistest offen |
 | 02 | [Sinus- und Cosinusfunktionen](02_sinus_cosinus/README.md) | [freigegeben](02_sinus_cosinus/sinus_cosinus.py) | [verfügbar](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/02_sinus_cosinus/simulation.html); Praxistest offen |
-| 03 | [Zeigerdiagramm](03_zeigerdiagramm/README.md) | geplant | ausstehend |
+| 03 | [Zeigerdiagramm](03_zeigerdiagramm/README.md) | [Prototyp](03_zeigerdiagramm/zeigerdiagramm.py); Praxistest offen | ausstehend |
 | 04 | [Bewegungsgleichungen harmonischer Schwingungen](04_bewegungsgleichungen/README.md) | geplant | ausstehend |
 | 05 | [Periodendauer und Richtgröße](05_periodendauer_richtgroesse/README.md) | geplant | ausstehend |
 | 06 | [Fadenpendel](06_fadenpendel/README.md) | geplant | ausstehend |
