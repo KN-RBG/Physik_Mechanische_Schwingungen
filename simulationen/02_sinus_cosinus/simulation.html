@@ -54,7 +54,7 @@
 const $=id=>document.getElementById(id), P=Math.PI, BLUE="#1759a7", ORANGE="#c06a15", INK="#253946", MUTED="#536477", GRID="#dce4ec";
 const spec={
  math:[["a","<i>a</i>","Amplitude / Spiegelung",-3,3,.1,1],["b","<i>b</i>","Horizontale Skalierung",.1,4,.1,1],["c","<i>c</i>","Horizontale Verschiebung",-2*P,2*P,"any",0],["d","<i>d</i>","Vertikale Verschiebung",-3,3,.1,0]],
- phys:[["A","<i>A</i> / m","Amplitude",0,.5,.01,.2],["f","<i>f</i> / Hz","Frequenz",.2,3,.05,.5],["phi","<i>φ</i><sub>0</sub> / rad","Anfangsphase",-P,P,"any",0]]
+ phys:[["A","<i>ŝ</i> / m","Amplitude",0,.5,.01,.2],["f","<i>f</i> / Hz","Frequenz",.2,3,.05,.5],["phi","<i>φ</i><sub>0</sub> / rad","Anfangsphase",-P,P,"any",0]]
 };
 const defaults=m=>Object.fromEntries(spec[m].map(q=>[q[0],q[6]]));
 const state={math:defaults("math"),phys:defaults("phys")};
@@ -99,8 +99,8 @@ function render(){
    for(let n=-4;n<=4;n++)xticks.push([n*P/2,piTick(n)]);
  }else{
    const {A,f,phi}=p,w=2*P*f;lo=0;hi=6;center=0;amp=A;T=1/f;bound=.68;phase=t=>w*t+phi;firstPeak=((sin?P/2:0)-phi)/w;
-   formulas='<span class="sin"><i>s</i><sub>sin</sub>(<i>t</i>) = <i>A</i>&thinsp;sin&thinsp;(<i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub>)</span><span class="cos"><i>s</i><sub>cos</sub>(<i>t</i>) = <i>A</i>&thinsp;cos&thinsp;(<i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub>)</span>';
-   info=[["Amplitude <i>A</i>",de(A)+" m"],["Frequenz <i>f</i>",de(f)+" Hz"],["Periodendauer <i>T</i> = 1/<i>f</i>",de(T)+" s"],["Kreisfrequenz <i>ω</i> = 2&thinsp;π&thinsp;<i>f</i>",de(w)+" rad/s"],["Anfangsphase <i>φ</i><sub>0</sub>",de(phi)+" rad = "+de(phi*180/P,1)+"°"]];
+   formulas='<span class="sin"><i>s</i><sub>sin</sub>(<i>t</i>) = <i>ŝ</i>&thinsp;sin&thinsp;(<i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub>)</span><span class="cos"><i>s</i><sub>cos</sub>(<i>t</i>) = <i>ŝ</i>&thinsp;cos&thinsp;(<i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub>)</span>';
+   info=[["Amplitude <i>ŝ</i>",de(A)+" m"],["Frequenz <i>f</i>",de(f)+" Hz"],["Periodendauer <i>T</i> = 1/<i>f</i>",de(T)+" s"],["Kreisfrequenz <i>ω</i> = 2&thinsp;π&thinsp;<i>f</i>",de(w)+" rad/s"],["Anfangsphase <i>φ</i><sub>0</sub>",de(phi)+" rad = "+de(phi*180/P,1)+"°"]];
    explain='<p>Die Frequenz bestimmt, wie schnell die Schwingung verläuft. Die Anfangsphase legt den Startpunkt fest.</p><p>Zusammenhang: <i>φ</i><sub>0</sub> = −<i>b</i>&thinsp;<i>c</i>.</p>';
    for(let t=0;t<=6;t++)xticks.push([t,String(t)]);
  }
@@ -116,7 +116,7 @@ function render(){
  if(marks&&(sin||cos)&&amp>0){
    const c=sin?BLUE:ORANGE,peak=firstPeak+Math.ceil((lo-firstPeak)/T)*T;
    out+=ln(x,Y(center),x+w,Y(center),MUTED,.8,"6 4")+ln(x,Y(center+amp),x+w,Y(center+amp),MUTED,.8,"2 4")+ln(x,Y(center-amp),x+w,Y(center-amp),MUTED,.8,"2 4");
-   if(peak<=hi){const right=X(peak)+13<x+w-15;out+=arr(X(peak),Y(center),X(peak),Y(center+amp),c)+txt(X(peak)+(right?12:-12),Y(center+amp/2)+4,math?"|a|":"A",c,right?"start":"end","marker")}
+   if(peak<=hi){const right=X(peak)+13<x+w-15;out+=arr(X(peak),Y(center),X(peak),Y(center+amp),c)+txt(X(peak)+(right?12:-12),Y(center+amp/2)+4,math?"|a|":"ŝ",c,right?"start":"end","marker")}
    if(peak+T<=hi+1e-10){const py=Y(center-amp)+15;
       out+=ln(X(peak),y,X(peak),y+h,c,.8,"4 5")+ln(X(peak+T),y,X(peak+T),y+h,c,.8,"4 5")+arr(X(peak),py,X(peak+T),py,c)+txt((X(peak)+X(peak+T))/2,py+20,math?"2 π/b":"T",c,"middle","marker")}
  }
