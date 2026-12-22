@@ -12,7 +12,7 @@
 <header><a href="https://kn-rbg.github.io/Physik_Simulationen/">← Physik-Simulationen</a><h1>03 – Zeigerdiagramm und harmonische Schwingung</h1></header>
 <main>
 <section class="panel">
-<div class="formulas"><span><i>s</i>(<i>t</i>) = <i>A</i>&thinsp;sin&thinsp;(<i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub>)</span><span><i>φ</i> = <i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub></span><span><i>ω</i> = 2&thinsp;π&thinsp;<i>f</i></span></div>
+<div class="formulas"><span><i>s</i>(<i>t</i>) = <i>ŝ</i>&thinsp;sin&thinsp;(<i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub>)</span><span><i>φ</i> = <i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub></span><span><i>ω</i> = 2&thinsp;π&thinsp;<i>f</i></span></div>
 <div class="diagram"><svg id="plot" viewBox="0 0 1200 425" role="img" aria-label="Rotierender Zeiger und harmonische Schwingung mit gleichem vertikalem Maßstab"></svg></div>
 <p class="hint warning">Für die Untersuchung wird ein PC oder Laptop empfohlen. Auf kleinen Bildschirmen lässt sich das Diagramm horizontal verschieben.</p>
 </section>
@@ -36,7 +36,7 @@ const defaults={A:.35,f:.5,phi0:0,t:0};
 let p={...defaults},playing=false,last=0,raf=null;
 const controls={};
 const end=()=>2/p.f;
-const specs=[["A","<i>A</i> / m","Amplitude",.05,.5,.005],["f","<i>f</i> / Hz","Frequenz",.2,2,.05],["phi0","<i>φ</i><sub>0</sub> / rad","Anfangsphase",-P,P,"any"],["t","<i>t</i> / s","Zeit",0,end(),"any"]];
+const specs=[["A","<i>ŝ</i> / m","Amplitude",.05,.5,.005],["f","<i>f</i> / Hz","Frequenz",.2,2,.05],["phi0","<i>φ</i><sub>0</sub> / rad","Anfangsphase",-P,P,"any"],["t","<i>t</i> / s","Zeit",0,end(),"any"]];
 function de(v,d=3){if(Math.abs(v)<.5*10**(-d))v=0;return Number(v.toFixed(d)).toString().replace(".",",")}
 function parse(s){const t=s.trim().replaceAll(" ","").replaceAll(",",".").replaceAll("π","pi").toLowerCase();if(!t)return NaN;if(t.includes("pi")){const m=t.match(/^([+-]?)([0-9]*(?:\.[0-9]+)?)\*?pi(?:\/([0-9]+(?:\.[0-9]+)?))?$/);if(!m||Number(m[3]||1)===0)return NaN;return(m[1]==="-"?-1:1)*Number(m[2]||1)*P/Number(m[3]||1)}return Number(t)}
 function model(t){const w=2*P*p.f,phi=w*t+p.phi0;return{w,T:1/p.f,phi,x:p.A*Math.cos(phi),s:p.A*Math.sin(phi)}}
@@ -86,7 +86,7 @@ function render(){
    out+=txt(Xc((ar+.043)*Math.cos(angle/2)),Y((ar+.043)*Math.sin(angle/2))+4,"φ",INK,"middle","math")
  }
  if($("projection").checked){out+=ln(Xc(m.x),Y(m.s),X(p.t),Y(m.s),BLUE,1.05,"3 4",.8)+ln(Xc(m.x),Y(m.s),center,Y(m.s),BLUE,1.4,"6 4")+ln(center,cy,center,Y(m.s),BLUE,2.7)+circle(center,Y(m.s),3.7,BLUE)}
- out+=arrow(center,cy,Xc(m.x),Y(m.s),RED,2.6)+circle(Xc(m.x),Y(m.s),3.4,RED)+txt(Xc(.55*m.x-.038*Math.sin(m.phi)),Y(.55*m.s+.038*Math.cos(m.phi))+4,"A",RED,"middle","math");
+ out+=arrow(center,cy,Xc(m.x),Y(m.s),RED,2.6)+circle(Xc(m.x),Y(m.s),3.4,RED)+txt(Xc(.55*m.x-.038*Math.sin(m.phi)),Y(.55*m.s+.038*Math.cos(m.phi))+4,"ŝ",RED,"middle","math");
  function sineTrace(tMax,opacity,lw){const n=Math.max(2,Math.ceil(750*tMax/end()));return poly(Array.from({length:n+1},(_,i)=>{const t=i*tMax/n;return[X(t),Y(model(t).s)]}),BLUE,lw,opacity)}
  if($("full").checked)out+=sineTrace(end(),.27,1.5);
  out+=sineTrace(p.t,1,2.6)+ln(X(p.t),cy,X(p.t),Y(m.s),MUTED,1.2,"2 4")+circle(X(p.t),Y(m.s),4,RED);
