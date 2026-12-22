@@ -190,7 +190,7 @@ class Simulation:
         s,v,a=model(A,f,phi0,t)
         maxima=(A,A*w,A*w*w)
         self.motion(s,v,a,maxima)
-        ts=np.linspace(0,duration,1200);ys=model(A,f,phi0,ts)
+        ts=np.linspace(0,t,max(2,int(1200*t/duration)+1));ys=model(A,f,phi0,ts)
         tick_times=np.arange(9)*T/4
         phi_peaks=[np.pi/2,0,3*np.pi/2]
         pmax=[((z-phi0)%(2*np.pi))/w for z in phi_peaks]
@@ -213,10 +213,11 @@ class Simulation:
                 for j,tp in enumerate(pmax):
                     for k in (0,1):
                         pos=tp+k*T
-                        if pos<=duration:
+                        if pos<=t+1e-10:
                             ax.axvline(pos,color=COLORS[j],alpha=.3,ls=":",lw=1)
-                ax.plot([pmax[i]],[mx],marker="o",mfc="white",mec=col,ms=6)
-                ax.text(pmax[i],1.29*mx,rf"${name}_{{\max}}$",ha="left" if pmax[i]<.04*T else "center",va="center",fontsize=9,color=col)
+                if pmax[i]<=t+1e-10:
+                    ax.plot([pmax[i]],[mx],marker="o",mfc="white",mec=col,ms=6)
+                    ax.text(pmax[i],1.29*mx,rf"${name}_{{\max}}$",ha="left" if pmax[i]<.04*T else "center",va="center",fontsize=9,color=col)
             if self.show_tangent and i<2:
                 slope=(v,a)[i]
                 # Rechtwinkliges Dreieck liegt an der Tangente; Schrittweite begrenzt
