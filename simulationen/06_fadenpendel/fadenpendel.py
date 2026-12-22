@@ -9,6 +9,7 @@ Ideales mathematisches Pendel. Positive Auslenkung als Bogenlänge s = l φ
 nach rechts, φ im Bogenmaß. Exakte DGL φ'' = −g/l sin φ; die Lösung wird
 mit RK4 über eine vollständige Periode berechnet und periodisch interpoliert.
 Die Periodendauer folgt aus dem vollständigen elliptischen Integral (AGM).
+Winkelamplitude 0° bis 15°; kein separates Näherungsmodell.
 """
 from __future__ import annotations
 import math
@@ -103,7 +104,7 @@ G=9.81
 NAVY="#193c58"; BLUE="#1759a7"; GREEN="#16805d"; RED="#b6383d"; PURPLE="#805ca4"
 INK="#253946"; MUTED="#536477"; GRID="#dce4ec"; BG="#f2f6f9"; WHITE="#ffffff"; BORDER="#d4dfe8"
 SUPERS=str.maketrans("-+0123456789","⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹")
-LIMITS={"length":(.2,2.,.01),"mass":(.1,.6,.01),"theta":(0.,85.,1.),"tempo":(.1,2.,.05)}
+LIMITS={"length":(.2,2.,.01),"mass":(.1,.6,.01),"theta":(0.,15.,1.),"tempo":(.1,2.,.05)}
 
 def fmt(x,digits=3,scientific=True):
     x=float(x)
@@ -133,7 +134,7 @@ def parse(v):
 class Params:
     length:float=1.
     mass:float=.25
-    theta:float=45. # maximaler Winkel in Grad
+    theta:float=10. # maximale Winkelauslenkung in Grad
     def __post_init__(self):
         for k in ("length","mass","theta"):
             lo,hi,_=LIMITS[k];v=getattr(self,k)
@@ -183,8 +184,6 @@ class Exact:
         return {"phi":phi,"phidot":phidot,"s":s,"v":v,"a":-G*np.sin(phi),
                 "force":force,"radial_g":p.mass*G*np.cos(phi),
                 "tension":p.mass*(G*np.cos(phi)+p.length*phidot**2),
-                "s_h":p.amplitude*np.cos(p.omega0*t),
-                "phi_h":p.phi0*np.cos(p.omega0*t),
                 "Ekin":.5*p.mass*v*v,"Epot":p.mass*G*p.length*(1-np.cos(phi))}
     def force(self,s):
         return -self.p.mass*G*np.sin(np.asarray(s)/self.p.length)
@@ -221,7 +220,7 @@ class App:
         self.status=tk.StringVar(value="Start bei maximaler positiver Auslenkung, ruhend. Parameteränderung beginnt einen neuen Versuch.")
         self.run_label=tk.StringVar(value="Start");self.watch_value=tk.StringVar(value="0,000 s")
         self.watch_n=tk.StringVar(value="5");self.meas_value=tk.StringVar(value="—")
-        self.compare=tk.BooleanVar(value=True);self.forces=tk.BooleanVar(value=True)
+        self.forces=tk.BooleanVar(value=True)
         self.tension=tk.BooleanVar(value=False);self.theory=tk.BooleanVar(value=True)
         self.window=tk.StringVar(value="10")
         self.now_label=tk.StringVar();self.theory_label=tk.StringVar()
@@ -232,7 +231,7 @@ class App:
         self.style()
         header=tk.Frame(root,bg="#f5f7fa",padx=12,pady=8);header.grid(row=0,column=0,sticky="ew")
         tk.Label(header,text="06 – Fadenpendel",font=(UI_FONT,19,"bold"),bg="#f5f7fa",fg="#203248",anchor="w").pack(fill="x")
-        tk.Label(header,text="Kursstufe JG1/JG2 · Mathematisches Pendel und Kleinwinkelnäherung",font=(UI_FONT,10),bg="#f5f7fa",fg="#536477",anchor="w").pack(fill="x")
+        tk.Label(header,text="Kursstufe JG1/JG2 · Mathematisches Pendel · maximale Winkelauslenkung 15°",font=(UI_FONT,10),bg="#f5f7fa",fg="#536477",anchor="w").pack(fill="x")
         body=ttk.Frame(root,padding=(7,5));body.grid(row=1,column=0,sticky="nsew")
         body.columnconfigure(0,weight=4,minsize=360);body.columnconfigure(1,weight=6,minsize=485);body.rowconfigure(0,weight=1)
         left=ttk.Frame(body);left.grid(row=0,column=0,sticky="nsew",padx=(0,5));left.columnconfigure(0,weight=1);left.rowconfigure(0,weight=1)
@@ -261,10 +260,8 @@ class App:
         self.check_forces.grid(row=0,column=0,sticky="w",padx=(0,5))
         self.check_tension=ttk.Checkbutton(checks,text="Fadenspannung separat",variable=self.tension,command=self.draw,style="Card.TCheckbutton")
         self.check_tension.grid(row=0,column=1,sticky="w")
-        self.check_compare=ttk.Checkbutton(checks,text="Kleinwinkelnäherung",variable=self.compare,command=self.draw,style="Card.TCheckbutton")
-        self.check_compare.grid(row=1,column=0,sticky="w")
         self.check_theory=ttk.Checkbutton(checks,text="Theorie anzeigen",variable=self.theory,command=self.draw,style="Card.TCheckbutton")
-        self.check_theory.grid(row=1,column=1,sticky="w")
+        self.check_theory.grid(row=1,column=0,sticky="w")
         rfig=ttk.LabelFrame(right,text="Zeitverlauf und Rückstellkraft",padding=3);rfig.grid(row=0,column=0,sticky="nsew");rfig.columnconfigure(0,weight=1);rfig.rowconfigure(0,weight=1)
         self.fig_r=Figure(figsize=(7.1,4.4),dpi=100,facecolor=WHITE)
         self.ax_t=self.fig_r.add_subplot(211);self.ax_f=self.fig_r.add_subplot(212)
@@ -353,7 +350,7 @@ class App:
         self.run_label.set("Start");self.status.set("Zurück auf Anfang; Stoppuhr auf null.")
         self.draw();self.update_watch()
     def reset(self):
-        self.params=DEFAULT;self.model=Exact(DEFAULT);self.tempo=1.;self.compare.set(True)
+        self.params=DEFAULT;self.model=Exact(DEFAULT);self.tempo=1.
         self.forces.set(True);self.tension.set(False);self.theory.set(True);self.window.set("10");self.watch_n.set("5")
         self.sync_controls();self.rewind();self.status.set("Alle Startwerte wiederhergestellt.")
     def watch_start(self):
@@ -380,32 +377,29 @@ class App:
         states=self.model.state(ts)
         # Rebuild axes only after changed parameters, display options, or time-window length.
         # This keeps the animation smooth even on slower classroom PCs.
-        key=(p,self.compare.get(),end)
+        key=(p,end)
         ax=self.ax_t
         if key!=self._chart_key:
             ax.clear();axes_style(ax);ax.set_title("Auslenkung im Zeitverlauf",loc="left",fontweight="bold",fontsize=12,color=INK,pad=4)
             ylim=max(1.,p.amplitude*100*1.16);ax.set(ylim=(-ylim,ylim),xlabel=r"$t$ / s",ylabel=r"$s$ / cm");ax.xaxis.labelpad=1
-            self.time_line,=ax.plot([],[],color=BLUE,lw=2,label="Exakte DGL")
-            self.time_approx,=ax.plot([],[],color=PURPLE,lw=1.6,ls="--",label="Kleinwinkelnäherung" if self.compare.get() else "_nolegend_")
+            self.time_line,=ax.plot([],[],color=BLUE,lw=2,label="Fadenpendel")
             self.time_point,=ax.plot([],[],"o",color=BLUE,ms=5);ax.legend(loc="upper right",fontsize=9,framealpha=.95)
             axf=self.ax_f;axf.clear();axes_style(axf);axf.set_title("Tangentiale Rückstellkraft",loc="left",fontweight="bold",fontsize=12,color=INK,pad=4)
-            span=max(p.amplitude,p.length*math.radians(15));ss=np.linspace(-span,span,301)
+            span=p.length*math.radians(LIMITS["theta"][1]);ss=np.linspace(-span,span,301)
             # Entire constitutive curve, not a time diagram. Marker is instantaneous.
             axf.plot(ss*100,self.model.force(ss),color=GREEN,lw=2,label=r"$F_\mathrm{rück}=-m\,g\,\sin(s/l)$")
-            if self.compare.get():axf.plot(ss*100,-p.D*ss,color=PURPLE,ls="--",lw=1.5,label=r"$F_\mathrm{rück}\approx -m\,g\,s/l$")
             self.force_point,=axf.plot([],[],"o",color=GREEN,ms=6);axf.set(xlabel=r"$s$ / cm",ylabel=r"$F_\mathrm{rück}$ / N",xlim=(-span*105,span*105));axf.xaxis.labelpad=1
             fmax=max(.05,p.D*span*1.15);axf.set_ylim(-fmax,fmax);axf.legend(loc="upper right",fontsize=9,framealpha=.95)
             self._chart_key=key
         if ax.get_xlim()!=(start,stop):ax.set_xlim(start,stop)
         self.time_line.set_data(ts,states["s"]*100)
-        self.time_approx.set_data(ts,states["s_h"]*100) if self.compare.get() else self.time_approx.set_data([],[])
         self.time_point.set_data([self.t],[float(m["s"])*100])
         self.force_point.set_data([float(m["s"])*100],[float(m["force"])])
         self.now_label.set(rf"$t$ = {fmt(self.t,2,False)} s   $\varphi$ = {fmt(math.degrees(phi),1,False)}°   $s$ = {fmt(float(m['s'])*100,1,False)} cm   $\hat s$ = {fmt(p.amplitude*100,1,False)} cm")
         if self.theory.get():
-            err=100*(p.period/p.period0-1)
-            self.theory_label.set(rf"$T_\mathrm{{exakt}}$ = {fmt(p.period,4,False)} s    $T_0=2\pi\sqrt{{l/g}}$ = {fmt(p.period0,4,False)} s    $\Delta T/T_0$ = {fmt(err,2,False)} %"+"\n"+
-                                  rf"$D_0=m\,g/l$ = {fmt(p.D,3)} N/m    •    Grenzfall: $\sin\varphi\approx\varphi$ (Bogenmaß)")
+            note="Grenzwert für verschwindende Auslenkung" if p.theta==0 else "aus der exakten Bewegungsgleichung"
+            self.theory_label.set(rf"$T_\mathrm{{theo}}$ = {fmt(p.period,4,False)} s ({note})"+"\n"+
+                                  rf"$D_0=m\,g/l$ = {fmt(p.D,3)} N/m (Richtgröße an der Ruhelage)")
         else:self.theory_label.set("Theorie ausgeblendet. Periodendauer mit der Stoppuhr bestimmen.\n"+r"$s=l\,\varphi$ (Bogenmaß)")
         self.canvas_l.draw_idle();self.canvas_r.draw_idle()
     def draw_pendulum(self,p,m):
@@ -415,17 +409,15 @@ class App:
         b=np.array([r*math.sin(phi),-r*math.cos(phi)]);tangent=np.array([math.cos(phi),math.sin(phi)]);out=np.array([math.sin(phi),-math.cos(phi)])
         ax.plot([-.26,.26],[0,0],color=INK,lw=3)
         for z in np.linspace(-.24,.23,8):ax.plot([z,z+.07],[.01,.07],color=MUTED,lw=.8)
-        ax.plot([0,0],[0,-r],color=MUTED,ls=":",lw=1.3);ax.text(.085,-r+.10,"Ruhelage",fontsize=10,color=MUTED)
+        ax.plot([0,0],[0,-r],color=MUTED,ls=":",lw=1.3);ax.text(.32,-r+.10,"Ruhelage",fontsize=10,color=MUTED)
         aa=np.linspace(-p.phi0,p.phi0,121)
         ax.plot(r*np.sin(aa),-r*np.cos(aa),color=MUTED,ls="--",lw=.9)
         arc=np.linspace(0,phi,61)
         ax.plot(.23*np.sin(arc),-.23*np.cos(arc),color=PURPLE,lw=1.7)
-        if abs(phi)>.08:ax.text(.28*math.sin(phi/2),-.28*math.cos(phi/2),r"$\varphi$",color=PURPLE,fontsize=11)
-        if abs(phi)>.05:ax.plot((r+.06)*np.sin(arc),-(r+.06)*np.cos(arc),color=PURPLE,lw=2);ax.text((r+.12)*math.sin(phi/2),-(r+.12)*math.cos(phi/2),r"$s$",color=PURPLE,fontsize=10)
-        if self.compare.get():
-            ph=float(m["phi_h"]);bh=[r*math.sin(ph),-r*math.cos(ph)]
-            ax.plot([0,bh[0]],[0,bh[1]],color=PURPLE,ls="--",lw=1.4,zorder=1)
-            ax.add_patch(Circle(bh,.055,edgecolor=PURPLE,facecolor="none",ls="--",lw=1.4,zorder=2))
+        if abs(phi)>.025:ax.annotate(r"$\varphi$",xy=(.23*math.sin(phi/2),-.23*math.cos(phi/2)),xytext=(math.copysign(.13,phi),-.24),arrowprops=dict(arrowstyle="-",color=PURPLE,lw=.8),ha="center",va="center",color=PURPLE,fontsize=11)
+        if abs(phi)>.025:
+            ax.plot((r+.06)*np.sin(arc),-(r+.06)*np.cos(arc),color=PURPLE,lw=2)
+            ax.annotate(r"$s$",xy=((r+.06)*math.sin(phi/2),-(r+.06)*math.cos(phi/2)),xytext=(math.copysign(.32,phi),-.93),arrowprops=dict(arrowstyle="-",color=PURPLE,lw=.8),color=PURPLE,fontsize=10,ha="center",va="center")
         ax.plot([0,b[0]],[0,b[1]],color=INK,lw=2.2);ax.text(b[0]*.52-.07,b[1]*.52,r"$l$",color=INK,fontsize=11)
         ax.add_patch(Circle((0,0),.017,fc=INK,ec=INK,zorder=5))
         ax.add_patch(Circle(b,.052,fc="#68a38b",ec=INK,lw=1.4,zorder=5))
@@ -461,40 +453,45 @@ class Tests(unittest.TestCase):
             self.assertAlmostEqual(p.period,2*math.pi*math.sqrt(l/G),places=12)
             self.assertAlmostEqual(p.D,p.mass*G/l,places=12)
     def test_amplitude_period(self):
-        vals=[Params(1,.25,a).period for a in (0,5,20,45,85)]
+        vals=[Params(1,.25,a).period for a in (0,3,5,10,15)]
         self.assertTrue(all(b>a for a,b in zip(vals,vals[1:])))
-        self.assertAlmostEqual(Params(1,.25,60).period/Params(1,.25,0).period,1.0731820071493644,places=10)
+        self.assertAlmostEqual(Params(1,.25,15).period/Params(1,.25,0).period,1.0043005791734652,places=10)
     def test_length_mass_scaling(self):
-        self.assertAlmostEqual(Params(2,.1,45).period/Params(.5,.6,45).period,2.,places=12)
-        self.assertAlmostEqual(Params(1,.1,45).period,Params(1,.6,45).period,places=12)
+        self.assertAlmostEqual(Params(2,.1,15).period/Params(.5,.6,15).period,2.,places=12)
+        self.assertAlmostEqual(Params(1,.1,15).period,Params(1,.6,15).period,places=12)
     def test_initial_and_turning(self):
-        for l,a in ((.2,0),(1,5),(2,45),(.2,85)):
+        for l,a in ((.2,0),(1,5),(2,10),(.2,15)):
             p=Params(l,.25,a);model=Exact(p);z=model.state(np.linspace(0,p.period,5))
             np.testing.assert_allclose(z["phi"],[p.phi0,0,-p.phi0,0,p.phi0],atol=2e-10)
             self.assertAlmostEqual(float(z["v"][0]),0,places=12)
             self.assertLess(model.closure_error,1e-10)
     def test_forces_energy(self):
-        for p in (Params(.2,.6,85),DEFAULT,Params(2,.1,10)):
+        for p in (Params(.2,.6,15),DEFAULT,Params(2,.1,10)):
             mod=Exact(p);z=mod.state(np.linspace(0,5.123*p.period,12000))
             np.testing.assert_allclose(z["force"],p.mass*z["a"],atol=1e-12)
             np.testing.assert_allclose(z["force"],mod.force(z["s"]),atol=1e-12)
             np.testing.assert_allclose(z["Ekin"]+z["Epot"],p.mass*G*p.length*(1-math.cos(p.phi0)),rtol=4e-6,atol=1e-8)
             self.assertTrue(np.all(z["tension"]>0))
             np.testing.assert_allclose(z["tension"]-z["radial_g"],p.mass*p.length*z["phidot"]**2,atol=1e-12)
-    def test_small_angle(self):
-        p=Params(1,.25,1);z=Exact(p).state(np.linspace(0,5*p.period,1000))
-        self.assertLess(np.max(np.abs(z["s"]-z["s_h"]))/p.amplitude,.001)
+    def test_angle_bounds_exact_dgl(self):
+        for l in (.2,1.,2.):
+            for theta in (0.,5.,15.):
+                p=Params(l,.25,theta);z=Exact(p).state(np.linspace(0,12*p.period,12001))
+                self.assertLessEqual(np.max(np.abs(z["phi"])),math.radians(15)+1e-12)
+                np.testing.assert_allclose(z["a"],-G*np.sin(z["phi"]),atol=1e-12)
+                self.assertNotIn("s_h",z);self.assertNotIn("phi_h",z)
+                self.assertLessEqual(p.period/p.period0,1.004301)
     def test_force_slope_and_sign(self):
         p=DEFAULT;model=Exact(p)
         d=1e-5;self.assertAlmostEqual(float((model.force(d)-model.force(-d))/(2*d)),-p.D,places=8)
-        self.assertLess(float(model.force(.3)),0)
-        self.assertGreater(float(model.force(-.3)),0)
+        self.assertLess(float(model.force(.2)),0)
+        self.assertGreater(float(model.force(-.2)),0)
     def test_stopwatch(self):
         w=Stopwatch();w.start(1);w.synchronize(3.2);w.stop(4);w.synchronize(8)
         self.assertAlmostEqual(w.elapsed,3);w.start(8);w.stop(9.4);self.assertAlmostEqual(w.elapsed,4.4)
         w.reset(9.4);self.assertEqual(w.elapsed,0)
     def test_invalid_params(self):
-        for args in ((.19,.25,45),(1,.61,45),(1,.25,90),(math.nan,.25,1)):
+        for args in ((.19,.25,10),(1,.61,10),(1,.25,15.00001),(1,.25,-.01),(math.nan,.25,1)):
             with self.assertRaises(ValueError):Params(*args)
         self.assertEqual(parse("1,20"),1.2)
         with self.assertRaises(ValueError):parse("nan")

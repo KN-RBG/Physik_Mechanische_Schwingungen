@@ -5,9 +5,11 @@ OK Längeneingabe und synchroner Regler
 OK Masseneingabe
 OK Winkelregler synchron
 OK Grenzwert abgefangen
+OK Negative Winkelamplitude abgefangen
+OK Winkeleingabe im erlaubten Bereich
 OK Ungültige Zahl abgefangen
-OK Kleinwinkelnäherung aus
-OK Kleinwinkelnäherung an
+OK Keine Näherungsauswahl und ein Modell in beiden Diagrammen
+OK Winkelregler auf 15 Grad begrenzt
 OK Kräftezerlegung aus
 OK Kräftezerlegung an
 OK Fadenspannung separat
@@ -31,6 +33,7 @@ OK Schaltflächenbeschriftungen passen
 OK Abschnittstitel passen
 OK Zurückspulen
 OK Amplitude null ohne Messung
+OK Theorie bei null als Grenzwert gekennzeichnet
 OK Vollständiger Reset
 OK Keine GUI Callback-Ausnahmen
-RESULT 35/35
+RESULT 38/38
