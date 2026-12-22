@@ -1,0 +1,13 @@
+test_amplitude_extension (__main__.run_tests.<locals>.Test.test_amplitude_extension) ... ok
+test_clock (__main__.run_tests.<locals>.Test.test_clock) ... ok
+test_fit (__main__.run_tests.<locals>.Test.test_fit) ... ok
+test_formula (__main__.run_tests.<locals>.Test.test_formula) ... ok
+test_linearizations (__main__.run_tests.<locals>.Test.test_linearizations) ... ok
+test_measurements (__main__.run_tests.<locals>.Test.test_measurements) ... ok
+test_scaling (__main__.run_tests.<locals>.Test.test_scaling) ... ok
+test_validation (__main__.run_tests.<locals>.Test.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK

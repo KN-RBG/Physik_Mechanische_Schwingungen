@@ -1,0 +1,34 @@
+OK Standardzustand und vollständig initialisierte GUI 
+OK Theorie beim Start verborgen 
+SCREEN Simulation07_Start_1366x768.png 1326 722
+OK Direkteingabe deutsches Dezimalkomma und Regler 
+OK Regler synchronisiert Zahleneingabe 
+OK Asymmetrische Ruhelage entspricht Kräftebilanz 
+OK Ungültig große Amplitude begrenzt 
+OK Nicht-endliche Nutzereingabe abgewiesen 
+OK Kraftgesetz und vollständige gestrichelte Hilfslinien 
+OK Theorie wird ausschließlich nach Auswahl angezeigt 
+OK Direkte Zeiteingabe steuert progressive Kurve 
+OK Erste Zeitmarke gesetzt 
+OK Zweite Zeitmarke und gemessene Zeitdifferenz 
+SCREEN Simulation07_Asymmetrisch_1366x768.png 1326 722
+OK Einzelkräfte in Zeichnung und Diagramm unabhängig ausblendbar 
+OK Resultierende ausblendbar 
+OK Zeitsprung per echtem Mausereignis verkürzt Zeitkurve 0.18506621339460338
+OK Zeitmarken getrennt von Parametern gelöscht 
+OK Sinusstart: Anfangsauslenkung Null und Geschwindigkeit positiv 
+OK Cosinusstart: positive Amplitude, Geschwindigkeit Null 
+OK Vollständiger Startwerte-Reset 
+OK Echte GUI-Wiedergabe Tempo 0.25 (0.1180957107499978, 0.11808587099999102)
+OK Pause hält Zeit Tempo 0.25 
+OK Echte GUI-Wiedergabe Tempo 1 (0.57270623200003, 0.5707748319999837)
+OK Pause hält Zeit Tempo 1 
+OK Echte GUI-Wiedergabe Tempo 2 (0.9829358499999898, 0.982759261999945)
+OK Pause hält Zeit Tempo 2 
+OK Zeitfenster folgt Zahl der Perioden 
+OK Start am Ende beginnt neue Bewegung 
+OK Anfang setzt Zeit und Kurven zurück 
+OK Kleines 1000x660-Fenster: Bedienelemente sichtbar 
+SCREEN Simulation07_Kleines_Fenster_1000x660.png 1000 660
+OK Keine unbehandelten Tk-Callbackfehler []
+FINAL 30/30

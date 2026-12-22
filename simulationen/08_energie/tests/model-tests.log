@@ -1,0 +1,15 @@
+test_conservation (__main__.ModelTests.test_conservation) ... ok
+test_frequency_double (__main__.ModelTests.test_frequency_double) ... ok
+test_half_and_full (__main__.ModelTests.test_half_and_full) ... ok
+test_initial (__main__.ModelTests.test_initial) ... ok
+test_mass (__main__.ModelTests.test_mass) ... ok
+test_position (__main__.ModelTests.test_position) ... ok
+test_quarter (__main__.ModelTests.test_quarter) ... ok
+test_stiffness_amplitude (__main__.ModelTests.test_stiffness_amplitude) ... ok
+test_validation (__main__.ModelTests.test_validation) ... ok
+test_zero (__main__.ModelTests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.167s
+
+OK

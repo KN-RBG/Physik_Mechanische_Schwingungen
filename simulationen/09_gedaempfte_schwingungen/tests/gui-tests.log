@@ -1,0 +1,37 @@
+OK Startwerte und Anfangszeit 
+OK Kurven am Start nur bis t=0 
+OK m: Eingabe und Regler synchron 
+OK D: Eingabe und Regler synchron 
+OK amp: Eingabe und Regler synchron 
+OK F: Eingabe und Regler synchron 
+OK k: Eingabe und Regler synchron 
+OK m: ungültige Eingabe verworfen 
+OK D: ungültige Eingabe verworfen 
+OK amp: ungültige Eingabe verworfen 
+OK F: ungültige Eingabe verworfen 
+OK k: ungültige Eingabe verworfen 
+OK Regler aktualisiert Eingabefeld 
+OK Exakter Grenzfall per Knopf 
+SCREEN Simulation09_Grenzfall_1366x768.png 1326 722
+OK Kriechfall auswählbar 
+SCREEN Simulation09_Kriechfall_1366x768.png 1326 722
+OK Vollständige Rücksetzung 
+OK Realer Animationsablauf und Pause 0.6907495250000011
+OK Zeit steht in Pause 
+OK Fortschreitender Auslenkungsgraph 
+OK Fortschreitender Energiegraph 
+OK Fortsetzen 
+OK Anfang setzt Uhr und Kurven zurück 
+OK Tempo mit Dezimalkomma 
+OK Zeitfenster synchron 
+OK Referenz ausblendbar 
+OK Hüllen und Punkte ausblendbar 
+OK Kraftpfeile ausblendbar 
+SCREEN Simulation09_Vergleich_1366x768.png 1326 722
+OK Achsenbeschriftung mit Einheiten 
+OK Legenden vorhanden 
+OK Alle Eingabefelder sichtbar 
+SCREEN Simulation09_Vergleich_1000x690.png 1000 690
+OK Kleinere Fenstergröße, alle Steuerelemente innerhalb Fenster 
+OK Keine unbehandelten Tk-Callbackfehler []
+SUMME: 32/32 bestanden

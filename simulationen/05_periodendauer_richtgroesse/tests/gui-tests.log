@@ -1,0 +1,48 @@
+WINDOW 1326 722
+OK Tkinter-Start, Standardmodus und keine Theorieanzeige 
+OK Standardparameter der Referenz 01 
+OK Initiale progressive Kurve 
+OK Direkteingabe Masse 0,3 synchron Params(m=0.3, D=12.0, A=8.0)
+OK Richtgrößenregler synchron Params(m=0.3, D=20.0, A=8.0)
+OK Amplitude 5,5 cm direkte Eingabe Params(m=0.3, D=20.0, A=5.5)
+OK Amplitude bei Änderung m/D automatisch begrenzt Params(m=0.1, D=30.0, A=3.2)
+OK Ungültiger Parameter wird verworfen Bitte eine Zahl eingeben.
+OK Startwerte wiederhergestellt 
+OK Stoppuhr zählt bei ruhender Animation nicht 
+OK Stoppuhr-Start/Stop unabhängig von Bewegung Δ𝑡 = 2,123 s
+OK T mess aus tatsächlicher Zeit / N 𝑇ₘₑₛₛ = 0,7077 s
+OK Messung übernommen, nicht theoretisch ersetzt Measurement(number=1, m=0.25, D=12.0, A=8.0, N=3, dt=2.123)
+OK Echte Tk-Wiedergabe bei Tempo 0.25: Stoppuhr in Simulationszeit (0.18380259024999646, 0.1838620569999989)
+OK Echte Tk-Wiedergabe bei Tempo 1.0: Stoppuhr in Simulationszeit (3.5436201740000115, 3.5433039090000307)
+OK Echte Tk-Wiedergabe bei Tempo 2.0: Stoppuhr in Simulationszeit (0.8706123239999215, 0.8699168599999894)
+OK Zeitmarke im echten Diagramm per Maus verschoben [0.0, np.float64(3.4397510762542085)]
+OK Zwei freie Zeitmarken mit Δt=2,2 s Δ𝑡 = |t₂ − t₁| = 2,200 s
+OK Zeitmarkenmessung gespeichert Measurement(number=2, m=0.25, D=12.0, A=8.0, N=2, dt=2.2)
+OK Fortschreitender Kurvenaufbau nur bis simulierter Zeit 
+OK Parameteränderung verändert keine gespeicherten Zeilen, Zeit reset Params(m=0.4, D=12.0, A=8.0)
+OK Bearbeitung N und Δt aktualisiert T Measurement(number=1, m=0.25, D=12.0, A=8.0, N=4, dt=3.7)
+OK Einzelnes Löschen 
+OK Experimentiermodus: Messpunkte ohne automatische Ausgleichsfunktion 
+OK Ausgleich auswählbar: Lineare Ausgleichsgerade y = a·x + b     a = 3,2967, b = 0,0162
+OK Ausgleich auswählbar: Ursprungsgerade y = a·x     a = 3,334
+OK Ausgleich auswählbar: Konstante Funktion y = c     c = 1,17
+OK Ausgleich auswählbar: Wurzelfunktion y = a·√x     a = 2,1568
+OK Ausgleich auswählbar: Umgekehrt proportionale Wurzelfunktion y = a/√x     a = 0,4679
+OK Alle 64 Achsenkombinationen aufgebaut 
+SCREEN Simulation05_Auswertung_1366x768.png 1326 722
+OK CSV-Export über GUI 
+OK Diagrammexport PNG über GUI 
+OK Demonstrationsmodus: theoretische Vergleichspunkte nur optional 
+OK Demonstrationsmodus: T, f, ω und Formel sichtbar 𝑇ₜₕ = 1,1471 s   ·   𝑓 = 0,8717 Hz   ·   ω = 5,4772 rad/s
+𝑇 = 2π√(𝑚/𝐷)
+OK Rückkehr Experimentiermodus blendet Theorie aus 
+SCREEN Simulation05_Experiment_1366x768.png 1326 722
+SCREEN Simulation05_Demo_1366x768.png 1326 722
+OK Experiment Hauptbedienelemente bei 1000×690 sichtbar []
+OK Auswertung Hauptbedienelemente bei 1000×690 sichtbar []
+SCREEN Simulation05_Auswertung_1000x690.png 1000 690
+OK Experiment Hauptbedienelemente bei 1326×722 sichtbar []
+OK Auswertung Hauptbedienelemente bei 1326×722 sichtbar []
+OK Tabellenreset löscht alle Messwerte und setzt Nummerierung zurück 
+OK Keine unbehandelten Tk-Callbackfehler []
+FINAL 41 / 41

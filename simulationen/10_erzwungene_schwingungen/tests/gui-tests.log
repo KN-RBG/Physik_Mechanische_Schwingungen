@@ -1,0 +1,36 @@
+OK Tkinter-Start mit Startwerten und Ruhemodus 
+OK Zeitdiagramm beginnt ohne vorausgezeichnete Bewegung 
+OK Masse per Dezimalkomma 
+OK Direkteingabe D 
+OK Direkteingabe k 
+OK Direkteingabe se 
+OK Direkteingabe fe 
+OK Nicht endliche Eingabe zurückgewiesen 
+OK Negative Masse zurückgewiesen 
+OK Federrichtgröße per Regler synchron 25
+OK Preset unter Eigenfrequenz 
+OK Preset exakt Eigenfrequenz 
+OK Preset oberhalb Eigenfrequenz 
+OK Vergleichskurven ausgeblendet 
+OK Vergleichskurven eingeblendet 
+OK Startwerte vollständig zurück 
+OK Klick auf Frequenzdiagramm setzt Erregerfrequenz 0.65
+OK Zeitfenster geändert 
+OK Start/Pause lässt echte Simulationszeit fortschreiten 1.0011371400000257
+OK Progressiver Kurvenaufbau nur bis t 
+OK Pause hält die Zeit fest 
+OK Anfang setzt Zeit und Kurve zurück 
+OK Direkt eingeschwungener Start 
+SCREEN Simulation10_Eingeschwungen_1366x768.png 1326 722
+OK Ungedämpft bei Resonanz: keine endliche stationäre Spitze 
+OK Exakter Resonanzwert bleibt auch beim Fokuswechsel 
+OK Ungedämpfte Resonanz: finite zeitliche Kurve 
+SCREEN Simulation10_Ungedaempfte_Resonanz_1366x768.png 1326 722
+OK Starke Dämpfung: größter Wert bei Frequenz null 
+OK Erregeramplitude null: keine Anregung 
+SCREEN Simulation10_Start_1366x768.png 1326 722
+OK Wiedergabetempo 0,5 eingetragen und angewandt (0.3024903704999815, 0.305022305499989)
+OK Alle Hauptbedienelemente in 1000×690 sichtbar 
+SCREEN Simulation10_Kompakt_1000x690.png 1000 690
+OK Keine Tkinter-Callback-Ausnahmen []
+FINAL 31 / 31

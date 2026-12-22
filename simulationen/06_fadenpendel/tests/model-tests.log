@@ -1,0 +1,14 @@
+test_amplitude_period (__main__.Tests.test_amplitude_period) ... ok
+test_force_slope_and_sign (__main__.Tests.test_force_slope_and_sign) ... ok
+test_forces_energy (__main__.Tests.test_forces_energy) ... ok
+test_initial_and_turning (__main__.Tests.test_initial_and_turning) ... ok
+test_invalid_params (__main__.Tests.test_invalid_params) ... ok
+test_length_mass_scaling (__main__.Tests.test_length_mass_scaling) ... ok
+test_limit_period (__main__.Tests.test_limit_period) ... ok
+test_small_angle (__main__.Tests.test_small_angle) ... ok
+test_stopwatch (__main__.Tests.test_stopwatch) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.154s
+
+OK

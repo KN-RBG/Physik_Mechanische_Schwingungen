@@ -1,0 +1,25 @@
+PASS GUI gestartet, Standardwerte
+PASS Zeitkurve anfangs nur Zeitpunkt 0
+PASS Start und realer Zeitfortschritt
+PASS Zeitkurve nur bis aktuelle Zeit
+PASS Pause hält Zeit
+PASS Zeitregler und Momentanwerte
+PASS Ortsdiagramm aktiver Punkt synchron
+PASS Epot ausblendbar in beiden Diagrammen
+PASS Ekin ausblendbar
+PASS Eges ausblendbar
+PASS Direkteingabe Masse
+PASS Richtgrößenregler
+PASS Amplitude Regler und Eingabe
+PASS Ungültige Eingabe verworfen
+PASS Zeitfenster geändert
+PASS Nicht ganze Periodenzahl verworfen
+PASS Tempo 0,5
+PASS Zeitregler nach Parameterwechsel
+PASS Tempoänderung erhält Phase
+PASS Anfang setzt Zeit auf 0
+PASS Amp 0 läuft ohne NaN
+PASS Reset alle Standardwerte und Sichtbarkeit
+PASS kleineres Fenster enthält Bedienelemente
+PASS keine GUI-Callback-Fehler
+GUI-Prüfgruppen bestanden: 24

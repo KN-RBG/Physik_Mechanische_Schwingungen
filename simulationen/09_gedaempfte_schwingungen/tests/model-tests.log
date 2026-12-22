@@ -1,0 +1,20 @@
+test_critical (__main__.ModelTests.test_critical) ... ok
+test_dry_first_turns (__main__.ModelTests.test_dry_first_turns) ... ok
+test_dry_force_law (__main__.ModelTests.test_dry_force_law) ... ok
+test_dry_stiction (__main__.ModelTests.test_dry_stiction) ... ok
+test_dry_transition_continuity (__main__.ModelTests.test_dry_transition_continuity) ... ok
+test_energy_monotonic (__main__.ModelTests.test_energy_monotonic) ... ok
+test_friction_sign (__main__.ModelTests.test_friction_sign) ... ok
+test_initial (__main__.ModelTests.test_initial) ... ok
+test_near_critical (__main__.ModelTests.test_near_critical) ... ok
+test_near_zero_dry_friction (__main__.ModelTests.test_near_zero_dry_friction) ... ok
+test_overdamped (__main__.ModelTests.test_overdamped) ... ok
+test_ranges (__main__.ModelTests.test_ranges) ... ok
+test_undamped_equivalence (__main__.ModelTests.test_undamped_equivalence) ... ok
+test_viscous_force_law (__main__.ModelTests.test_viscous_force_law) ... ok
+test_viscous_period_and_hull (__main__.ModelTests.test_viscous_period_and_hull) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.203s
+
+OK

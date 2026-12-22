@@ -1,0 +1,30 @@
+OK Startfenster
+OK Anfangslage exakt
+OK Zeitdiagramm startet bei 0
+OK Längeneingabe und synchroner Regler
+OK Masseneingabe
+OK Winkelregler synchron
+OK Grenzwert abgefangen
+OK Ungültige Zahl abgefangen
+OK Kleinwinkelnäherung aus
+OK Kleinwinkelnäherung an
+OK Kräftezerlegung aus
+OK Kräftezerlegung an
+OK Fadenspannung separat
+OK Theorie aus
+OK Theorie an
+OK Zeitfenster geändert
+OK Wiedergabetempo synchron
+OK Zeitdiagramm schreitet fort
+OK Stoppuhr zählt Simulationszeit
+OK Pause friert Zeit und Stoppuhr ein
+OK Unabhängige Stoppuhr stoppt
+OK Gemessene Zeit durch N
+OK Stoppuhr Null
+OK Kompaktes Fenster
+OK Alle Bedienelemente sichtbar
+OK Zurückspulen
+OK Amplitude null ohne Messung
+OK Vollständiger Reset
+OK Keine GUI Callback-Ausnahmen
+RESULT 29/29
