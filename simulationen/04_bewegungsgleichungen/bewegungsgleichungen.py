@@ -73,7 +73,16 @@ class Simulation:
             sl.on_changed(lambda v,key=k:self.change(key,v,False))
             tb.on_submit(lambda value,key=k:self.submit(key,value))
             self.sliders[k]=sl;self.fields[k]=tb
-        ca=self.fig.add_axes([.035,.235,.395,.102],facecolor="#f5f7fa")
+        self.fig.text(.035,.348,"Startform",fontsize=10,color=MUTED,va="center")
+        self.presets=[]
+        for i,(label,phase) in enumerate([(r"$\sin$",0.0),(r"$-\sin$",np.pi),
+                                         (r"$\cos$",np.pi/2),(r"$-\cos$",-np.pi/2)]):
+            button=Button(self.fig.add_axes([.115+i*.079,.334,.074,.029]),label,
+                          color="#e2e8f0",hovercolor="#c8d7e9")
+            button.label.set_fontsize(11)
+            button.on_clicked(lambda _event,ph=phase:self.change("phi0",ph,False))
+            self.presets.append((phase,button))
+        ca=self.fig.add_axes([.035,.235,.395,.092],facecolor="#f5f7fa")
         self.checks=CheckButtons(ca,["Tangenten mit Steigungsdreiecken","Phasenvergleich","Vektoren am Schwinger"],[True,False,True])
         self.checks.on_clicked(self.toggle)
         for sp in ca.spines.values():sp.set_visible(False)
@@ -186,6 +195,11 @@ class Simulation:
 
     def draw(self):
         A,f,phi0,t=(self.p[k] for k in ("A","f","phi0","t"))
+        for phase,button in self.presets:
+            active=abs((phi0-phase+np.pi)%(2*np.pi)-np.pi)<.0005
+            button.color="#c1d9f3" if active else "#e2e8f0"
+            button.hovercolor="#a8c9ec" if active else "#c8d7e9"
+            button.ax.set_facecolor(button.color)
         w=2*np.pi*f;T=1/f;duration=self.end()
         s,v,a=model(A,f,phi0,t)
         maxima=(A,A*w,A*w*w)
