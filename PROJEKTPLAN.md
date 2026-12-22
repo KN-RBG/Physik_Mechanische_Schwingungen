@@ -1,0 +1,22 @@
+# Projektplan: Mechanische Schwingungen
+
+Abgestimmt auf Unterrichtsskript Kapitel 4, Kursstufe JG1/JG2.
+
+| Nr. | Simulation | Inhalt | Status |
+|---|---|---|---|
+| 01 | Federschwerependel – Grundlagen | Unbelastete Feder, Ruhelage, Auslenkung, Einzelkräfte, Rückstellkraft und lineares Kraftgesetz. Zeitdiagramm und Kraft-Auslenkungs-Diagramm. | Python-Prototyp; Praxistest und HTML offen |
+| 02 | Sinus- und Cosinusfunktionen | Bogenmaß, Parameter, Amplitude, Phase, Frequenz und Periodendauer. Vorhandene Simulation überarbeiten. | geplant |
+| 03 | Zeigerdiagramm | Kreisbewegung, Projektion auf die Schwingungsachse, Phasenwinkel. Vorhandene Simulation erweitern. | geplant |
+| 04 | Bewegungsgleichungen harmonischer Schwingungen | Zusammenhang s(t), v(t), a(t); Tangenten und Phasenverschiebungen. | geplant |
+| 05 | Periodendauer und Richtgröße | Einfluss von Masse, Richtgröße und Amplitude; geeignete Linearisierungen. | geplant |
+| 06 | Fadenpendel | Kräftezerlegung, Rückstellkraft, exakte Bewegung und Kleinwinkelnäherung, Periodendauer. | geplant |
+| 07 | Horizontaler Federschwinger | Wagen zwischen zwei Federn, Gleichgewicht, resultierende Richtgröße D1 + D2. | geplant |
+| 08 | Energie bei harmonischen Schwingungen | Potenzielle und kinetische Energie, Energieerhaltung, Energie-Zeit- und Energie-Ort-Diagramme. | geplant |
+| 09 | Gedämpfte Schwingungen | Konstante und geschwindigkeitsproportionale Reibung, Vergleich der Amplitudenabnahme. | geplant |
+| 10 | Erzwungene Schwingungen und Resonanz | Erregerbewegung, Resonanzkurven, Phasenverschiebung und Dämpfung. | geplant |
+
+Die schwingende Flüssigkeitssäule und das schwingende Reagenzglas entfallen. Fourier-Simulationen bleiben als Vertiefungen separat. Elektromagnetische Schwingungen und mechanische Wellen gehören in eigenständige Kapitel.
+
+## Standards und Ablauf
+
+Python-Prototyp → Praxistest → HTML-Version → Portal (HTML-, Python- und QR-Links) sowie zentrales Handbuch (PDF/LaTeX) ergänzen. Dezimalkomma, kursiv gesetzte Größen und normale Einheiten, mathematische Indizes, direkte Eingabefelder und Schieberegler. Auslenkungen nach oben bzw. rechts positiv. Diagramme entsprechend der Bewegung aufbauen. CSV-Export nur bei Bedarf. Virtuelle Experimente bleiben zurückgestellt.

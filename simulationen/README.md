@@ -1,0 +1,14 @@
+# Simulationen
+
+| Nr. | Thema | Python | HTML |
+|---|---|---|---|
+| 01 | [Federschwerependel – Grundlagen](01_federschwerependel/README.md) | [Prototyp](01_federschwerependel/federschwerependel.py); Praxistest offen | ausstehend |
+| 02 | [Sinus- und Cosinusfunktionen](02_sinus_cosinus/README.md) | geplant | ausstehend |
+| 03 | [Zeigerdiagramm](03_zeigerdiagramm/README.md) | geplant | ausstehend |
+| 04 | [Bewegungsgleichungen harmonischer Schwingungen](04_bewegungsgleichungen/README.md) | geplant | ausstehend |
+| 05 | [Periodendauer und Richtgröße](05_periodendauer_richtgroesse/README.md) | geplant | ausstehend |
+| 06 | [Fadenpendel](06_fadenpendel/README.md) | geplant | ausstehend |
+| 07 | [Horizontaler Federschwinger](07_horizontaler_federschwinger/README.md) | geplant | ausstehend |
+| 08 | [Energie bei harmonischen Schwingungen](08_energie/README.md) | geplant | ausstehend |
+| 09 | [Gedämpfte Schwingungen](09_gedaempfte_schwingungen/README.md) | geplant | ausstehend |
+| 10 | [Erzwungene Schwingungen und Resonanz](10_erzwungene_schwingungen/README.md) | geplant | ausstehend |
