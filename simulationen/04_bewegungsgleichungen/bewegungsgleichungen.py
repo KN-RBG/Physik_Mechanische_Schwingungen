@@ -49,9 +49,9 @@ class Simulation:
         self.fig=plt.figure(figsize=(15,9),facecolor="#f5f7fa")
         self.fig.canvas.manager.set_window_title("04 – Bewegungsgleichungen harmonischer Schwingungen")
         self.fig.text(.045,.963,"04 – Bewegungsgleichungen harmonischer Schwingungen",fontsize=19,weight="bold",color=DARK)
-        self.fig.text(.045,.906,r"$s(t)=A\,\sin\,(\omega\,t+\varphi_0)$"
-            r"     $v(t)=A\,\omega\,\cos\,(\omega\,t+\varphi_0)$"
-            r"     $a(t)=-A\,\omega^2\,\sin\,(\omega\,t+\varphi_0)$",
+        self.fig.text(.045,.906,r"$s(t)=\hat{s}\,\sin\,(\omega\,t+\varphi_0)$"
+            r"     $v(t)=\hat{s}\,\omega\,\cos\,(\omega\,t+\varphi_0)$"
+            r"     $a(t)=-\hat{s}\,\omega^2\,\sin\,(\omega\,t+\varphi_0)$",
             color=DARK,fontsize=15)
         self.fig.text(.035,.858,"Schwingungsbewegung",fontsize=12,weight="bold",color=DARK)
         self.fig.text(.47,.858,"Zeitdiagramme",fontsize=12,weight="bold",color=DARK)
@@ -59,7 +59,7 @@ class Simulation:
         self.axes=[self.fig.add_axes([.49,.62-i*.248,.47,.205],facecolor="white") for i in range(3)]
         self.fig.text(.035,.545,"Einstellungen",fontsize=12,weight="bold",color=DARK)
         self.sliders={};self.fields={}
-        specs=[("A",r"$A$ / m",.05,.5,.005,.2),("f",r"$f$ / Hz",.2,2,.05,.5),
+        specs=[("A",r"$\hat{s}$ / m",.05,.5,.005,.2),("f",r"$f$ / Hz",.2,2,.05,.5),
                 ("phi0",r"$\varphi_0$ / rad",-np.pi,np.pi,None,0),
                 ("t",r"$t$ / s",0,self.end(),None,0)]
         for i,(k,label,low,high,step,init) in enumerate(specs):
@@ -217,7 +217,7 @@ class Simulation:
                             ax.axvline(pos,color=COLORS[j],alpha=.3,ls=":",lw=1)
                 if pmax[i]<=t+1e-10:
                     ax.plot([pmax[i]],[mx],marker="o",mfc="white",mec=col,ms=6)
-                    ax.text(pmax[i],1.29*mx,rf"${name}_{{\max}}$",ha="left" if pmax[i]<.04*T else "center",va="center",fontsize=9,color=col)
+                    ax.text(pmax[i],1.29*mx,(r"$\hat{s}$" if i==0 else rf"${name}_{{\max}}$"),ha="left" if pmax[i]<.04*T else "center",va="center",fontsize=9,color=col)
             if self.show_tangent and i<2:
                 slope=(v,a)[i]
                 # Rechtwinkliges Dreieck liegt an der Tangente; Schrittweite begrenzt
