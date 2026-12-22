@@ -18,6 +18,83 @@ from matplotlib.patches import Rectangle, Circle, FancyArrowPatch
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 INK="#253946"; NAVY="#193c58"; BLUE="#1759a7"; GREEN="#16805d"; RED="#b6383d"; PURPLE="#805ca4"; MUTED="#536477"; GRID="#dce4ec"; BG="#f2f6f9"; WHITE="#ffffff"; BORDER="#d4dfe8"
+# Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
+# falls back to another font on Windows, so draw math labels with MathText.
+import tkinter as _tk
+import tkinter.ttk as _ttk
+import tkinter.font as _tkfont
+import matplotlib as _mpl
+from matplotlib import font_manager as _font_manager
+from matplotlib.mathtext import MathTextParser as _MathTextParser
+from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
+from functools import lru_cache as _lru_cache
+import numpy as _np
+
+UI_FONT = "DejaVu Sans"
+_math_parser = _MathTextParser("agg")
+
+def setup_math_typography(root):
+    """Select a sans font available to both Tk and Matplotlib."""
+    global UI_FONT
+    available = {x.casefold():x for x in _tkfont.families(root)}
+    for preferred in ("Arial","DejaVu Sans","Liberation Sans"):
+        if preferred.casefold() not in available: continue
+        try:
+            _font_manager.findfont(_font_manager.FontProperties(family=[preferred]),fallback_to_default=False)
+        except ValueError: continue
+        UI_FONT = preferred
+        break
+    _mpl.rcParams.update({"font.family":"sans-serif","font.sans-serif":[UI_FONT,"DejaVu Sans"],
+        "mathtext.fontset":"custom","mathtext.rm":UI_FONT,
+        "mathtext.it":UI_FONT+":italic","mathtext.bf":UI_FONT+":bold",
+        "mathtext.sf":UI_FONT,"mathtext.cal":UI_FONT+":italic",
+        "mathtext.tt":UI_FONT,"mathtext.fallback":"stixsans","mathtext.default":"it"})
+    _math_rgba.cache_clear()
+    return UI_FONT
+
+@_lru_cache(maxsize=256)
+def _math_rgba(line, size, dpi, color, family):
+    prop=_font_manager.FontProperties(family=[family],size=size,weight="normal")
+    parsed=_math_parser.parse(line,dpi=dpi,prop=prop)
+    alpha=_np.asarray(parsed.image,dtype=_np.uint8)
+    rgba=_np.empty((alpha.shape[0],alpha.shape[1],4),dtype=_np.uint8)
+    rgba[:,:,:3]=_ImageColor.getrgb(color)[:3];rgba[:,:,3]=alpha
+    return _Image.fromarray(rgba,"RGBA")
+
+def math_photo(master, text, size=10, color="#253946"):
+    """Rendered, transparent mixed math/text; multiline values align left."""
+    dpi=round(float(master.winfo_fpixels("1i")))
+    content=str(text).splitlines() or [" "]
+    imgs=[_math_rgba(line or " ",float(size),dpi,color,UI_FONT) for line in content]
+    # Stable label height, enough space for descenders and subscripts.
+    lineheight=max(round(size*dpi/72*1.35),max(im.height+3 for im in imgs))
+    canvas=_Image.new("RGBA",(max(im.width for im in imgs)+3,lineheight*len(imgs)))
+    for i,im in enumerate(imgs):canvas.alpha_composite(im,(1,i*lineheight+(lineheight-im.height)//2))
+    return _ImageTk.PhotoImage(canvas,master=master)
+
+class MathLabel(_ttk.Label):
+    """MathText label with an optional StringVar; native Tk controls stay native."""
+    def __init__(self,master,text="",textvariable=None,size=10,color="#253946",**kw):
+        self._math_var=textvariable;self._math_text=text;self._math_size=size;self._math_color=color;self._math_last=None
+        kw.pop("font",None);kw.pop("foreground",None)
+        super().__init__(master,**kw)
+        self._math_trace=None
+        if textvariable is not None:self._math_trace=textvariable.trace_add("write",self._redraw_math)
+        self._redraw_math()
+        self.bind("<Destroy>",self._remove_math_trace,add="+")
+    def _redraw_math(self,*_):
+        new=str(self._math_var.get() if self._math_var is not None else self._math_text)
+        if new==self._math_last:return
+        self._math_last=new
+        self._math_image=math_photo(self,new,self._math_size,self._math_color)
+        self.configure(image=self._math_image)
+    def _remove_math_trace(self,event):
+        if event.widget is self and self._math_trace is not None:
+            try:self._math_var.trace_remove("write",self._math_trace)
+            except _tk.TclError:pass
+            self._math_trace=None
+
+
 ANCHOR_DISTANCE=1.00; WAGON_WIDTH=.12; NATURAL_LENGTH=.26
 TOTAL_EXTENSION=ANCHOR_DISTANCE-WAGON_WIDTH-2*NATURAL_LENGTH
 LIMITS={"m":(.10,.60,.01), "D1":(5.,30.,.5), "D2":(5.,30.,.5), "A":(0.,15.,.1), "N":(1.,6.,1.), "speed":(.1,2.,.05)}
@@ -34,6 +111,14 @@ def fmt(value,digits=3,*,fixed=False):
     s=f"{v:.{digits}f}"
     if not fixed and digits:s=s.rstrip("0").rstrip(".")
     return s.replace(".",",").replace("-","−")
+
+def fmt_ui(value,digits=3):
+    """Darstellungswert mit echter Mathematik-Hochstellung statt Unicode-Ersatzzeichen."""
+    v=float(value)
+    if math.isfinite(v) and abs(v)>=1e-12 and (abs(v)<10**(-digits) or abs(v)>=100000):
+        e=int(math.floor(math.log10(abs(v))))
+        return fmt(v/10**e,digits)+r" $\cdot 10^{"+str(e)+r"}$"
+    return fmt(v,digits)
 
 def parse_number(s):
     v=float(str(s).strip().replace(",",".").replace("−","-"))
@@ -133,9 +218,9 @@ def style_axis(ax,xlabel,ylabel):
     ax.grid(color=GRID,linewidth=.7)
     ax.axhline(0,color="#aab9c4",lw=.8);ax.axvline(0,color="#aab9c4",lw=.8)
     ax.xaxis.set_major_locator(MaxNLocator(7));ax.yaxis.set_major_locator(MaxNLocator(5))
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt(x,2)))
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt(x,2)))
-    ax.tick_params(labelsize=9,colors=INK)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt_ui(x,2)))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt_ui(x,2)))
+    ax.tick_params(labelsize=10,colors=INK)
 
 class Clock:
     def __init__(self):
@@ -159,15 +244,15 @@ class Plots:
         self.reset(DEFAULT)
     def reset(self,p):
         ax=self.ax;ax.clear();ax.set_xlim(-.09,1.09);ax.set_ylim(-.91,1.02);ax.axis("off")
-        ax.set_title("Versuchsaufbau: Wagen zwischen zwei Zugfedern",loc="left",fontsize=13,fontweight="bold",color=INK,pad=3)
+        ax.set_title("Versuchsaufbau: Wagen zwischen zwei Zugfedern",loc="left",fontsize=12,fontweight="bold",color=INK,pad=3)
         ax.plot([0,1],[.28,.28],color=MUTED,lw=2.2)
         for anchor in (0.,1.):
             ax.plot([anchor,anchor],[.30,.84],c=INK,lw=3)
             for y in np.linspace(.31,.82,8):
                 out=-.023 if anchor==0 else .023
                 ax.plot([anchor,anchor+out],[y,y+.04],color=MUTED,lw=.7)
-        ax.text(.005,.91,"links",ha="left",fontsize=9,color=MUTED)
-        ax.text(.995,.91,"rechts",ha="right",fontsize=9,color=MUTED)
+        ax.text(.005,.91,"links",ha="left",fontsize=10,color=MUTED)
+        ax.text(.995,.91,"rechts",ha="right",fontsize=10,color=MUTED)
         self.eq=ax.axvline(p.xeq,ymin=.43,ymax=.84,color=MUTED,linestyle="--",lw=1.4)
         self.eqlabel=ax.text(p.xeq,.89,r"Ruhelage  $x_{\mathrm{Gl}}$",ha="center",va="bottom",fontsize=10,color=MUTED)
         self.sp1,=ax.plot([],[],color=BLUE,lw=1.6);self.sp2,=ax.plot([],[],color=RED,lw=1.6)
@@ -179,7 +264,7 @@ class Plots:
         self.mass=ax.text(.5,.53,r"$m$",fontsize=12,ha="center",va="center",zorder=4,color=INK)
         self.displ=FancyArrowPatch((p.xeq,.12),(p.xeq,.12),arrowstyle="-|>",mutation_scale=12,color=PURPLE,lw=2)
         ax.add_patch(self.displ);self.displtxt=ax.text(.5,.17,r"$s$",color=PURPLE,ha="center",fontsize=10)
-        ax.text(.93,.12,r"$s>0$ →",ha="center",va="center",fontsize=9,color=PURPLE)
+        ax.text(.93,.12,r"$s>0$ →",ha="center",va="center",fontsize=10,color=PURPLE)
         # Drei Kraftpfeile mit festem, gemeinsamem Maßstab und getrennten Reihen.
         self.arrows={};self.row_labels={};self.values={};self.zeros={}
         for key,y,label,c in [("F1",-.13,r"$F_{1,x}$",BLUE),("F2",-.39,r"$F_{2,x}$",RED),("Fres",-.65,r"$F_{\mathrm{res}}$",GREEN)]:
@@ -187,7 +272,7 @@ class Plots:
             self.row_labels[key]=ax.text(-.06,y,label,color=c,va="center",fontsize=11)
             self.values[key]=ax.text(1.065,y,"",ha="right",va="center",fontsize=10,color=c)
             self.zeros[key],=ax.plot([],[],"o",ms=5,color=c)
-        ax.text(-.065,-.87,"Kraftpfeile: gleicher Maßstab; zur besseren Lesbarkeit nach unten versetzt.",color=MUTED,fontsize=9)
+        ax.text(-.065,-.87,"Kraftpfeile: gleicher Maßstab; zur besseren Lesbarkeit nach unten versetzt.",color=MUTED,fontsize=10)
         self.time_ax.clear();self.force_ax.clear()
         ta=self.time_ax;fa=self.force_ax
         ta.set_title("Auslenkung im Zeitverlauf",loc="left",fontsize=12,color=INK,fontweight="bold",pad=5)
@@ -199,7 +284,7 @@ class Plots:
         self.cursor=ta.axvline(0,color=MUTED,lw=1,ls="--")
         self.marker_lines=[ta.axvline(0,ls=":",lw=1.6,color=c,visible=False) for c in (BLUE,GREEN)]
         self.marker_dots=[ta.plot([],[],"o",color=c,ms=5,visible=False)[0] for c in (BLUE,GREEN)]
-        ta.legend(loc="upper right",fontsize=8,framealpha=.95)
+        ta.legend(loc="upper right",fontsize=10,framealpha=.95)
         fa.set_title("Kraft und Auslenkung",loc="left",fontsize=12,color=INK,fontweight="bold",pad=5)
         style_axis(fa,r"$s$ / cm",r"$F$ / N")
         lim=max(1.,p.A*1.14)
@@ -212,8 +297,8 @@ class Plots:
             self.fplots[key],=fa.plot([],[],lw=2.1,color=c,label=label)
             self.fpoints[key],=fa.plot([],[],"o",ms=5,color=c)
             self.fguides[key],=fa.plot([],[],ls="--",lw=1,color=c,alpha=.5)
-        self.flaw=fa.text(.04,.04,r"$F_{\mathrm{res}}=-D^*\,s,\quad D^*=D_1+D_2$",transform=fa.transAxes,fontsize=9,color=GREEN,va="bottom",bbox=dict(fc=WHITE,ec="none",alpha=.85))
-        self.legend=fa.legend(loc="upper right",fontsize=8,framealpha=.95,ncol=1);self._legend_vis=(True,True,True)
+        self.flaw=fa.text(.04,.04,r"$F_{\mathrm{res}}=-D^*\,s,\quad D^*=D_1+D_2$",transform=fa.transAxes,fontsize=10,color=GREEN,va="bottom",bbox=dict(fc=WHITE,ec="none",alpha=.85))
+        self.legend=fa.legend(loc="upper right",fontsize=10,framealpha=.95,ncol=1);self._legend_vis=(True,True,True)
     def update(self,p,t,individual,resultant,showlaw,markers=(None,None)):
         d=model(p,t);sx=float(d["s"]);x=float(d["x"])
         self.sp1.set_data(*spring_data(0.,x-WAGON_WIDTH/2,.53));self.sp2.set_data(*spring_data(x+WAGON_WIDTH/2,1.,.53))
@@ -230,7 +315,7 @@ class Plots:
             self.arrows[key].set_positions((x,y),(x+scale*val,y))
             self.arrows[key].set_visible(visible and abs(val)>1e-10)
             self.zeros[key].set_data([x],[y]);self.zeros[key].set_visible(visible and abs(val)<=1e-10)
-            self.values[key].set_text(fmt(val,3)+" N")
+            self.values[key].set_text(fmt_ui(val,3)+" N")
         ts,ss=trace(p,t);self.time_line.set_data(ts,ss*100);self.time_dot.set_data([t],[sx*100]);self.cursor.set_xdata([t,t])
         for mark,line,dot in zip(markers,self.marker_lines,self.marker_dots):
             visible=mark is not None and 0<=mark<=t+1e-9
@@ -256,7 +341,7 @@ class Plots:
         if vis!=self._legend_vis:
             self.legend.remove()
             handles=[self.fplots[k] for k,v in zip(("F1","F2","Fres"),vis) if v]
-            self.legend=self.force_ax.legend(handles=handles,loc="upper right",fontsize=8,framealpha=.95) if handles else self.force_ax.legend([],[],frameon=False)
+            self.legend=self.force_ax.legend(handles=handles,loc="upper right",fontsize=10,framealpha=.95) if handles else self.force_ax.legend([],[],frameon=False)
             self._legend_vis=vis
         return d
 
@@ -267,55 +352,59 @@ class App:
         from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
         self.root=root;self.p=DEFAULT;self.clock=Clock();self.marks=[None,None];self.updating=False;self.pending=None;self.closing=False
         self.vars={};self.scales={};self.entries={};self._last_visible=None
+        setup_math_typography(root)
         root.title("07 – Horizontaler Federschwinger | Physik Kursstufe JG1/JG2")
         sw,sh=root.winfo_screenwidth(),root.winfo_screenheight()
         root.geometry(f"{min(1326,sw-32)}x{min(722,sh-40)}+10+10");root.minsize(min(1000,sw-20),min(645,sh-20));root.configure(bg=BG)
         root.rowconfigure(1,weight=1);root.columnconfigure(0,weight=1)
-        style=ttk.Style(root);style.theme_use("clam");style.configure(".",font=("Arial",9),background=BG,foreground=INK);style.configure("TFrame",background=BG);style.configure("TLabel",background=BG,foreground=INK)
-        style.configure("TLabelframe",background=BG,bordercolor=BORDER);style.configure("TLabelframe.Label",background=BG,foreground=NAVY,font=("Arial",10,"bold"))
-        style.configure("TCheckbutton",background=BG,foreground=INK);style.configure("TButton",padding=(4,3));style.configure("Primary.TButton",foreground=WHITE,background=BLUE);style.map("Primary.TButton",background=[("active","#236bae")])
-        head=tk.Frame(root,bg=NAVY,padx=12,pady=4);head.grid(row=0,column=0,sticky="ew")
-        tk.Label(head,text="07 – Horizontaler Federschwinger",bg=NAVY,fg=WHITE,font=("Arial",17,"bold"),anchor="w").pack(anchor="w")
-        tk.Label(head,text="Kursstufe JG1/JG2 · Gleichgewicht, Rückstellkraft und Richtgröße zweier Federn",bg=NAVY,fg="#d6e8f4",font=("Arial",10)).pack(anchor="w")
-        body=ttk.Frame(root,padding=(8,3,8,2));body.grid(row=1,column=0,sticky="nsew");body.grid_columnconfigure(1,weight=1);body.grid_rowconfigure(0,weight=1)
-        side=ttk.Frame(body);side.grid(row=0,column=0,sticky="nsew",padx=(0,7));side.grid_columnconfigure(0,weight=1)
-        params=ttk.LabelFrame(side,text="Versuchsparameter",padding=(6,2));params.grid(row=0,column=0,sticky="ew")
+        style=ttk.Style(root);style.theme_use("clam");style.configure(".",font=(UI_FONT,10),background=BG,foreground=INK);style.configure("TFrame",background=BG);style.configure("TLabel",background=BG,foreground=INK)
+        style.configure("TLabelframe",background=BG,bordercolor=BORDER);style.configure("TLabelframe.Label",background=BG,foreground=NAVY,font=(UI_FONT,12,"bold"))
+        style.configure("TCheckbutton",background=BG,foreground=INK,padding=0);style.configure("TEntry",padding=(2,0));style.configure("TCombobox",padding=(2,0));style.configure("TButton",padding=(3,1));style.configure("Primary.TButton",foreground=WHITE,background=BLUE);style.map("Primary.TButton",background=[("active","#236bae")])
+        head=tk.Frame(root,bg="#f5f7fa",padx=12,pady=2);head.grid(row=0,column=0,sticky="ew")
+        tk.Label(head,text="07 – Horizontaler Federschwinger",bg="#f5f7fa",fg="#203248",font=(UI_FONT,19,"bold"),anchor="w").pack(anchor="w")
+        tk.Label(head,text="Kursstufe JG1/JG2 · Gleichgewicht, Rückstellkraft und Richtgröße zweier Federn",bg="#f5f7fa",fg="#536477",font=(UI_FONT,10)).pack(anchor="w")
+        body=ttk.Frame(root,padding=(8,2,8,1));body.grid(row=1,column=0,sticky="nsew");body.grid_columnconfigure(1,weight=1);body.grid_rowconfigure(0,weight=1)
+        side=ttk.Frame(body);side.grid(row=0,column=0,sticky="nsew",padx=(0,7));side.grid_columnconfigure(0,weight=1,minsize=322)
+        params=ttk.LabelFrame(side,text="Versuchsparameter",padding=(4,1));params.grid(row=0,column=0,sticky="ew")
         params.columnconfigure(1,weight=1)
         # One compact row per parameter: mathematical label, direct entry and slider.
-        for i,(k,label) in enumerate([("m","𝑚 / kg"),("D1","𝐷₁ / N/m"),("D2","𝐷₂ / N/m"),("A","ŝ / cm"),("N","Perioden"),("speed","Tempo")]):
+        for i,(k,label) in enumerate([("m",r"$m$ / kg"),("D1",r"$D_1$ / N/m"),("D2",r"$D_2$ / N/m"),("A",r"$\hat{s}$ / cm"),("N","Perioden"),("speed","Tempo")]):
             self.control(params,i,k,label)
         self.amp_note=tk.StringVar()
-        ttk.Label(params,textvariable=self.amp_note,font=("Arial",8),foreground=MUTED,wraplength=278).grid(row=6,column=0,columnspan=3,sticky="w",pady=(4,0))
-        ttk.Label(params,text="Startfunktion:",font=("Arial",9)).grid(row=7,column=0,sticky="w",pady=3)
+        MathLabel(params,textvariable=self.amp_note,size=10,color=MUTED).grid(row=6,column=0,columnspan=3,sticky="w")
+        ttk.Label(params,text="Startfunktion:",font=(UI_FONT,10)).grid(row=7,column=0,sticky="w",pady=0)
         self.phase=tk.StringVar(value=self.p.phase);choice=ttk.Combobox(params,textvariable=self.phase,values=("cos","sin"),state="readonly",width=8);choice.grid(row=7,column=1,columnspan=2,sticky="e");choice.bind("<<ComboboxSelected>>",self.change_phase)
-        playback=ttk.LabelFrame(side,text="Wiedergabe und Zeitmessung",padding=(6,2));playback.grid(row=1,column=0,sticky="ew",pady=(2,0));playback.columnconfigure(1,weight=1)
-        self.control(playback,0,"t","𝑡 / s")
-        row=ttk.Frame(playback);row.grid(row=1,column=0,columnspan=3,sticky="ew",pady=(4,2));row.columnconfigure((0,1,2),weight=1)
+        playback=ttk.LabelFrame(side,text="Wiedergabe und Zeitmessung",padding=(4,1));playback.grid(row=1,column=0,sticky="ew",pady=(2,0));playback.columnconfigure(1,weight=1)
+        self.control(playback,0,"t",r"$t$ / s")
+        row=ttk.Frame(playback);row.grid(row=1,column=0,columnspan=3,sticky="ew",pady=(1,1));row.columnconfigure((0,1,2),weight=1)
         self.play_btn=ttk.Button(row,text="Start",command=self.toggle_play,style="Primary.TButton");self.play_btn.grid(row=0,column=0,sticky="ew",padx=(0,2))
         self.rewind_btn=ttk.Button(row,text="Anfang",command=self.rewind);self.rewind_btn.grid(row=0,column=1,sticky="ew",padx=2)
         self.reset_btn=ttk.Button(row,text="Startwerte",command=self.reset);self.reset_btn.grid(row=0,column=2,sticky="ew",padx=(2,0))
         markrow=ttk.Frame(playback);markrow.grid(row=2,column=0,columnspan=3,sticky="ew");markrow.columnconfigure((0,1,2),weight=1)
-        self.mark1=ttk.Button(markrow,text="𝑡₁ setzen",command=lambda:self.set_marker(0));self.mark1.grid(row=0,column=0,sticky="ew",padx=(0,2))
-        self.mark2=ttk.Button(markrow,text="𝑡₂ setzen",command=lambda:self.set_marker(1));self.mark2.grid(row=0,column=1,sticky="ew",padx=2)
+        self.mark_images=[math_photo(markrow,r"$t_1$ setzen",10,INK),math_photo(markrow,r"$t_2$ setzen",10,INK)]
+        self.mark1=ttk.Button(markrow,image=self.mark_images[0],command=lambda:self.set_marker(0));self.mark1.grid(row=0,column=0,sticky="ew",padx=(0,2))
+        self.mark2=ttk.Button(markrow,image=self.mark_images[1],command=lambda:self.set_marker(1));self.mark2.grid(row=0,column=1,sticky="ew",padx=2)
         self.markclear=ttk.Button(markrow,text="Löschen",command=self.clear_markers);self.markclear.grid(row=0,column=2,sticky="ew",padx=(2,0))
-        self.mark_text=tk.StringVar(value="𝑡₁: —   𝑡₂: —   Δ𝑡: —");ttk.Label(playback,textvariable=self.mark_text,font=("Arial",9),wraplength=276).grid(row=3,column=0,columnspan=3,sticky="w",pady=(2,0))
-        view=ttk.LabelFrame(side,text="Darstellung",padding=(6,2));view.grid(row=2,column=0,sticky="ew",pady=(2,0))
+        self.mark_text=tk.StringVar(value=r"$t_1$: —   $t_2$: —   $\Delta t$: —");self.mark_label=MathLabel(playback,textvariable=self.mark_text,size=10);self.mark_label.grid(row=3,column=0,columnspan=3,sticky="w")
+        view=ttk.LabelFrame(side,text="Darstellung",padding=(4,1));view.grid(row=2,column=0,sticky="ew",pady=(2,0))
         self.individual=tk.BooleanVar(value=True);self.resultant=tk.BooleanVar(value=True);self.law=tk.BooleanVar(value=False);self.theory=tk.BooleanVar(value=False)
         self.checks=[]
         for i,(v,label) in enumerate([(self.individual,"Einzelkräfte"),(self.resultant,"Rückstellkraft"),(self.law,"Kraftgesetz"),(self.theory,"Theoriewerte")]):
             cb=ttk.Checkbutton(view,text=label,variable=v,command=self.render);cb.grid(row=i//2,column=i%2,sticky="w",padx=(0,4));self.checks.append(cb)
-        info=ttk.LabelFrame(side,text="Gleichgewicht und Momentanwerte",padding=(6,2));info.grid(row=3,column=0,sticky="ew",pady=(2,0))
-        self.readout=tk.StringVar();ttk.Label(info,textvariable=self.readout,font=("Arial",9),justify="left").grid(sticky="w")
-        self.theory_label=tk.Label(info,fg=GREEN,bg=BG,font=("Arial",9),justify="left",anchor="w");self.theory_label.grid(sticky="w")
-        self.status=tk.StringVar(value="Setze 𝑡₁ und 𝑡₂ beim Durchlaufen gleicher Schwingungszustände.")
-        ttk.Label(root,textvariable=self.status,background="#e6eef4",foreground=MUTED,padding=(9,3),font=("Arial",9)).grid(row=2,column=0,sticky="ew")
+        info=ttk.LabelFrame(side,text="Gleichgewicht und Momentanwerte",padding=(4,1));info.grid(row=3,column=0,sticky="ew",pady=(2,0))
+        self.readout=tk.StringVar();self.readout_label=MathLabel(info,textvariable=self.readout,size=10);self.readout_label.grid(sticky="w")
+        self.theory_text=tk.StringVar();self.theory_label=MathLabel(info,textvariable=self.theory_text,size=10,color=GREEN);self.theory_label.grid(sticky="w")
+        self.status=tk.StringVar(value=r"Setze $t_1$ und $t_2$ beim Durchlaufen gleicher Schwingungszustände.")
+        style.configure("Status.TLabel",background="#e6eef4",foreground=MUTED)
+        self.status_label=MathLabel(root,textvariable=self.status,size=10,color=MUTED,style="Status.TLabel",padding=(6,1));self.status_label.grid(row=2,column=0,sticky="ew")
         self.fig=Figure(figsize=(10.0,6.0),dpi=100)
         self.plots=Plots(self.fig);self.canvas=FigureCanvasTkAgg(self.fig,master=body);self.canvas.get_tk_widget().configure(width=680,height=470);self.canvas.get_tk_widget().grid(row=0,column=1,sticky="nsew")
         self.canvas.mpl_connect("button_press_event",self.chart_seek)
         self.sync();self.render();root.protocol("WM_DELETE_WINDOW",self.close)
     def control(self,parent,i,k,label):
         from tkinter import ttk,StringVar
-        ttk.Label(parent,text=label,width=10).grid(row=i,column=0,sticky="w",pady=0)
+        if "$" in label:MathLabel(parent,text=label,size=10).grid(row=i,column=0,sticky="w",pady=0)
+        else:ttk.Label(parent,text=label).grid(row=i,column=0,sticky="w",pady=0)
         var=StringVar();self.vars[k]=var
         lo,hi=self.limits(k);scale=ttk.Scale(parent,from_=lo,to=hi,length=100,orient="horizontal",command=lambda val,key=k:self.change_scale(key,val));scale.grid(row=i,column=1,sticky="ew",padx=3,pady=0);self.scales[k]=scale
         e=ttk.Entry(parent,width=7,justify="right",textvariable=var);e.grid(row=i,column=2,sticky="e",pady=0)
@@ -331,7 +420,7 @@ class App:
                 v=self.clock.t if k=="t" else getattr(self.p,k)
                 lo,hi=self.limits(k);self.scales[k].configure(from_=lo,to=hi);self.scales[k].set(v)
                 self.vars[k].set(fmt(v,3 if k=="t" else (0 if k=="N" else 2),fixed=True).replace("−","-"))
-            self.amp_note.set("ŝ max. = "+fmt(self.p.Amax,1)+" cm; Zugfedern.")
+            self.amp_note.set(r"$\hat{s}_{\mathrm{max}}$ = "+fmt_ui(self.p.Amax,1)+" cm; Zugfedern.")
             self.phase.set(self.p.phase)
         finally:self.updating=False
     def change_scale(self,k,val):
@@ -397,15 +486,16 @@ class App:
         if self.closing:return
         p=self.p;t=self.clock.t;d=self.plots.update(p,t,self.individual.get(),self.resultant.get(),self.law.get(),self.marks)
         e1,e2,x,F0=balance(p.D1,p.D2)
-        self.readout.set("Ruhelage: "+fmt(x*100,2)+" cm    𝐹₀ = "+fmt(F0,2)+" N\n"+
-            "ŝ = "+fmt(p.A,2)+" cm       𝐷* = "+fmt(p.D,2)+" N/m\n"+
-            "𝑠 = "+fmt(float(d["s"])*100,2)+" cm    𝑣 = "+fmt(float(d["v"]),2)+" m/s")
+        self.readout.set(r"$x_{\mathrm{Gl}}$ = "+fmt_ui(x*100,2)+" cm    "+r"$F_0$ = "+fmt_ui(F0,2)+" N\n"+
+            r"$\hat{s}$ = "+fmt_ui(p.A,2)+" cm    "+r"$D^*$ = "+fmt_ui(p.D,2)+" N/m\n"+
+            r"$s$ = "+fmt_ui(float(d["s"])*100,2)+" cm    "+r"$v$ = "+fmt_ui(float(d["v"]),2)+" m/s")
         if self.theory.get():
-            self.theory_label.configure(text="𝑇 = "+fmt(p.T,4)+" s   ·   𝑓 = "+fmt(p.f,4)+" Hz\nω = "+fmt(p.omega,4)+" rad/s\n𝑇 = 2π√(𝑚/(𝐷₁ + 𝐷₂))")
+            self.theory_text.set(r"$T$ = "+fmt_ui(p.T,4)+" s  ·  "+r"$f$ = "+fmt_ui(p.f,4)+" Hz\n"+
+                r"$\omega$ = "+fmt_ui(p.omega,4)+" rad/s    "+r"$T=2\pi\sqrt{m/D^*}$")
             self.theory_label.grid()
         else:self.theory_label.grid_remove()
         m1,m2=self.marks;delt=None if m1 is None or m2 is None else abs(m2-m1)
-        self.mark_text.set("𝑡₁: "+("—" if m1 is None else fmt(m1,3)+" s")+"   𝑡₂: "+("—" if m2 is None else fmt(m2,3)+" s")+"\nΔ𝑡: "+("—" if delt is None else fmt(delt,3)+" s"))
+        self.mark_text.set(r"$t_1$: "+("—" if m1 is None else fmt_ui(m1,3)+" s")+"   "+r"$t_2$: "+("—" if m2 is None else fmt_ui(m2,3)+" s")+"   "+r"$\Delta t$: "+("—" if delt is None else fmt_ui(delt,3)+" s"))
         self.canvas.draw_idle()
     def close(self):
         self.closing=True;self.stop();self.root.destroy()

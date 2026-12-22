@@ -17,6 +17,83 @@ from matplotlib.patches import Rectangle, FancyArrowPatch
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
+# Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
+# falls back to another font on Windows, so draw math labels with MathText.
+import tkinter as _tk
+import tkinter.ttk as _ttk
+import tkinter.font as _tkfont
+import matplotlib as _mpl
+from matplotlib import font_manager as _font_manager
+from matplotlib.mathtext import MathTextParser as _MathTextParser
+from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
+from functools import lru_cache as _lru_cache
+import numpy as _np
+
+UI_FONT = "DejaVu Sans"
+_math_parser = _MathTextParser("agg")
+
+def setup_math_typography(root):
+    """Select a sans font available to both Tk and Matplotlib."""
+    global UI_FONT
+    available = {x.casefold():x for x in _tkfont.families(root)}
+    for preferred in ("Arial","DejaVu Sans","Liberation Sans"):
+        if preferred.casefold() not in available: continue
+        try:
+            _font_manager.findfont(_font_manager.FontProperties(family=[preferred]),fallback_to_default=False)
+        except ValueError: continue
+        UI_FONT = preferred
+        break
+    _mpl.rcParams.update({"font.family":"sans-serif","font.sans-serif":[UI_FONT,"DejaVu Sans"],
+        "mathtext.fontset":"custom","mathtext.rm":UI_FONT,
+        "mathtext.it":UI_FONT+":italic","mathtext.bf":UI_FONT+":bold",
+        "mathtext.sf":UI_FONT,"mathtext.cal":UI_FONT+":italic",
+        "mathtext.tt":UI_FONT,"mathtext.fallback":"stixsans","mathtext.default":"it"})
+    _math_rgba.cache_clear()
+    return UI_FONT
+
+@_lru_cache(maxsize=256)
+def _math_rgba(line, size, dpi, color, family):
+    prop=_font_manager.FontProperties(family=[family],size=size,weight="normal")
+    parsed=_math_parser.parse(line,dpi=dpi,prop=prop)
+    alpha=_np.asarray(parsed.image,dtype=_np.uint8)
+    rgba=_np.empty((alpha.shape[0],alpha.shape[1],4),dtype=_np.uint8)
+    rgba[:,:,:3]=_ImageColor.getrgb(color)[:3];rgba[:,:,3]=alpha
+    return _Image.fromarray(rgba,"RGBA")
+
+def math_photo(master, text, size=10, color="#253946"):
+    """Rendered, transparent mixed math/text; multiline values align left."""
+    dpi=round(float(master.winfo_fpixels("1i")))
+    content=str(text).splitlines() or [" "]
+    imgs=[_math_rgba(line or " ",float(size),dpi,color,UI_FONT) for line in content]
+    # Stable label height, enough space for descenders and subscripts.
+    lineheight=max(round(size*dpi/72*1.35),max(im.height+3 for im in imgs))
+    canvas=_Image.new("RGBA",(max(im.width for im in imgs)+3,lineheight*len(imgs)))
+    for i,im in enumerate(imgs):canvas.alpha_composite(im,(1,i*lineheight+(lineheight-im.height)//2))
+    return _ImageTk.PhotoImage(canvas,master=master)
+
+class MathLabel(_ttk.Label):
+    """MathText label with an optional StringVar; native Tk controls stay native."""
+    def __init__(self,master,text="",textvariable=None,size=10,color="#253946",**kw):
+        self._math_var=textvariable;self._math_text=text;self._math_size=size;self._math_color=color;self._math_last=None
+        kw.pop("font",None);kw.pop("foreground",None)
+        super().__init__(master,**kw)
+        self._math_trace=None
+        if textvariable is not None:self._math_trace=textvariable.trace_add("write",self._redraw_math)
+        self._redraw_math()
+        self.bind("<Destroy>",self._remove_math_trace,add="+")
+    def _redraw_math(self,*_):
+        new=str(self._math_var.get() if self._math_var is not None else self._math_text)
+        if new==self._math_last:return
+        self._math_last=new
+        self._math_image=math_photo(self,new,self._math_size,self._math_color)
+        self.configure(image=self._math_image)
+    def _remove_math_trace(self,event):
+        if event.widget is self and self._math_trace is not None:
+            try:self._math_var.trace_remove("write",self._math_trace)
+            except _tk.TclError:pass
+            self._math_trace=None
+
+
 INK="#253946"; BLUE="#246da3"; RED="#ba3b42"; GREEN="#21815e"; PURPLE="#805ca4"; GREY="#7a8791"; GRID="#e0e6ea"; BG="#f2f6f9"; WHITE="#ffffff"; NAVY="#193c58"
 POT=GREEN; KIN=BLUE; TOTAL=INK
 @dataclass(frozen=True)
@@ -60,21 +137,31 @@ def fmt(x,d=3):
         return fmt(x/10**e,d)+" · 10"+sup
     return f"{x:.{d}f}".rstrip("0").rstrip(".").replace(".",",") if d else f"{x:.0f}"
 
+def fmt_math(x,d=3):
+    """Decimal comma, upright numerical text, real superscript for powers of ten."""
+    x=float(x)
+    if x==0 or abs(x)<1e-12:return "0"
+    if abs(x)<10**(-d) or abs(x)>=1e5:
+        e=math.floor(math.log10(abs(x)))
+        return fmt(x/10**e,d).replace("-", "−")+r" $\cdot 10^{"+str(e)+"}$"
+    return fmt(x,d).replace("-", "−")
+
 def parse(s):
     v=float(s.replace("−","-").replace(",",".").strip())
     if not math.isfinite(v):raise ValueError("Nur endliche Zahlen erlaubt.")
     return v
 
 class App:
-    specs=(("m","Masse 𝑚 / kg",.1,.6,.01,2),("D","Richtgröße 𝐷 / N/m",5,30,.5,1),("amp","Amplitude ŝ / cm",0,15,.1,1),("N","Zeitraum / Perioden",1,4,1,0),("speed","Tempo ×",.1,2,.1,1))
+    specs=(("m",r"Masse $m$ / kg",.1,.6,.01,2),("D",r"Richtgröße $D$ / N/m",5,30,.5,1),("amp",r"Amplitude $\hat{s}$ / cm",0,15,.1,1),("N","Zeitraum / Perioden",1,4,1,0),("speed","Tempo ×",.1,2,.1,1))
     def __init__(self,root):
+        setup_math_typography(root)
         self.root=root; self.p=Params();self.t=0.;self.running=False;self.last=time.monotonic();self.sync=False
         root.title("08 – Energie bei harmonischen Schwingungen")
         root.geometry("1320x716");root.minsize(1000,645);root.configure(bg=BG)
-        sty=ttk.Style(root);sty.theme_use("clam");sty.configure("TFrame",background=BG);sty.configure("TLabel",background=BG,foreground=INK,font=("DejaVu Sans",10));sty.configure("TButton",font=("DejaVu Sans",10));sty.configure("TCheckbutton",background=BG,foreground=INK,font=("DejaVu Sans",10))
-        head=tk.Frame(root,bg=NAVY);head.pack(fill="x")
-        tk.Label(head,text="08  Energie bei harmonischen Schwingungen",fg=WHITE,bg=NAVY,font=("DejaVu Sans",17,"bold"),padx=12,pady=8,anchor="w").pack(side="left")
-        tk.Label(head,text="Mechanische Schwingungen · Kursstufe JG1/JG2",fg=WHITE,bg=NAVY,font=("DejaVu Sans",10),padx=12).pack(side="right")
+        sty=ttk.Style(root);sty.theme_use("clam");sty.configure("TFrame",background=BG);sty.configure("TLabel",background=BG,foreground=INK,font=(UI_FONT,10));sty.configure("TButton",font=(UI_FONT,10));sty.configure("TCheckbutton",background=BG,foreground=INK,font=(UI_FONT,10));sty.configure("TEntry",font=(UI_FONT,10))
+        head=tk.Frame(root,bg="#f5f7fa");head.pack(fill="x")
+        tk.Label(head,text="08  Energie bei harmonischen Schwingungen",fg="#203248",bg="#f5f7fa",font=(UI_FONT,19,"bold"),padx=12,pady=8,anchor="w").pack(side="left")
+        tk.Label(head,text="Kursstufe JG1/JG2",fg="#536477",bg="#f5f7fa",font=(UI_FONT,10),padx=12).pack(side="right")
         self.figure=Figure(figsize=(12,5.3),dpi=100,facecolor=WHITE)
         gs=self.figure.add_gridspec(2,2,width_ratios=(1.,1.24),height_ratios=(1.,1.16),left=.075,right=.95,top=.95,bottom=.135,wspace=.31,hspace=.46)
         self.motion=self.figure.add_subplot(gs[0,0]);self.et=self.figure.add_subplot(gs[0,1]);self.es=self.figure.add_subplot(gs[1,0]);self.st=self.figure.add_subplot(gs[1,1])
@@ -84,10 +171,10 @@ class App:
         for i,(key,label,lo,hi,step,d) in enumerate(self.specs):
             controls.columnconfigure(i,weight=1)
             f=ttk.Frame(controls,padding=(4,0));f.grid(row=0,column=i,sticky="ew")
-            ttk.Label(f,text=label).grid(row=0,column=0,columnspan=2,sticky="w")
+            MathLabel(f,text=label,size=10,color=INK).grid(row=0,column=0,columnspan=2,sticky="w")
             v=tk.DoubleVar(value=getattr(self.p,key));self.vars[key]=v
             sc=ttk.Scale(f,from_=lo,to=hi,variable=v,command=lambda val,k=key:self.slider(k,val));sc.grid(row=1,column=0,sticky="ew",pady=4)
-            e=ttk.Entry(f,width=7,justify="right");e.insert(0,fmt(getattr(self.p,key),d));e.grid(row=1,column=1,padx=(5,0))
+            e=ttk.Entry(f,width=7,justify="right",font=(UI_FONT,10));e.insert(0,fmt(getattr(self.p,key),d));e.grid(row=1,column=1,padx=(5,0))
             f.columnconfigure(0,weight=1)
             e.bind("<Return>",lambda ev,k=key:self.commit(k));e.bind("<FocusOut>",lambda ev,k=key:self.commit(k))
             self.entries[key]=e;self.scales[key]=sc
@@ -96,7 +183,7 @@ class App:
         self.begin=ttk.Button(bar,text="Anfang",command=self.rewind,width=10);self.begin.pack(side="left",padx=5)
         self.resetbut=ttk.Button(bar,text="Zurücksetzen",command=self.reset,width=15);self.resetbut.pack(side="left",padx=5)
         self.timevar=tk.DoubleVar(value=0.);self.timescale=ttk.Scale(bar,from_=0,to=self.end,variable=self.timevar,command=self.scrub);self.timescale.pack(side="left",fill="x",expand=True,padx=8)
-        self.lbltime=ttk.Label(bar,text="",width=18);self.lbltime.pack(side="right")
+        self.time_text=tk.StringVar(value=r"$t$ = 0 s");time_box=ttk.Frame(bar,width=145,height=24);time_box.pack(side="right",fill="y");time_box.pack_propagate(False);self.lbltime=MathLabel(time_box,textvariable=self.time_text,size=10,color=INK);self.lbltime.pack(side="left")
         row=ttk.Frame(root,padding=(10,3))
         self.visible={};self.checks={}
         for label,key in [("Potenzielle Energie","ep"),("Kinetische Energie","ek"),("Gesamtenergie","eg")]:
@@ -107,11 +194,11 @@ class App:
     @property
     def end(self):return self.p.N*self.p.T
     def axes(self,ax,title,xlabel,ylabel):
-        ax.set_title(title,loc="left",fontweight="bold",fontsize=12,color=INK,pad=7);ax.set_xlabel(xlabel);ax.set_ylabel(ylabel)
-        ax.spines[["top","right"]].set_visible(False);ax.grid(color=GRID,linewidth=.7);ax.tick_params(labelsize=9)
+        ax.set_title(title,loc="left",fontweight="bold",fontsize=12,color=INK,pad=7);ax.set_xlabel(xlabel,fontsize=10,color=INK);ax.set_ylabel(ylabel,fontsize=10,color=INK)
+        ax.spines[["top","right"]].set_visible(False);ax.grid(color=GRID,linewidth=.7);ax.tick_params(labelsize=10)
         ax.xaxis.set_major_locator(MaxNLocator(6));ax.yaxis.set_major_locator(MaxNLocator(5))
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt(x,2)))
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda y,pos:fmt(y,3)))
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt_math(x,2)))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda y,pos:fmt_math(y,3)))
     def build_plots(self):
         for ax in (self.motion,self.et,self.es,self.st):ax.clear()
         ax=self.motion;ax.set(xlim=(0,1),ylim=(0,1));ax.axis("off");ax.set_title("Horizontaler Federschwinger",loc="left",fontsize=12,fontweight="bold",color=INK)
@@ -120,15 +207,15 @@ class App:
         ax.plot([.1,.1],[.30,.56],color=INK,lw=3)
         for y in np.linspace(.31,.54,8):ax.plot([.075,.1],[y-.015,y],color=GREY,lw=.8)
         ax.axvline(.55,color=GREY,ls="--",ymin=.19,ymax=.70,lw=1)
-        ax.text(.55,.17,"Ruhelage",ha="center",color=GREY,fontsize=9)
+        ax.text(.55,.17,"Ruhelage",ha="center",color=GREY,fontsize=10)
         ax.annotate(r"$s>0$",xy=(.92,.17),xytext=(.77,.17),arrowprops=dict(arrowstyle="->",color=PURPLE),color=PURPLE,va="center",fontsize=10)
         self.spring,=ax.plot([],[],color=INK,lw=1.5)
         self.block=Rectangle((.48,.31),.14,.20,facecolor="#68a38b",edgecolor=INK,lw=1.5,zorder=3);ax.add_patch(self.block)
-        self.sarrow=FancyArrowPatch((.55,.56),(.55,.56),color=PURPLE,arrowstyle="-|>",mutation_scale=12,lw=1.8);ax.add_patch(self.sarrow)
+        self.sarrow=FancyArrowPatch((.55,.53),(.55,.53),color=PURPLE,arrowstyle="-|>",mutation_scale=12,lw=1.8);ax.add_patch(self.sarrow)
         self.slabel=ax.text(.55,.65,"",ha="center",color=PURPLE,fontsize=10)
         self.readout=ax.text(.03,.99,"",fontsize=10,color=INK,va="top")
         self.epbar=Rectangle((.03,.04),0,.07,fc=POT);self.ekbar=Rectangle((.03,.04),0,.07,fc=KIN);ax.add_patch(self.epbar);ax.add_patch(self.ekbar)
-        ax.text(.99,.075,r"$E_\mathrm{pot}+E_\mathrm{kin}=E_\mathrm{ges}$",ha="right",va="center",fontsize=9,color=INK)
+        ax.text(.99,.075,r"$E_\mathrm{pot}+E_\mathrm{kin}=E_\mathrm{ges}$",ha="right",va="center",fontsize=10,color=INK)
         self.axes(self.et,"Energie im Zeitverlauf",r"$t$ / s",r"$E$ / J")
         self.axes(self.es,"Energie und Auslenkung",r"$s$ / cm",r"$E$ / J")
         self.axes(self.st,"Auslenkung im Zeitverlauf",r"$t$ / s",r"$s$ / cm")
@@ -141,17 +228,17 @@ class App:
             self.dots[key],=self.et.plot([],[],"o",color=color,ms=5)
             self.poslines[key],=self.es.plot([],[],color=color,lw=2,ls=ls,label=labs[key])
             self.posdots[key],=self.es.plot([],[],"o",color=color,ms=5)
-        self.et.legend(loc="upper right",fontsize=8,ncol=3,framealpha=.9,handletextpad=.4,columnspacing=.8)
-        self.es.legend(loc="upper center",fontsize=9,ncol=3,framealpha=.9)
+        self.et.legend(loc="upper right",fontsize=10,ncol=3,framealpha=.9,handletextpad=.4,columnspacing=.8)
+        self.es.legend(loc="upper center",fontsize=10,ncol=3,framealpha=.9)
         self.time_marker=self.et.axvline(0,color=GREY,ls=":",lw=1)
         self.spos_marker=self.es.axvline(0,color=GREY,ls=":",lw=1)
         self.st_line,=self.st.plot([],[],color=PURPLE,lw=2)
         self.st_dot,=self.st.plot([],[],"o",color=PURPLE,ms=5)
         self.st_marker=self.st.axvline(0,color=GREY,ls=":",lw=1)
-        self.st.text(.98,.95,r"$T_E=\frac{T}{2}$  ·  $f_E=2\,f$ für $\hat{s}>0$",transform=self.st.transAxes,ha="right",va="top",color=INK,fontsize=10)
+        self.st.text(.98,.95,r"$T_\mathrm{E}=\frac{T}{2}$  ·  $f_\mathrm{E}=2\,f$ für $\hat{s}>0$",transform=self.st.transAxes,ha="right",va="top",color=INK,fontsize=10)
         self.configure_axes()
     def configure_axes(self):
-        Emax=max(self.p.E,.001)*1.38;amax=max(self.p.amp,1)*1.2
+        Emax=max(self.p.E,.001)*1.58;amax=max(self.p.amp,1)*1.2
         self.et.set(xlim=(0,self.end),ylim=(0,Emax))
         self.es.set(xlim=(-amax,amax),ylim=(0,Emax))
         self.st.set(xlim=(0,self.end),ylim=(-amax,amax))
@@ -180,16 +267,16 @@ class App:
         xx=start+(end-start)*u
         yy=.41+.042*np.sin(2*np.pi*14*u)*np.sin(np.pi*u)**.25
         self.spring.set_data(xx,yy)
-        self.sarrow.set_positions((.55,.56),(x,.56));self.sarrow.set_visible(abs(x-.55)>1e-6)
-        self.slabel.set_position(((x+.55)/2,.60));self.slabel.set_text(r"$s$")
+        self.sarrow.set_positions((.55,.53),(x,.53));self.sarrow.set_visible(abs(x-.55)>1e-6)
+        self.slabel.set_position(((x+.55)/2,.55));self.slabel.set_text(r"$s$")
         # Reference zero E_pot at equilibrium.
-        self.readout.set_text(r"$s$ = "+fmt(now["s"]*100,2)+" cm    "+r"$v$ = "+fmt(now["v"],3)+" m/s\n"+
-             r"$E_\mathrm{pot}$ = "+fmt(now["ep"],4)+" J    "+r"$E_\mathrm{kin}$ = "+fmt(now["ek"],4)+" J\n"+
-             r"$E_\mathrm{ges}$ = "+fmt(p.E,4)+" J    "+r"$T$ = "+fmt(p.T,3)+" s")
+        self.readout.set_text(r"$s$ = "+fmt_math(now["s"]*100,2)+" cm    "+r"$v$ = "+fmt_math(now["v"],3)+" m/s\n"+
+             r"$E_\mathrm{pot}$ = "+fmt_math(now["ep"],4)+" J    "+r"$E_\mathrm{kin}$ = "+fmt_math(now["ek"],4)+" J\n"+
+             r"$E_\mathrm{ges}$ = "+fmt_math(p.E,4)+" J    "+r"$T$ = "+fmt_math(p.T,3)+" s")
         frac=float(now["ep"])/p.E if p.E else 0
         self.epbar.set_width(.46*frac if p.E else 0)
         self.ekbar.set_x(.03+.46*frac);self.ekbar.set_width(.46*(1-frac) if p.E else 0)
-        self.sync=True;self.timevar.set(self.t);self.lbltime.configure(text="𝑡 = "+fmt(self.t,3)+" s");self.sync=False
+        self.sync=True;self.timevar.set(self.t);self.time_text.set(r"$t$ = "+fmt_math(self.t,3)+" s");self.sync=False
         if draw:self.canvas.draw_idle()
     def change(self,key,val):
         if key=="N":val=int(val)

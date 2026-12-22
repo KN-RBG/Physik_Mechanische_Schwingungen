@@ -25,7 +25,7 @@ from matplotlib.patches import Rectangle, FancyArrowPatch
 from matplotlib.ticker import FuncFormatter, MaxNLocator, MultipleLocator
 
 G=9.81; L0=.30
-INK="#253946"; NAVY="#193c58"; BLUE="#1759a7"; GREEN="#16805d"; RED="#b6383d"; PURPLE="#805ca4"; MUTED="#536477"; GRID="#dce4ec"; BG="#f2f6f9"; WHITE="#ffffff"; BORDER="#d4dfe8"
+INK="#253946"; NAVY="#193c58"; BLUE="#1759a7"; GREEN="#16805d"; RED="#b6383d"; PURPLE="#805ca4"; MUTED="#536477"; GRID="#dce4ec"; BG="#f5f7fa"; WHITE="#ffffff"; BORDER="#d4dfe8"
 PARAM_LIMITS={"m":(.10,.60,.01),"D":(5.,30.,.5),"A":(0.,15.,.1)}
 SUPERS=str.maketrans("-+0123456789","⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹")
 
@@ -124,7 +124,7 @@ class Measurement:
     number:int;m:float;D:float;A:float;N:int;dt:float
     def __post_init__(self):
         Params(self.m,self.D,self.A)
-        if self.A<=0:raise ValueError("Bei ŝ = 0 ist keine Schwingung messbar. Wähle eine positive Amplitude.")
+        if self.A<=0:raise ValueError("Bei einer Amplitude von null ist keine Schwingung messbar. Wähle eine positive Amplitude.")
         if not isinstance(self.N,int) or not 1<=self.N<=1000:raise ValueError("N muss eine ganze Zahl zwischen 1 und 1000 sein.")
         if not math.isfinite(self.dt) or self.dt<.001:raise ValueError("Die gemessene Gesamtzeit muss mindestens 0,001 s betragen.")
     @property
@@ -155,14 +155,14 @@ class Measurements:
 
 # Analysis variables are independent selectors; there is deliberately no automatic theory-based fit.
 AXES={
- '𝑚 / kg':(r'$m$ / kg',lambda r,T:r.m),
- '𝐷 / (N/m)':(r'$D$ / N/m',lambda r,T:r.D),
- 'ŝ / cm':(r'$\hat{s}$ / cm',lambda r,T:r.A),
- '𝑇 / s':(r'$T$ / s',lambda r,T:T),
- '𝑇² / s²':(r'$T^2$ / s$^2$',lambda r,T:T*T),
- '√𝑚 / √kg':(r'$\sqrt{m}$ / $\sqrt{\mathrm{kg}}$',lambda r,T:math.sqrt(r.m)),
- '1/𝐷 / (m/N)':(r'$1/D$ / m/N',lambda r,T:1/r.D),
- '1/√𝐷 / √(m/N)':(r'$1/\sqrt{D}$ / $\sqrt{\mathrm{m/N}}$',lambda r,T:1/math.sqrt(r.D))}
+ 'Masse':(r'$m$ / kg',lambda r,T:r.m),
+ 'Richtgröße':(r'$D$ / N/m',lambda r,T:r.D),
+ 'Amplitude':(r'$\hat{s}$ / cm',lambda r,T:r.A),
+ 'Periodendauer':(r'$T$ / s',lambda r,T:T),
+ 'Periode quadriert':(r'$T^2$ / s$^2$',lambda r,T:T*T),
+ 'Wurzel Masse':(r'$\sqrt{m}$ / $\sqrt{\mathrm{kg}}$',lambda r,T:math.sqrt(r.m)),
+ 'Kehrwert Richtgröße':(r'$1/D$ / m/N',lambda r,T:1/r.D),
+ 'Kehrwert Wurzel Richtgröße':(r'$1/\sqrt{D}$ / $\sqrt{\mathrm{m/N}}$',lambda r,T:1/math.sqrt(r.D))}
 AXIS_KEYS=list(AXES)
 FIT_NAMES=['Keine','Lineare Ausgleichsgerade','Ursprungsgerade','Konstante Funktion','Wurzelfunktion','Umgekehrt proportionale Wurzelfunktion']
 
@@ -183,11 +183,11 @@ class Fit:
         raise ValueError('Keine Ausgleichsfunktion.')
     @property
     def formula(self):
-        if self.name==FIT_NAMES[1]:return f'y = a·x + b     a = {fmt(self.a,4)}, b = {fmt(self.b,4)}'
-        if self.name==FIT_NAMES[2]:return f'y = a·x     a = {fmt(self.a,4)}'
-        if self.name==FIT_NAMES[3]:return f'y = c     c = {fmt(self.a,4)}'
-        if self.name==FIT_NAMES[4]:return f'y = a·√x     a = {fmt(self.a,4)}'
-        return f'y = a/√x     a = {fmt(self.a,4)}'
+        if self.name==FIT_NAMES[1]:return f'$y=a\\,x+b$     $a$ = {fmt(self.a,4)}, $b$ = {fmt(self.b,4)}'
+        if self.name==FIT_NAMES[2]:return f'$y=a\\,x$     $a$ = {fmt(self.a,4)}'
+        if self.name==FIT_NAMES[3]:return f'$y=c$     $c$ = {fmt(self.a,4)}'
+        if self.name==FIT_NAMES[4]:return f'$y=a\\,\\sqrt{{x}}$     $a$ = {fmt(self.a,4)}'
+        return f'$y=a/\\sqrt{{x}}$     $a$ = {fmt(self.a,4)}'
 
 def calculate_fit(name,x,y):
     x=np.asarray(x,float);y=np.asarray(y,float)
@@ -212,7 +212,84 @@ def calculate_fit(name,x,y):
     if not math.isfinite(a):raise ValueError('Ausgleichsfunktion nicht bestimmbar.')
     return Fit(name,a)
 
-# Tkinter is imported only for interactive launch, so physics and export tests run headless.
+# Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
+# falls back to another font on Windows, so draw math labels with MathText.
+import tkinter as _tk
+import tkinter.ttk as _ttk
+import tkinter.font as _tkfont
+import matplotlib as _mpl
+from matplotlib import font_manager as _font_manager
+from matplotlib.mathtext import MathTextParser as _MathTextParser
+from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
+from functools import lru_cache as _lru_cache
+import numpy as _np
+
+UI_FONT = "DejaVu Sans"
+_math_parser = _MathTextParser("agg")
+
+def setup_math_typography(root):
+    """Select a sans font available to both Tk and Matplotlib."""
+    global UI_FONT
+    available = {x.casefold():x for x in _tkfont.families(root)}
+    for preferred in ("Arial","DejaVu Sans","Liberation Sans"):
+        if preferred.casefold() not in available: continue
+        try:
+            _font_manager.findfont(_font_manager.FontProperties(family=[preferred]),fallback_to_default=False)
+        except ValueError: continue
+        UI_FONT = preferred
+        break
+    _mpl.rcParams.update({"font.family":"sans-serif","font.sans-serif":[UI_FONT,"DejaVu Sans"],
+        "mathtext.fontset":"custom","mathtext.rm":UI_FONT,
+        "mathtext.it":UI_FONT+":italic","mathtext.bf":UI_FONT+":bold",
+        "mathtext.sf":UI_FONT,"mathtext.cal":UI_FONT+":italic",
+        "mathtext.tt":UI_FONT,"mathtext.fallback":"stixsans","mathtext.default":"it"})
+    _math_rgba.cache_clear()
+    return UI_FONT
+
+@_lru_cache(maxsize=256)
+def _math_rgba(line, size, dpi, color, family):
+    prop=_font_manager.FontProperties(family=[family],size=size,weight="normal")
+    parsed=_math_parser.parse(line,dpi=dpi,prop=prop)
+    alpha=_np.asarray(parsed.image,dtype=_np.uint8)
+    rgba=_np.empty((alpha.shape[0],alpha.shape[1],4),dtype=_np.uint8)
+    rgba[:,:,:3]=_ImageColor.getrgb(color)[:3];rgba[:,:,3]=alpha
+    return _Image.fromarray(rgba,"RGBA")
+
+def math_photo(master, text, size=10, color="#253946"):
+    """Rendered, transparent mixed math/text; multiline values align left."""
+    dpi=round(float(master.winfo_fpixels("1i")))
+    content=str(text).splitlines() or [" "]
+    imgs=[_math_rgba(line or " ",float(size),dpi,color,UI_FONT) for line in content]
+    # Stable label height, enough space for descenders and subscripts.
+    lineheight=max(round(size*dpi/72*1.35),max(im.height+3 for im in imgs))
+    canvas=_Image.new("RGBA",(max(im.width for im in imgs)+3,lineheight*len(imgs)))
+    for i,im in enumerate(imgs):canvas.alpha_composite(im,(1,i*lineheight+(lineheight-im.height)//2))
+    return _ImageTk.PhotoImage(canvas,master=master)
+
+class MathLabel(_ttk.Label):
+    """MathText label with an optional StringVar; native Tk controls stay native."""
+    def __init__(self,master,text="",textvariable=None,size=10,color="#253946",**kw):
+        self._math_var=textvariable;self._math_text=text;self._math_size=size;self._math_color=color;self._math_last=None
+        kw.pop("font",None);kw.pop("foreground",None)
+        super().__init__(master,**kw)
+        self._math_trace=None
+        if textvariable is not None:self._math_trace=textvariable.trace_add("write",self._redraw_math)
+        self._redraw_math()
+        self.bind("<Destroy>",self._remove_math_trace,add="+")
+    def _redraw_math(self,*_):
+        new=str(self._math_var.get() if self._math_var is not None else self._math_text)
+        if new==self._math_last:return
+        self._math_last=new
+        self._math_image=math_photo(self,new,self._math_size,self._math_color)
+        self.configure(image=self._math_image)
+    def _remove_math_trace(self,event):
+        if event.widget is self and self._math_trace is not None:
+            try:self._math_var.trace_remove("write",self._math_trace)
+            except _tk.TclError:pass
+            self._math_trace=None
+
+
+# MathText renders every mathematical Tk label without Unicode font fallback.
 class App:
     def __init__(self,root):
         import tkinter as tk
@@ -221,56 +298,66 @@ class App:
         self.tk,self.ttk,self.dialog,self.message=tk,ttk,filedialog,messagebox;self.root=root;self.Canvas=FigureCanvasTkAgg
         self.p=DEFAULT;self.clock=Clock();self.measurements=Measurements();self.mark=[0.,0.];self.drag=None;self.updating=False;self.last_plot_t=-1.;self.after_id=None;self.closed=False
         root.title('05 – Periodendauer und Richtgröße | Physik Kursstufe JG1/JG2');sw,sh=root.winfo_screenwidth(),root.winfo_screenheight();root.geometry(f'{min(1340,sw-32)}x{min(790,sh-46)}+10+10');root.minsize(min(980,sw-20),min(620,sh-20));root.configure(bg=BG);root.columnconfigure(0,weight=1);root.rowconfigure(1,weight=1)
-        self.setup_style();self.status=tk.StringVar(value='Experimentiermodus: Miss die Periodendauer selbst mit Stoppuhr oder Zeitmarken.');self.mode=tk.StringVar(value='Experimentiermodus');self.nvar=tk.StringVar(value='5');self.window=tk.StringVar(value='10 s');self.xkey=tk.StringVar(value=AXIS_KEYS[0]);self.ykey=tk.StringVar(value=AXIS_KEYS[3]);self.fitname=tk.StringVar(value=FIT_NAMES[0]);self.theory_compare=tk.BooleanVar(value=False);self.paramvars={};self.scales={};self.entries={};self.markvars=[tk.StringVar(value='0,000'),tk.StringVar(value='0,000')];self.markscales=[]
-        header=tk.Frame(root,bg=NAVY,padx=12,pady=8);header.grid(row=0,column=0,sticky='ew');header.columnconfigure(0,weight=1)
-        tk.Label(header,text='05 – Periodendauer und Richtgröße',font=('Arial',19,'bold'),bg=NAVY,fg='white',anchor='w').grid(row=0,column=0,sticky='w');tk.Label(header,text='Kursstufe JG1/JG2 · Virtuelles Federschwerependel',font=('Arial',10),bg=NAVY,fg='#d6e8f4',anchor='w').grid(row=1,column=0,sticky='w')
-        box=ttk.Combobox(header,textvariable=self.mode,values=['Experimentiermodus','Demonstrationsmodus'],state='readonly',width=22,font=('Arial',11));box.grid(row=0,column=1,rowspan=2,sticky='e');box.bind('<<ComboboxSelected>>',lambda _:self.mode_changed());self.mode_box=box
+        setup_math_typography(root);self.setup_style();self.status=tk.StringVar(value='Experimentiermodus: Miss die Periodendauer selbst mit Stoppuhr oder Zeitmarken.');self.mode=tk.StringVar(value='Experimentiermodus');self.nvar=tk.StringVar(value='5');self.window=tk.StringVar(value='10 s');self.xkey=tk.StringVar(value=AXIS_KEYS[0]);self.ykey=tk.StringVar(value=AXIS_KEYS[3]);self.fitname=tk.StringVar(value=FIT_NAMES[0]);self.theory_compare=tk.BooleanVar(value=False);self.paramvars={};self.scales={};self.entries={};self.markvars=[tk.StringVar(value='0,000'),tk.StringVar(value='0,000')];self.markscales=[]
+        header=tk.Frame(root,bg=BG,padx=12,pady=6);header.grid(row=0,column=0,sticky='ew');header.columnconfigure(0,weight=1)
+        tk.Label(header,text='05 – Periodendauer und Richtgröße',font=(UI_FONT,19,'bold'),bg=BG,fg='#203248',anchor='w').grid(row=0,column=0,sticky='w');tk.Label(header,text='Kursstufe JG1/JG2 · Virtuelles Federschwerependel',font=(UI_FONT,10),bg=BG,fg=MUTED,anchor='w').grid(row=1,column=0,sticky='w')
+        box=ttk.Combobox(header,textvariable=self.mode,values=['Experimentiermodus','Demonstrationsmodus'],state='readonly',width=22,font=(UI_FONT,10));box.grid(row=0,column=1,rowspan=2,sticky='e');box.bind('<<ComboboxSelected>>',lambda _:self.mode_changed());self.mode_box=box
         self.tabs=ttk.Notebook(root);self.tabs.grid(row=1,column=0,sticky='nsew',padx=8,pady=(5,3));self.exp=ttk.Frame(self.tabs,padding=6);self.analysis=ttk.Frame(self.tabs,padding=6);self.tabs.add(self.exp,text='Experiment');self.tabs.add(self.analysis,text='Messwertauswertung');self.tabs.bind('<<NotebookTabChanged>>',self.tab_changed)
         ttk.Label(root,textvariable=self.status,style='Status.TLabel',padding=(10,4),anchor='w').grid(row=2,column=0,sticky='ew')
         self.build_experiment();self.build_analysis();self.sync_params();self.sync_marker();self.refresh_watch();self.update_theory();self.refresh_table();self.draw_experiment();self.draw_analysis();root.protocol('WM_DELETE_WINDOW',self.close);self.after_id=root.after(33,self.tick)
     def setup_style(self):
-        ttk=self.ttk;style=ttk.Style(self.root);style.theme_use('clam');style.configure('.',font=('Arial',10),background=BG,foreground=INK);style.configure('TFrame',background=BG);style.configure('Card.TFrame',background=WHITE);style.configure('TLabel',background=BG,foreground=INK);style.configure('Card.TLabel',background=WHITE,foreground=INK);style.configure('Muted.TLabel',background=WHITE,foreground=MUTED,font=('Arial',9));style.configure('Strong.TLabel',background=WHITE,foreground=INK,font=('Arial',12,'bold'));style.configure('Readout.TLabel',background=WHITE,foreground=BLUE,font=('Arial',17,'bold'));style.configure('Status.TLabel',background='#e6eef4',foreground=MUTED,font=('Arial',9));style.configure('TLabelframe',background=WHITE,bordercolor=BORDER,relief='solid',borderwidth=1);style.configure('TLabelframe.Label',background=WHITE,foreground=NAVY,font=('Arial',11,'bold'));style.configure('TButton',padding=(7,5),background='#eef4f8',foreground=INK,bordercolor='#afc2d0');style.map('TButton',background=[('active','#dcebf4'),('disabled','#edf1f4')]);style.configure('Primary.TButton',background=BLUE,foreground=WHITE);style.map('Primary.TButton',background=[('active','#124a8b'),('disabled','#9db4ca')],foreground=[('disabled',WHITE)]);style.configure('TNotebook',background=BG,borderwidth=0);style.configure('TNotebook.Tab',padding=(15,5),background='#dce6ee',foreground=INK);style.map('TNotebook.Tab',background=[('selected',WHITE)],foreground=[('selected',NAVY)]);style.configure('Treeview',background=WHITE,fieldbackground=WHITE,rowheight=25,font=('Arial',10),borderwidth=1);style.configure('Treeview.Heading',font=('Arial',10,'bold'),background='#e8f0f7',foreground=INK);style.map('Treeview',background=[('selected','#c1d9f3')],foreground=[('selected',INK)]);style.configure('Card.TCheckbutton',background=WHITE,foreground=INK)
+        ttk=self.ttk;style=ttk.Style(self.root);style.theme_use('clam');style.configure('.',font=(UI_FONT,10),background=BG,foreground=INK);style.configure('TFrame',background=BG);style.configure('Card.TFrame',background=WHITE);style.configure('TLabel',background=BG,foreground=INK);style.configure('Card.TLabel',background=WHITE,foreground=INK);style.configure('Muted.TLabel',background=WHITE,foreground=MUTED,font=(UI_FONT,9));style.configure('Strong.TLabel',background=WHITE,foreground=INK,font=(UI_FONT,10,'normal'));style.configure('Readout.TLabel',background=WHITE,foreground=BLUE,font=(UI_FONT,10,'normal'));style.configure('Status.TLabel',background='#e6eef4',foreground=MUTED,font=(UI_FONT,9));style.configure('TLabelframe',background=WHITE,bordercolor=BORDER,relief='solid',borderwidth=1);style.configure('TLabelframe.Label',background=WHITE,foreground=NAVY,font=(UI_FONT,12,'bold'));style.configure('TButton',padding=(7,5),background='#eef4f8',foreground=INK,bordercolor='#afc2d0');style.map('TButton',background=[('active','#dcebf4'),('disabled','#edf1f4')]);style.configure('Primary.TButton',background=BLUE,foreground=WHITE);style.map('Primary.TButton',background=[('active','#124a8b'),('disabled','#9db4ca')],foreground=[('disabled',WHITE)]);style.configure('TNotebook',background=BG,borderwidth=0);style.configure('TNotebook.Tab',padding=(15,5),background='#dce6ee',foreground=INK);style.map('TNotebook.Tab',background=[('selected',WHITE)],foreground=[('selected',NAVY)]);style.configure('Treeview',background=WHITE,fieldbackground=WHITE,rowheight=25,font=(UI_FONT,10),borderwidth=1);style.configure('Treeview.Heading',font=(UI_FONT,10,'normal'),background='#e8f0f7',foreground=INK);style.map('Treeview',background=[('selected','#c1d9f3')],foreground=[('selected',INK)]);style.configure('Card.TCheckbutton',background=WHITE,foreground=INK)
     def panel(self,parent,title,pad=8):return self.ttk.LabelFrame(parent,text=title,padding=pad)
     def button(self,parent,text,command,primary=False):return self.ttk.Button(parent,text=text,command=command,style='Primary.TButton' if primary else 'TButton')
-    def label(self,parent,text='',variable=None,style='Card.TLabel',**kw):
+    def label(self,parent,text='',variable=None,style='Card.TLabel',math_label=False,**kw):
+        if math_label or '$' in text:
+            color=kw.pop('foreground',BLUE if style=='Readout.TLabel' else MUTED if style=='Muted.TLabel' else INK)
+            return MathLabel(parent,text=text,textvariable=variable,size=10,color=color,style=style,**kw)
         return self.ttk.Label(parent,text=text,textvariable=variable,style=style,**kw) if variable is not None else self.ttk.Label(parent,text=text,style=style,**kw)
     def build_experiment(self):
         tk,ttk=self.tk,self.ttk;f=self.exp;f.columnconfigure(0,weight=4,minsize=340);f.columnconfigure(1,weight=7,minsize=520);f.rowconfigure(0,weight=1)
         left=ttk.Frame(f);left.grid(row=0,column=0,sticky='nsew',padx=(0,5));left.columnconfigure(0,weight=1);left.rowconfigure(0,weight=1,minsize=200)
         motion=self.panel(left,'Federschwerependel',5);motion.grid(row=0,column=0,sticky='nsew',pady=(0,6));motion.rowconfigure(0,weight=1);motion.columnconfigure(0,weight=1)
-        self.motion_fig=Figure(figsize=(3.9,2.4),dpi=100,facecolor=WHITE);self.motion_ax=self.motion_fig.add_axes([.012,.025,.975,.955]);self.motion_canvas=self.Canvas(self.motion_fig,master=motion);self.motion_canvas.get_tk_widget().grid(row=0,column=0,sticky='nsew');self.s_read=tk.StringVar();self.label(motion,variable=self.s_read,style='Muted.TLabel',anchor='center').grid(row=1,column=0,sticky='ew')
+        self.motion_fig=Figure(figsize=(3.9,2.4),dpi=100,facecolor=WHITE);self.motion_ax=self.motion_fig.add_axes([.012,.025,.975,.955]);self.motion_canvas=self.Canvas(self.motion_fig,master=motion);self.motion_canvas.get_tk_widget().grid(row=0,column=0,sticky='nsew');self.s_read=tk.StringVar();self.label(motion,variable=self.s_read,math_label=True,style='Muted.TLabel',anchor='center').grid(row=1,column=0,sticky='ew')
         par=self.panel(left,'Versuchsparameter',7);par.grid(row=1,column=0,sticky='ew');par.columnconfigure(1,weight=1)
-        for i,(k,name,unit) in enumerate([('m','𝑚 / kg','Masse'),('D','𝐷 / N/m','Richtgröße'),('A','ŝ / cm','Amplitude')]):
+        for i,(k,name,unit) in enumerate([('m','$m$ / kg','Masse'),('D','$D$ / N/m','Richtgröße'),('A','$\\hat{s}$ / cm','Amplitude')]):
             self.label(par,name).grid(row=i,column=0,sticky='w',padx=(0,7),pady=2);v=tk.StringVar();self.paramvars[k]=v;lo,hi,step=PARAM_LIMITS[k];s=ttk.Scale(par,from_=lo,to=hi,orient='horizontal',command=lambda x,key=k:self.slider_changed(key,x));s.grid(row=i,column=1,sticky='ew',padx=3,pady=4);self.scales[k]=s;e=ttk.Entry(par,width=8,textvariable=v,justify='right');e.grid(row=i,column=2,padx=(5,0),pady=2);self.entries[k]=e;e.bind('<Return>',lambda ev,key=k:self.commit_param(key));e.bind('<FocusOut>',lambda ev,key=k:self.commit_param(key));e.bind('<Escape>',lambda ev,key=k:self.sync_params())
         self.amp_hint=tk.StringVar();self.label(par,variable=self.amp_hint,style='Muted.TLabel').grid(row=3,column=0,columnspan=3,sticky='w',pady=(3,0))
         self.label(par,'Tempo').grid(row=4,column=0,sticky='w',pady=3);self.speedvar=tk.StringVar(value='1');self.speed_scale=ttk.Scale(par,from_=.1,to=2,orient='horizontal',command=self.speed_changed);self.speed_scale.grid(row=4,column=1,sticky='ew',padx=3,pady=4);self.speed_entry=ttk.Entry(par,width=8,textvariable=self.speedvar,justify='right');self.speed_entry.grid(row=4,column=2,padx=(5,0),pady=2);self.speed_entry.bind('<Return>',lambda _:self.commit_speed());self.speed_entry.bind('<FocusOut>',lambda _:self.commit_speed());self.label(par,'Wiedergabetempo × (physikalische Simulationszeit)',style='Muted.TLabel').grid(row=5,column=0,columnspan=3,sticky='w')
         action=ttk.Frame(par,style='Card.TFrame');action.grid(row=6,column=0,columnspan=3,sticky='ew',pady=(5,0));[action.columnconfigure(i,weight=1) for i in range(3)];self.play_btn=self.button(action,'Start',self.toggle,True);self.play_btn.grid(row=0,column=0,sticky='ew',padx=(0,3));self.rewind_btn=self.button(action,'Anfang',self.rewind);self.rewind_btn.grid(row=0,column=1,sticky='ew',padx=3);self.reset_btn=self.button(action,'Startwerte',self.reset_params);self.reset_btn.grid(row=0,column=2,sticky='ew',padx=(3,0))
         right=ttk.Frame(f);right.grid(row=0,column=1,sticky='nsew',padx=(5,0));right.columnconfigure(0,weight=1);right.rowconfigure(0,weight=1,minsize=215)
         chart=self.panel(right,'Zeitdiagramm',5);chart.grid(row=0,column=0,sticky='nsew',pady=(0,6));chart.columnconfigure(0,weight=1);chart.rowconfigure(1,weight=1)
-        top=ttk.Frame(chart,style='Card.TFrame');top.grid(row=0,column=0,sticky='ew');top.columnconfigure(1,weight=1);self.label(top,'Zeitfenster:').grid(row=0,column=0,sticky='w',padx=(2,4));win=ttk.Combobox(top,textvariable=self.window,values=['5 s','10 s','20 s','40 s','60 s','120 s'],state='readonly',width=8);win.grid(row=0,column=1,sticky='w');win.bind('<<ComboboxSelected>>',lambda _:self.draw_experiment());self.t_read=tk.StringVar();self.label(top,variable=self.t_read,style='Strong.TLabel').grid(row=0,column=2,sticky='e',padx=4)
-        self.time_fig=Figure(figsize=(7,3.0),dpi=100,facecolor=WHITE);self.time_ax=self.time_fig.add_axes([.10,.25,.87,.71]);self.time_canvas=self.Canvas(self.time_fig,master=chart);self.time_canvas.get_tk_widget().grid(row=1,column=0,sticky='nsew');self.time_canvas.mpl_connect('button_press_event',self.chart_press);self.time_canvas.mpl_connect('motion_notify_event',self.chart_motion);self.time_canvas.mpl_connect('button_release_event',lambda _:setattr(self,'drag',None));
+        top=ttk.Frame(chart,style='Card.TFrame');top.grid(row=0,column=0,sticky='ew');top.columnconfigure(1,weight=1);self.label(top,'Zeitfenster:').grid(row=0,column=0,sticky='w',padx=(2,4));win=ttk.Combobox(top,textvariable=self.window,values=['5 s','10 s','20 s','40 s','60 s','120 s'],state='readonly',width=8);win.grid(row=0,column=1,sticky='w');win.bind('<<ComboboxSelected>>',lambda _:self.draw_experiment());self.t_read=tk.StringVar();self.label(top,variable=self.t_read,math_label=True,style='Strong.TLabel').grid(row=0,column=2,sticky='e',padx=4)
+        self.time_fig=Figure(figsize=(7,3.0),dpi=100,facecolor=WHITE);self.time_ax=self.time_fig.add_axes([.10,.25,.87,.71]);self.time_canvas=self.Canvas(self.time_fig,master=chart);self.time_canvas.get_tk_widget().grid(row=1,column=0,sticky='nsew');self.time_canvas.get_tk_widget().bind('<Configure>',self.resize_time_plot,add='+');self.time_canvas.mpl_connect('button_press_event',self.chart_press);self.time_canvas.mpl_connect('motion_notify_event',self.chart_motion);self.time_canvas.mpl_connect('button_release_event',lambda _:setattr(self,'drag',None));
         markframe=ttk.Frame(chart,style='Card.TFrame');markframe.grid(row=2,column=0,sticky='ew',padx=2,pady=(0,1));markframe.columnconfigure(1,weight=1);markframe.columnconfigure(4,weight=1)
         for j in range(2):
-            col=j*3;self.label(markframe,['𝑡₁ / s','𝑡₂ / s'][j],foreground=[PURPLE,GREEN][j]).grid(row=0,column=col,sticky='w',padx=(0,3));s=ttk.Scale(markframe,from_=0,to=0,orient='horizontal',command=lambda v,k=j:self.marker_changed(k,v));s.grid(row=0,column=col+1,sticky='ew',padx=3);self.markscales.append(s);e=ttk.Entry(markframe,textvariable=self.markvars[j],width=9,justify='right');e.grid(row=0,column=col+2,padx=(2,8));e.bind('<Return>',lambda ev,k=j:self.commit_marker(k));e.bind('<FocusOut>',lambda ev,k=j:self.commit_marker(k))
-        self.delta_read=tk.StringVar();self.label(markframe,variable=self.delta_read,style='Strong.TLabel').grid(row=1,column=0,columnspan=6,sticky='w',pady=(3,0));self.marker_hint=tk.StringVar(value='Zeitmarken mit der Maus ziehen oder über Regler/Eingabefeld setzen.');self.label(markframe,variable=self.marker_hint,style='Muted.TLabel',wraplength=640).grid(row=2,column=0,columnspan=6,sticky='w')
-        watch=self.panel(right,'Virtuelle Stoppuhr und Messwertaufnahme',8);watch.grid(row=1,column=0,sticky='ew');watch.columnconfigure(1,weight=1);watch.columnconfigure(3,weight=1);self.watch_read=tk.StringVar();self.label(watch,variable=self.watch_read,style='Readout.TLabel').grid(row=0,column=0,columnspan=2,sticky='w');self.watch_state=tk.StringVar();self.label(watch,variable=self.watch_state,style='Muted.TLabel').grid(row=0,column=2,columnspan=2,sticky='e')
+            col=j*3;self.label(markframe,['$t_1$ / s','$t_2$ / s'][j],foreground=[PURPLE,GREEN][j]).grid(row=0,column=col,sticky='w',padx=(0,3));s=ttk.Scale(markframe,from_=0,to=0,orient='horizontal',command=lambda v,k=j:self.marker_changed(k,v));s.grid(row=0,column=col+1,sticky='ew',padx=3);self.markscales.append(s);e=ttk.Entry(markframe,textvariable=self.markvars[j],width=9,justify='right');e.grid(row=0,column=col+2,padx=(2,8));e.bind('<Return>',lambda ev,k=j:self.commit_marker(k));e.bind('<FocusOut>',lambda ev,k=j:self.commit_marker(k))
+        self.delta_read=tk.StringVar();self.label(markframe,variable=self.delta_read,math_label=True,style='Strong.TLabel').grid(row=1,column=0,columnspan=6,sticky='w',pady=(3,0));self.marker_hint=tk.StringVar(value='Zeitmarken mit der Maus ziehen oder über Regler/Eingabefeld setzen.');self.label(markframe,variable=self.marker_hint,style='Muted.TLabel',wraplength=640).grid(row=2,column=0,columnspan=6,sticky='w')
+        watch=self.panel(right,'Virtuelle Stoppuhr und Messwertaufnahme',8);watch.grid(row=1,column=0,sticky='ew');watch.columnconfigure(1,weight=1);watch.columnconfigure(3,weight=1);self.watch_read=tk.StringVar();self.label(watch,variable=self.watch_read,math_label=True,style='Readout.TLabel').grid(row=0,column=0,columnspan=2,sticky='w');self.watch_state=tk.StringVar();self.label(watch,variable=self.watch_state,style='Muted.TLabel').grid(row=0,column=2,columnspan=2,sticky='e')
         wactions=ttk.Frame(watch,style='Card.TFrame');wactions.grid(row=1,column=0,columnspan=4,sticky='ew',pady=(4,4));[wactions.columnconfigure(i,weight=1) for i in range(3)];self.watch_start_btn=self.button(wactions,'Stoppuhr Start',self.watch_start,True);self.watch_start_btn.grid(row=0,column=0,sticky='ew',padx=(0,3));self.watch_stop_btn=self.button(wactions,'Stopp',self.watch_stop);self.watch_stop_btn.grid(row=0,column=1,sticky='ew',padx=3);self.watch_reset_btn=self.button(wactions,'Null',self.watch_reset);self.watch_reset_btn.grid(row=0,column=2,sticky='ew',padx=(3,0))
-        self.label(watch,'Schwingungen 𝑁:').grid(row=2,column=0,sticky='w',padx=(0,5));self.n_entry=ttk.Entry(watch,textvariable=self.nvar,width=7,justify='right');self.n_entry.grid(row=2,column=1,sticky='w');self.n_entry.bind('<Return>',lambda _:self.refresh_watch());self.n_entry.bind('<FocusOut>',lambda _:self.refresh_watch());self.meas_read=tk.StringVar();self.label(watch,variable=self.meas_read,style='Strong.TLabel').grid(row=2,column=2,columnspan=2,sticky='e')
-        rec=ttk.Frame(watch,style='Card.TFrame');rec.grid(row=3,column=0,columnspan=4,sticky='ew',pady=(5,0));rec.columnconfigure(0,weight=1);rec.columnconfigure(1,weight=1);self.record_btn=self.button(rec,'Stoppuhrmessung übernehmen',lambda:self.record('watch'),True);self.record_btn.grid(row=0,column=0,sticky='ew',padx=(0,3));self.marks_btn=self.button(rec,'Messung aus Zeitmarken übernehmen',lambda:self.record('marks'));self.marks_btn.grid(row=0,column=1,sticky='ew',padx=(3,0));self.label(watch,'Die Stoppuhr misst Simulationszeit; bei Pause der Bewegung läuft sie nicht weiter.',style='Muted.TLabel',wraplength=680).grid(row=4,column=0,columnspan=4,sticky='w',pady=(4,0));self.theory_text=tk.StringVar();self.theory_label=self.label(watch,variable=self.theory_text,style='Strong.TLabel',foreground=GREEN,wraplength=630);self.theory_label.grid(row=5,column=0,columnspan=4,sticky='w',pady=(3,0));self.theory_label.grid_remove()
+        self.label(watch,'Schwingungen $N$:').grid(row=2,column=0,sticky='w',padx=(0,5));self.n_entry=ttk.Entry(watch,textvariable=self.nvar,width=7,justify='right');self.n_entry.grid(row=2,column=1,sticky='w');self.n_entry.bind('<Return>',lambda _:self.refresh_watch());self.n_entry.bind('<FocusOut>',lambda _:self.refresh_watch());self.meas_read=tk.StringVar();self.label(watch,variable=self.meas_read,math_label=True,style='Strong.TLabel').grid(row=2,column=2,columnspan=2,sticky='e')
+        rec=ttk.Frame(watch,style='Card.TFrame');rec.grid(row=3,column=0,columnspan=4,sticky='ew',pady=(5,0));rec.columnconfigure(0,weight=1);rec.columnconfigure(1,weight=1);self.record_btn=self.button(rec,'Stoppuhrmessung übernehmen',lambda:self.record('watch'),True);self.record_btn.grid(row=0,column=0,sticky='ew',padx=(0,3));self.marks_btn=self.button(rec,'Messung aus Zeitmarken übernehmen',lambda:self.record('marks'));self.marks_btn.grid(row=0,column=1,sticky='ew',padx=(3,0));self.label(watch,'Die Stoppuhr misst Simulationszeit; bei Pause der Bewegung läuft sie nicht weiter.',style='Muted.TLabel',wraplength=680).grid(row=4,column=0,columnspan=4,sticky='w',pady=(4,0));self.theory_text=tk.StringVar();self.theory_label=self.label(watch,variable=self.theory_text,math_label=True,style='Strong.TLabel',foreground=GREEN,wraplength=630);self.theory_label.grid(row=5,column=0,columnspan=4,sticky='w',pady=(3,0));self.theory_label.grid_remove()
         self.make_motion_artists();self.make_time_artists()
     def build_analysis(self):
         tk,ttk=self.tk,self.ttk;f=self.analysis;f.columnconfigure(0,weight=6,minsize=505);f.columnconfigure(1,weight=5,minsize=360);f.rowconfigure(0,weight=1)
-        table=self.panel(f,'Messwerttabelle',7);table.grid(row=0,column=0,sticky='nsew',padx=(0,5));table.columnconfigure(0,weight=1);table.rowconfigure(1,weight=1);self.count_text=tk.StringVar();self.label(table,variable=self.count_text,style='Muted.TLabel').grid(row=0,column=0,columnspan=2,sticky='w',pady=(0,5));cols=('nr','m','D','A','N','dt','T');self.tree=ttk.Treeview(table,columns=cols,show='headings',selectmode='browse');heading=['Nr.','𝑚 / kg','𝐷 / N/m','ŝ / cm','𝑁','Δ𝑡 / s','𝑇 / s'];widths=[46,78,88,72,48,93,95];
-        for k,title,w in zip(cols,heading,widths):self.tree.heading(k,text=title);self.tree.column(k,width=w,minwidth=max(42,w-20),anchor='e',stretch=True)
+        table=self.panel(f,'Messwerttabelle',7);table.grid(row=0,column=0,sticky='nsew',padx=(0,5));table.columnconfigure(0,weight=1);table.rowconfigure(1,weight=1);self.count_text=tk.StringVar();self.label(table,variable=self.count_text,style='Muted.TLabel').grid(row=0,column=0,columnspan=2,sticky='w',pady=(0,5));cols=('nr','m','D','A','N','dt','T');self.tree=ttk.Treeview(table,columns=cols,show='headings',selectmode='browse');heading=['Nr.','$m$ / kg','$D$ / N/m','$\\hat{s}$ / cm','$N$','$\\Delta t$ / s','$T$ / s'];widths=[46,78,88,72,48,93,95];
+        self.heading_images={}
+        for k,title,w in zip(cols,heading,widths):
+            self.heading_images[k]=math_photo(self.tree,title,size=10,color=INK)
+            self.tree.heading(k,image=self.heading_images[k],text='',anchor='center')
+            self.tree.column(k,width=w,minwidth=max(42,w-20),anchor='e',stretch=True)
         self.tree.grid(row=1,column=0,sticky='nsew');ys=ttk.Scrollbar(table,orient='vertical',command=self.tree.yview);ys.grid(row=1,column=1,sticky='ns');self.tree.configure(yscrollcommand=ys.set);xs=ttk.Scrollbar(table,orient='horizontal',command=self.tree.xview);xs.grid(row=2,column=0,sticky='ew');self.tree.configure(xscrollcommand=xs.set);self.tree.bind('<Double-1>',lambda _:self.edit_selected());self.tree.bind('<<TreeviewSelect>>',lambda _:self.refresh_selection())
-        a=ttk.Frame(table,style='Card.TFrame');a.grid(row=3,column=0,columnspan=2,sticky='ew',pady=(7,0));[a.columnconfigure(i,weight=1) for i in range(2)];self.edit_btn=self.button(a,'Ausgewählte Messung bearbeiten',self.edit_selected);self.edit_btn.grid(row=0,column=0,sticky='ew',padx=(0,3),pady=2);self.delete_btn=self.button(a,'Ausgewählte Messung löschen',self.delete_selected);self.delete_btn.grid(row=0,column=1,sticky='ew',padx=(3,0),pady=2);self.clear_btn=self.button(a,'Alle Messwerte löschen',self.clear_table);self.clear_btn.grid(row=1,column=0,sticky='ew',padx=(0,3),pady=2);self.csv_btn=self.button(a,'CSV exportieren',self.export_csv,True);self.csv_btn.grid(row=1,column=1,sticky='ew',padx=(3,0),pady=2);self.label(table,'T wird aus der gemessenen Gesamtzeit und N berechnet. Änderungen am Versuch verändern diese Tabelle nicht.',style='Muted.TLabel',wraplength=500).grid(row=4,column=0,columnspan=2,sticky='w',pady=(5,0))
+        a=ttk.Frame(table,style='Card.TFrame');a.grid(row=3,column=0,columnspan=2,sticky='ew',pady=(7,0));[a.columnconfigure(i,weight=1) for i in range(2)];self.edit_btn=self.button(a,'Ausgewählte Messung bearbeiten',self.edit_selected);self.edit_btn.grid(row=0,column=0,sticky='ew',padx=(0,3),pady=2);self.delete_btn=self.button(a,'Ausgewählte Messung löschen',self.delete_selected);self.delete_btn.grid(row=0,column=1,sticky='ew',padx=(3,0),pady=2);self.clear_btn=self.button(a,'Alle Messwerte löschen',self.clear_table);self.clear_btn.grid(row=1,column=0,sticky='ew',padx=(0,3),pady=2);self.csv_btn=self.button(a,'CSV exportieren',self.export_csv,True);self.csv_btn.grid(row=1,column=1,sticky='ew',padx=(3,0),pady=2);self.label(table,'Die Periodendauer wird aus Gesamtzeit und Schwingungszahl berechnet. Änderungen am Versuch verändern die Tabelle nicht.',style='Muted.TLabel',wraplength=500).grid(row=4,column=0,columnspan=2,sticky='w',pady=(5,0))
         graph=self.panel(f,'Grafische Auswertung',7);graph.grid(row=0,column=1,sticky='nsew',padx=(5,0));graph.columnconfigure(0,weight=1);graph.rowconfigure(3,weight=1)
-        opt=ttk.Frame(graph,style='Card.TFrame');opt.grid(row=0,column=0,sticky='ew');opt.columnconfigure(1,weight=1);opt.columnconfigure(3,weight=1);self.label(opt,'x-Achse:').grid(row=0,column=0,sticky='w',padx=(0,3));self.x_box=ttk.Combobox(opt,values=AXIS_KEYS,textvariable=self.xkey,state='readonly',width=14);self.x_box.grid(row=0,column=1,sticky='ew',padx=(0,6));self.label(opt,'y-Achse:').grid(row=0,column=2,sticky='w',padx=(0,3));self.y_box=ttk.Combobox(opt,values=AXIS_KEYS,textvariable=self.ykey,state='readonly',width=14);self.y_box.grid(row=0,column=3,sticky='ew');self.x_box.bind('<<ComboboxSelected>>',lambda _:self.draw_analysis());self.y_box.bind('<<ComboboxSelected>>',lambda _:self.draw_analysis());self.label(opt,'Ausgleich:').grid(row=1,column=0,sticky='w',pady=(6,0));self.fit_box=ttk.Combobox(opt,values=FIT_NAMES,textvariable=self.fitname,state='readonly',width=28);self.fit_box.grid(row=1,column=1,columnspan=3,sticky='ew',pady=(6,0));self.fit_box.bind('<<ComboboxSelected>>',lambda _:self.draw_analysis());self.theory_cb=ttk.Checkbutton(graph,text='Theoretische Vergleichspunkte anzeigen',variable=self.theory_compare,style='Card.TCheckbutton',command=self.draw_analysis);self.theory_cb.grid(row=1,column=0,sticky='w',pady=(5,1));self.theory_cb.grid_remove();self.fit_read=tk.StringVar();self.label(graph,variable=self.fit_read,style='Muted.TLabel',wraplength=440).grid(row=2,column=0,sticky='ew',pady=(5,1));self.analysis_fig=Figure(figsize=(5.4,4.2),dpi=100,facecolor=WHITE);self.analysis_ax=self.analysis_fig.add_axes([.15,.16,.80,.79]);self.analysis_canvas=self.Canvas(self.analysis_fig,master=graph);self.analysis_canvas.get_tk_widget().grid(row=3,column=0,sticky='nsew');self.label(graph,'Achsen und Ausgleichsfunktion frei wählen. Es werden nur aufgenommene Messpunkte verwendet.',style='Muted.TLabel',wraplength=450).grid(row=4,column=0,sticky='w',pady=(3,3));self.image_btn=self.button(graph,'Auswertungsdiagramm als Bild speichern',self.export_image,True);self.image_btn.grid(row=5,column=0,sticky='ew',pady=(1,0))
+        opt=ttk.Frame(graph,style='Card.TFrame');opt.grid(row=0,column=0,sticky='ew');opt.columnconfigure(1,weight=1);opt.columnconfigure(3,weight=1);self.label(opt,'$x$-Achse:').grid(row=0,column=0,sticky='w',padx=(0,3));self.x_box=ttk.Combobox(opt,values=AXIS_KEYS,textvariable=self.xkey,state='readonly',width=24);self.x_box.grid(row=0,column=1,columnspan=3,sticky='ew');self.label(opt,'$y$-Achse:').grid(row=1,column=0,sticky='w',padx=(0,3));self.y_box=ttk.Combobox(opt,values=AXIS_KEYS,textvariable=self.ykey,state='readonly',width=24);self.y_box.grid(row=1,column=1,columnspan=3,sticky='ew');self.x_box.bind('<<ComboboxSelected>>',lambda _:self.draw_analysis());self.y_box.bind('<<ComboboxSelected>>',lambda _:self.draw_analysis());self.label(opt,'Ausgleich:').grid(row=2,column=0,sticky='w',pady=(6,0));self.fit_box=ttk.Combobox(opt,values=FIT_NAMES,textvariable=self.fitname,state='readonly',width=28);self.fit_box.grid(row=2,column=1,columnspan=3,sticky='ew',pady=(6,0));self.fit_box.bind('<<ComboboxSelected>>',lambda _:self.draw_analysis());self.theory_cb=ttk.Checkbutton(graph,text='Theoretische Vergleichspunkte anzeigen',variable=self.theory_compare,style='Card.TCheckbutton',command=self.draw_analysis);self.theory_cb.grid(row=1,column=0,sticky='w',pady=(5,1));self.theory_cb.grid_remove();self.fit_read=tk.StringVar();self.label(graph,variable=self.fit_read,math_label=True,style='Muted.TLabel',wraplength=440).grid(row=2,column=0,sticky='ew',pady=(5,1));self.analysis_fig=Figure(figsize=(5.4,4.2),dpi=100,facecolor=WHITE);self.analysis_ax=self.analysis_fig.add_axes([.15,.16,.80,.79]);self.analysis_canvas=self.Canvas(self.analysis_fig,master=graph);self.analysis_canvas.get_tk_widget().grid(row=3,column=0,sticky='nsew');self.label(graph,'Achsen und Ausgleichsfunktion frei wählen. Es werden nur aufgenommene Messpunkte verwendet.',style='Muted.TLabel',wraplength=450).grid(row=4,column=0,sticky='w',pady=(3,3));self.image_btn=self.button(graph,'Auswertungsdiagramm als Bild speichern',self.export_image,True);self.image_btn.grid(row=5,column=0,sticky='ew',pady=(1,0))
     def make_motion_artists(self):
         ax=self.motion_ax;ax.axis('off');ax.set(xlim=(0,1.30));self.support=[]
         for x in [.24,.70]:
             ax.plot([x-.12,x+.12],[0,0],color=INK,lw=2);ax.text(x,-5,'unbelastet' if x==.24 else 'Bewegung',ha='center',va='bottom',fontsize=9,color=MUTED)
         self.spring0,=ax.plot([],[],color=MUTED,lw=1.35);self.spring1,=ax.plot([],[],color=INK,lw=1.6);self.mass=Rectangle((.63,0),.14,8,fc='#78aa93',ec=INK,lw=1.35,zorder=3);ax.add_patch(self.mass);self.label_mass=ax.text(.70,0,r'$m$',color=INK,ha='center',va='center',fontsize=10,zorder=4);self.free_line,=ax.plot([],[],color=MUTED,ls=':',lw=.9);self.eq_line,=ax.plot([],[],color=BLUE,ls='--',lw=1);self.free_text=ax.text(.025,0,r'$l_0$',color=MUTED,fontsize=9,va='bottom');self.eq_text=ax.text(.36,0,'Ruhelage',color=BLUE,fontsize=9,ha='right',va='center');self.s_arrow=FancyArrowPatch((.83,0),(.83,1),arrowstyle='-|>',mutation_scale=12,color=PURPLE,lw=1.7);ax.add_patch(self.s_arrow);self.s_text=ax.text(.855,0,r'$s$',color=PURPLE,fontsize=11,va='center');self.ruler=[];self.ruler_key=None
+    def resize_time_plot(self,event):
+        bottom=max(.10,min(.34,46/max(event.height,1)))
+        self.time_ax.set_position([.10,bottom,.87,.96-bottom]);self.time_canvas.draw_idle()
     def make_time_artists(self):
         ax=self.time_ax;ax.set_xlabel(r'$t$ / s',labelpad=4);ax.set_ylabel(r'$s$ / cm');ax.grid(True,color=GRID,lw=.8);ax.axhline(0,color=MUTED,lw=.8);ax.tick_params(labelsize=9);ax.xaxis.set_major_locator(MaxNLocator(8));ax.yaxis.set_major_locator(MaxNLocator(5));formatter=FuncFormatter(lambda v,_:fmt(v,2,False));ax.xaxis.set_major_formatter(formatter);ax.yaxis.set_major_formatter(formatter);[sp.set_color(BORDER) for sp in ax.spines.values()];self.trace,=ax.plot([],[],color=BLUE,lw=2.1);self.point,=ax.plot([],[],'o',color=BLUE,ms=5);self.vlines=[ax.axvline(0,color=c,lw=1.45,ls='--') for c in (PURPLE,GREEN)];self.vlabels=[ax.annotate(r'$t_'+str(i+1)+'$',xy=(0,1),xycoords=('data','axes fraction'),xytext=(4,-5),textcoords='offset points',ha='left',va='top',color=c,fontsize=10,bbox=dict(facecolor='white',edgecolor='none',alpha=.9,pad=1)) for i,c in enumerate((PURPLE,GREEN))]
     def sync_params(self):
@@ -313,18 +400,18 @@ class App:
     def watch_stop(self):self.clock.watch_stop();self.refresh_watch();self.status.set('Stoppuhr gestoppt. Gib die gezählte Schwingungsanzahl ein und übernimm die Messung.')
     def watch_reset(self):self.clock.watch_reset();self.refresh_watch();self.status.set('Stoppuhr zurückgesetzt; gespeicherte Messungen bleiben erhalten.')
     def refresh_watch(self):
-        self.watch_read.set('Δ𝑡 = '+f'{self.clock.watch:.3f}'.replace('.',',')+' s');self.watch_state.set(('läuft in Simulationszeit' if self.clock.running else 'wartet auf Bewegung') if self.clock.watch_running else 'gestoppt')
+        self.watch_read.set('$\\Delta t$ = '+f'{self.clock.watch:.3f}'.replace('.',',')+' s');self.watch_state.set(('läuft in Simulationszeit' if self.clock.running else 'wartet auf Bewegung') if self.clock.watch_running else 'gestoppt')
         self.watch_start_btn.configure(state='disabled' if self.clock.watch_running else 'normal');self.watch_stop_btn.configure(state='normal' if self.clock.watch_running else 'disabled')
         try:n=parse_count(self.nvar.get());dt=round(self.clock.watch,3);T=dt/n;valid=True
         except ValueError:n=0;dt=0.;T=0.;valid=False
-        self.meas_read.set('𝑇ₘₑₛₛ = '+fmt(T,4)+' s' if valid and not self.clock.watch_running and dt>=.001 else '𝑇ₘₑₛₛ = —')
+        self.meas_read.set('$T_{\\mathrm{mess}}$ = '+fmt(T,4)+' s' if valid and not self.clock.watch_running and dt>=.001 else '$T_{\\mathrm{mess}}$ = —')
         self.record_btn.configure(state='normal' if valid and not self.clock.watch_running and dt>=.001 and self.p.A>0 else 'disabled');self.marks_btn.configure(state='normal' if valid and round(abs(self.mark[1]-self.mark[0]),3)>=.001 and self.p.A>0 else 'disabled')
     def sync_marker(self):
         was=self.updating;self.updating=True
         try:
             for i,s in enumerate(self.markscales):s.configure(to=max(self.clock.t,0.001));s.set(self.mark[i]);self.markvars[i].set(f'{self.mark[i]:.3f}'.replace('.',','))
         finally:self.updating=was
-        self.delta_read.set('Δ𝑡 = |t₂ − t₁| = '+f'{abs(self.mark[1]-self.mark[0]):.3f}'.replace('.',',')+' s')
+        self.delta_read.set('$\\Delta t = |t_2-t_1|$ = '+f'{abs(self.mark[1]-self.mark[0]):.3f}'.replace('.',',')+' s')
     def update_marker_ranges(self):
         was=self.updating;self.updating=True
         try:
@@ -350,7 +437,7 @@ class App:
             if source=='watch' and self.clock.watch_running:raise ValueError('Stoppuhr zuerst stoppen.')
             N=parse_count(self.nvar.get());elapsed=self.clock.watch if source=='watch' else abs(self.mark[1]-self.mark[0]);r=self.measurements.add(self.p,N,elapsed)
         except ValueError as e:self.status.set(str(e));return
-        self.nvar.set(str(N));self.refresh_table();self.draw_analysis();self.status.set(f'Messung {r.number} übernommen: Δ𝑡 = {fmt(r.dt)} s, T = {fmt(r.T,4)} s. Weitere Messwerte in der Auswertung.');return r
+        self.nvar.set(str(N));self.refresh_table();self.draw_analysis();self.status.set(f'Messung {r.number} übernommen: Messzeit {fmt(r.dt)} s, Periodendauer {fmt(r.T,4)} s. Weitere Messwerte in der Auswertung.');return r
     def refresh_table(self):
         selected=self.tree.selection();sel=selected[0] if selected else None;self.tree.delete(*self.tree.get_children());
         for r in self.measurements.rows:self.tree.insert('', 'end',iid=str(r.number),values=(r.number,fmt(r.m,3,False),fmt(r.D,3,False),fmt(r.A,3,False),r.N,fmt(r.dt,3,False),fmt(r.T,5)))
@@ -364,13 +451,13 @@ class App:
         n=self.selected_number();
         if n is None:return None
         r=self.measurements.get(n);tk,ttk=self.tk,self.ttk;d=tk.Toplevel(self.root);d.title('Messung '+str(n)+' bearbeiten');d.transient(self.root);d.resizable(False,False);d.grab_set();pane=ttk.Frame(d,padding=14);pane.grid();fields={}
-        for i,(key,label,val) in enumerate([('m','𝑚 / kg',r.m),('D','𝐷 / N/m',r.D),('A','ŝ / cm',r.A),('N','𝑁',r.N),('dt','Δ𝑡 / s',r.dt)]):
-            ttk.Label(pane,text=label).grid(row=i,column=0,sticky='w',padx=(0,12),pady=4);v=tk.StringVar(value=fmt(val,3,False).replace('−','-'));e=ttk.Entry(pane,textvariable=v,width=15,justify='right');e.grid(row=i,column=1,sticky='ew',pady=4);fields[key]=v
-        err=tk.StringVar();ttk.Label(pane,text='T wird aus Δt und N berechnet.',foreground=MUTED).grid(row=5,column=0,columnspan=2,sticky='w',pady=3);ttk.Label(pane,textvariable=err,foreground=RED,wraplength=285).grid(row=6,column=0,columnspan=2,sticky='w')
+        for i,(key,label,val) in enumerate([('m','$m$ / kg',r.m),('D','$D$ / N/m',r.D),('A','$\\hat{s}$ / cm',r.A),('N','$N$',r.N),('dt','$\\Delta t$ / s',r.dt)]):
+            MathLabel(pane,text=label,size=10,color=INK).grid(row=i,column=0,sticky='w',padx=(0,12),pady=4);v=tk.StringVar(value=fmt(val,3,False).replace('−','-'));e=ttk.Entry(pane,textvariable=v,width=15,justify='right');e.grid(row=i,column=1,sticky='ew',pady=4);fields[key]=v
+        err=tk.StringVar();MathLabel(pane,text='$T$ wird aus $\\Delta t$ und $N$ berechnet.',size=10,color=MUTED).grid(row=5,column=0,columnspan=2,sticky='w',pady=3);ttk.Label(pane,textvariable=err,foreground=RED,wraplength=285).grid(row=6,column=0,columnspan=2,sticky='w')
         def save():
             try:p=Params(parse(fields['m'].get()),parse(fields['D'].get()),parse(fields['A'].get()));self.measurements.edit(n,p,parse_count(fields['N'].get()),parse(fields['dt'].get()))
             except ValueError as e:err.set(str(e));return
-            d.destroy();self.refresh_table();self.draw_analysis();self.status.set(f'Messung {n} bearbeitet; T aus Messzeit und N neu berechnet.')
+            d.destroy();self.refresh_table();self.draw_analysis();self.status.set(f'Messung {n} bearbeitet; Periodendauer aus Messzeit und Schwingungszahl neu berechnet.')
         btn=ttk.Button(pane,text='Speichern',command=save,style='Primary.TButton');btn.grid(row=7,column=0,sticky='ew',pady=(5,0),padx=(0,4));ttk.Button(pane,text='Abbrechen',command=d.destroy).grid(row=7,column=1,sticky='ew',pady=(5,0));d.bind('<Return>',lambda _:save());d.bind('<Escape>',lambda _:d.destroy());self.edit_dialog=d;self.edit_fields=fields;self.edit_save=save;return d
     def delete_selected(self):
         n=self.selected_number()
@@ -396,7 +483,7 @@ class App:
     def update_theory(self):
         demo=self.mode.get()=='Demonstrationsmodus'
         if demo:
-            self.theory_text.set(f'𝑇ₜₕ = {fmt(self.p.period,4)} s   ·   𝑓 = {fmt(self.p.frequency,4)} Hz   ·   ω = {fmt(self.p.omega,4)} rad/s\n𝑇 = 2π√(𝑚/𝐷)');self.theory_label.grid();self.theory_cb.grid()
+            self.theory_text.set(f'$T_{{\\mathrm{{th}}}}$ = {fmt(self.p.period,4)} s   ·   $f$ = {fmt(self.p.frequency,4)} Hz   ·   $\\omega$ = {fmt(self.p.omega,4)} rad/s\n$T = 2\\pi\\sqrt{{m/D}}$');self.theory_label.grid();self.theory_cb.grid()
         else:self.theory_compare.set(False);self.theory_label.grid_remove();self.theory_cb.grid_remove()
     def tab_changed(self,_=None):
         if not hasattr(self,'analysis_ax'):return
@@ -408,7 +495,7 @@ class App:
         ax=self.motion_ax;p=self.p;s=float(z['s'])*100;len0=L0*100;eq=(L0+p.extension)*100;cur=float(z['L'])*100;bodyh=max(5.,min(10.,.08*(eq+p.A+10)));bottom=eq+p.A+bodyh+12.;ax.set_ylim(bottom,-12.)
         def spring_data(x,length):
             lead=min(3.,length*.11);u=np.linspace(0,1,300);xs=x+.034*np.sin(2*np.pi*14*u)*np.sin(np.pi*u)**.25;ys=lead+(length-2*lead)*u;return np.r_[x,x,xs,x,x],np.r_[0,lead,ys,length-lead,length]
-        self.spring0.set_data(*spring_data(.24,len0));self.spring1.set_data(*spring_data(.70,cur));self.mass.set_xy((.63,cur));self.mass.set_height(bodyh);yc=cur+bodyh/2;ye=eq+bodyh/2;self.label_mass.set_position((.70,yc));self.free_line.set_data([.07,1.13],[len0,len0]);self.free_text.set_position((.05,len0));self.eq_line.set_data([.37,1.23],[ye,ye]);self.eq_text.set_position((.50,ye));self.s_arrow.set_positions((.83,ye),(.83,yc));self.s_arrow.set_visible(abs(s)>.001);self.s_text.set_position((.85,(yc+ye)/2));self.s_text.set_text(r'$s$' if abs(s)>.001 else r'$s=0$')
+        self.spring0.set_data(*spring_data(.24,len0));self.spring1.set_data(*spring_data(.70,cur));self.mass.set_xy((.63,cur));self.mass.set_height(bodyh);yc=cur+bodyh/2;ye=eq+bodyh/2;self.label_mass.set_position((.70,yc));self.free_line.set_data([.07,1.13],[len0,len0]);self.free_text.set_position((.05,len0));self.eq_line.set_data([.37,1.23],[ye,ye]);self.eq_text.set_position((.50,ye-2));self.s_arrow.set_positions((.83,ye),(.83,yc));self.s_arrow.set_visible(abs(s)>.001);self.s_text.set_position((.85,(yc+ye)/2));self.s_text.set_text(r'$s$' if abs(s)>.001 else r'$s=0$')
         key=(p,round(bodyh,3));
         if key!=self.ruler_key:
             for artist in self.ruler:artist.remove()
@@ -417,7 +504,7 @@ class App:
             for v in vals:
                 line,=ax.plot([1.045,1.075],[ye-v,ye-v],color=MUTED,lw=.9);self.ruler.append(line);self.ruler.append(ax.text(1.085,ye-v,fmt(v,0,False),fontsize=8,color=MUTED,va='center',ha='left'))
             self.ruler.append(ax.text(1.06,ye-extent-3,r'$s$ / cm',ha='center',fontsize=8.5,color=MUTED,va='bottom'));self.ruler.append(ax.text(.02,bottom-3,'Unbelastete Länge: 30 cm',color=MUTED,fontsize=8.3,va='bottom'));self.ruler.append(ax.text(.72,bottom-3,r'$s>0$ nach oben',color=PURPLE,fontsize=8.3,va='bottom',ha='center'))
-        self.s_read.set('s = '+fmt(s,2,False)+' cm · Ruhelage: Federverlängerung '+fmt(p.extension*100,2,False)+' cm');self.motion_canvas.draw_idle()
+        self.s_read.set('$s$ = '+fmt(s,2,False)+' cm · Ruhelage: Federverlängerung '+fmt(p.extension*100,2,False)+' cm');self.motion_canvas.draw_idle()
     def draw_experiment(self):
         if self.closed:return
         p=self.p;t=self.clock.t;z=model(p,t);self.draw_motion(z);ax=self.time_ax;window=float(self.window.get().split()[0]);start=max(0.,t-window);stop=start+window;self.trace.set_data([],[]) if t<=0 else None
@@ -428,7 +515,7 @@ class App:
             visible=start<=v<=t+1e-10;self.vlines[i].set_xdata([v,v]);self.vlines[i].set_visible(visible);self.vlabels[i].xy=(v,1);self.vlabels[i].set_visible(visible)
         # If both marks coincide, distinguish their labels by opposite sides.
         self.vlabels[0].set_ha('right' if abs(self.mark[0]-self.mark[1])<window*0.035 or self.mark[0]>stop-window*.07 else 'left');self.vlabels[0].set_position((-4,-5) if self.vlabels[0].get_ha()=='right' else (4,-5));self.vlabels[1].set_ha('right' if self.mark[1]>stop-window*.07 else 'left');self.vlabels[1].set_position((-4,-19) if abs(self.mark[0]-self.mark[1])<window*.035 and self.vlabels[1].get_ha()=='right' else ((-4,-5) if self.vlabels[1].get_ha()=='right' else (4,-5)))
-        self.marker_hint.set('Zeitmarke außerhalb des Zeitfensters: größeres Fenster wählen oder Zeitmarke verschieben.' if any(v<start-1e-8 for v in self.mark) else 'Zeitmarken mit der Maus ziehen oder über Regler/Eingabefeld setzen.');self.t_read.set('Simulationszeit  𝑡 = '+f'{t:.3f}'.replace('.',',')+' s');self.time_canvas.draw_idle()
+        self.marker_hint.set('Zeitmarke außerhalb des Zeitfensters: größeres Fenster wählen oder Zeitmarke verschieben.' if any(v<start-1e-8 for v in self.mark) else 'Zeitmarken mit der Maus ziehen oder über Regler/Eingabefeld setzen.');self.t_read.set('Simulationszeit  $t$ = '+f'{t:.3f}'.replace('.',',')+' s');self.time_canvas.draw_idle()
     def draw_analysis(self):
         ax=self.analysis_ax;ax.clear();xk=self.xkey.get();yk=self.ykey.get();x,y=xy(self.measurements.rows,xk,yk);ax.set_xlabel(AXES[xk][0]);ax.set_ylabel(AXES[yk][0]);ax.grid(True,color=GRID,lw=.8);ax.set_axisbelow(True);ax.tick_params(labelsize=9);ax.xaxis.set_major_locator(MaxNLocator(6));ax.yaxis.set_major_locator(MaxNLocator(6));formatter=FuncFormatter(lambda v,_:fmt(v,4));ax.xaxis.set_major_formatter(formatter);ax.yaxis.set_major_formatter(formatter);[s.set_color(BORDER) for s in ax.spines.values()]
         self.fit_read.set('Keine Ausgleichsfunktion ausgewählt.');self.active_fit=None

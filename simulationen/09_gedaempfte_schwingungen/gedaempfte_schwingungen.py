@@ -19,6 +19,83 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 from matplotlib.patches import Rectangle, FancyArrowPatch
 
+# Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
+# falls back to another font on Windows, so draw math labels with MathText.
+import tkinter as _tk
+import tkinter.ttk as _ttk
+import tkinter.font as _tkfont
+import matplotlib as _mpl
+from matplotlib import font_manager as _font_manager
+from matplotlib.mathtext import MathTextParser as _MathTextParser
+from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
+from functools import lru_cache as _lru_cache
+import numpy as _np
+
+UI_FONT = "DejaVu Sans"
+_math_parser = _MathTextParser("agg")
+
+def setup_math_typography(root):
+    """Select a sans font available to both Tk and Matplotlib."""
+    global UI_FONT
+    available = {x.casefold():x for x in _tkfont.families(root)}
+    for preferred in ("Arial","DejaVu Sans","Liberation Sans"):
+        if preferred.casefold() not in available: continue
+        try:
+            _font_manager.findfont(_font_manager.FontProperties(family=[preferred]),fallback_to_default=False)
+        except ValueError: continue
+        UI_FONT = preferred
+        break
+    _mpl.rcParams.update({"font.family":"sans-serif","font.sans-serif":[UI_FONT,"DejaVu Sans"],
+        "mathtext.fontset":"custom","mathtext.rm":UI_FONT,
+        "mathtext.it":UI_FONT+":italic","mathtext.bf":UI_FONT+":bold",
+        "mathtext.sf":UI_FONT,"mathtext.cal":UI_FONT+":italic",
+        "mathtext.tt":UI_FONT,"mathtext.fallback":"stixsans","mathtext.default":"it"})
+    _math_rgba.cache_clear()
+    return UI_FONT
+
+@_lru_cache(maxsize=256)
+def _math_rgba(line, size, dpi, color, family):
+    prop=_font_manager.FontProperties(family=[family],size=size,weight="normal")
+    parsed=_math_parser.parse(line,dpi=dpi,prop=prop)
+    alpha=_np.asarray(parsed.image,dtype=_np.uint8)
+    rgba=_np.empty((alpha.shape[0],alpha.shape[1],4),dtype=_np.uint8)
+    rgba[:,:,:3]=_ImageColor.getrgb(color)[:3];rgba[:,:,3]=alpha
+    return _Image.fromarray(rgba,"RGBA")
+
+def math_photo(master, text, size=10, color="#253946"):
+    """Rendered, transparent mixed math/text; multiline values align left."""
+    dpi=round(float(master.winfo_fpixels("1i")))
+    content=str(text).splitlines() or [" "]
+    imgs=[_math_rgba(line or " ",float(size),dpi,color,UI_FONT) for line in content]
+    # Stable label height, enough space for descenders and subscripts.
+    lineheight=max(round(size*dpi/72*1.35),max(im.height+3 for im in imgs))
+    canvas=_Image.new("RGBA",(max(im.width for im in imgs)+3,lineheight*len(imgs)))
+    for i,im in enumerate(imgs):canvas.alpha_composite(im,(1,i*lineheight+(lineheight-im.height)//2))
+    return _ImageTk.PhotoImage(canvas,master=master)
+
+class MathLabel(_ttk.Label):
+    """MathText label with an optional StringVar; native Tk controls stay native."""
+    def __init__(self,master,text="",textvariable=None,size=10,color="#253946",**kw):
+        self._math_var=textvariable;self._math_text=text;self._math_size=size;self._math_color=color;self._math_last=None
+        kw.pop("font",None);kw.pop("foreground",None)
+        super().__init__(master,**kw)
+        self._math_trace=None
+        if textvariable is not None:self._math_trace=textvariable.trace_add("write",self._redraw_math)
+        self._redraw_math()
+        self.bind("<Destroy>",self._remove_math_trace,add="+")
+    def _redraw_math(self,*_):
+        new=str(self._math_var.get() if self._math_var is not None else self._math_text)
+        if new==self._math_last:return
+        self._math_last=new
+        self._math_image=math_photo(self,new,self._math_size,self._math_color)
+        self.configure(image=self._math_image)
+    def _remove_math_trace(self,event):
+        if event.widget is self and self._math_trace is not None:
+            try:self._math_var.trace_remove("write",self._math_trace)
+            except _tk.TclError:pass
+            self._math_trace=None
+
+
 INK="#253946"; NAVY="#193c58"; BLUE="#1759a7"; GREEN="#16805d"; RED="#b6383d"
 PURPLE="#805ca4"; MUTED="#536477"; GRID="#dce4ec"; BG="#f2f6f9"; WHITE="#ffffff"
 BORDER="#d4dfe8"; DRY="#b6383d"; VISC="#1759a7"; IDEAL="#7d8992"
@@ -145,6 +222,7 @@ class App:
         from tkinter import ttk
         from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
         self.tk,self.ttk=tk,ttk;self.root=root
+        setup_math_typography(root)
         self.p=DEFAULT;self.t=0.;self.running=False;self.last=None;self.guard=False
         self.tempo=1.;self.win=6.;self.after_id=None;self.closed=False
         self.vars={};self.scales={};self.entries={}
@@ -158,57 +236,57 @@ class App:
         root.geometry(f"{min(1326,sw-32)}x{min(722,sh-40)}")
         root.minsize(980,650);root.configure(bg=BG)
         root.columnconfigure(0,weight=1);root.rowconfigure(1,weight=1)
-        header=tk.Frame(root,bg=NAVY,padx=12,pady=8);header.grid(row=0,column=0,sticky='ew')
-        tk.Label(header,text="09 – Gedämpfte Schwingungen",font=("Arial",19,"bold"),bg=NAVY,fg=WHITE).pack(anchor='w')
-        tk.Label(header,text="Kursstufe JG1/JG2 · Vergleich konstanter und geschwindigkeitsproportionaler Reibung",font=("Arial",10),bg=NAVY,fg="#d6e8f4").pack(anchor='w')
-        body=ttk.Frame(root,padding=(7,5));body.grid(row=1,column=0,sticky='nsew');body.columnconfigure(1,weight=1);body.rowconfigure(0,weight=1)
+        header=tk.Frame(root,bg='#f5f7fa',padx=12,pady=4);header.grid(row=0,column=0,sticky='ew')
+        tk.Label(header,text="09 – Gedämpfte Schwingungen",font=(UI_FONT,19,"bold"),bg='#f5f7fa',fg='#203248').pack(anchor='w')
+        tk.Label(header,text="Kursstufe JG1/JG2 · Vergleich konstanter und geschwindigkeitsproportionaler Reibung",font=(UI_FONT,10),bg='#f5f7fa',fg='#536477').pack(anchor='w')
+        body=ttk.Frame(root,padding=(7,3));body.grid(row=1,column=0,sticky='nsew');body.columnconfigure(1,weight=1);body.rowconfigure(0,weight=1)
         ctl=ttk.Frame(body);ctl.grid(row=0,column=0,sticky='nsw',padx=(0,7));ctl.columnconfigure(0,weight=1)
-        pbox=ttk.LabelFrame(ctl,text="Versuchsparameter",padding=5);pbox.grid(row=0,column=0,sticky='ew',pady=(0,6));pbox.columnconfigure(1,weight=1,minsize=106)
-        labels={"m":"𝑚 / kg","D":"𝐷 / N/m","amp":"ŝ / cm","F":"𝐹₀ / N","k":"𝑘 / kg/s"}
+        pbox=ttk.LabelFrame(ctl,text="Versuchsparameter",padding=3);pbox.grid(row=0,column=0,sticky='ew',pady=(0,2));pbox.columnconfigure(1,weight=1,minsize=85)
+        labels={"m":r"$m$ / kg","D":r"$D$ / N/m","amp":r"$\hat{s}$ / cm","F":r"$F_0$ / N","k":r"$k$ / kg/s"}
         for row,key in enumerate(LIMITS):
             a,b,step=LIMITS[key]
-            ttk.Label(pbox,text=labels[key],style='Card.TLabel',width=9).grid(row=row,column=0,sticky='w',pady=1)
+            MathLabel(pbox,text=labels[key],style='Card.TLabel',size=10).grid(row=row,column=0,sticky='w',pady=0)
             v=tk.StringVar(value=fmt(getattr(self.p,key)));self.vars[key]=v
-            sc=ttk.Scale(pbox,from_=a,to=b,command=lambda x,q=key:self.slider(q,x));sc.grid(row=row,column=1,sticky='ew',padx=4,pady=1);self.scales[key]=sc
-            e=ttk.Entry(pbox,textvariable=v,justify='right',width=10);e.grid(row=row,column=2,pady=1)
+            sc=ttk.Scale(pbox,from_=a,to=b,command=lambda x,q=key:self.slider(q,x));sc.grid(row=row,column=1,sticky='ew',padx=4,pady=0);self.scales[key]=sc
+            e=ttk.Entry(pbox,textvariable=v,justify='right',width=9);e.grid(row=row,column=2,pady=0)
             self.entries[key]=e;e.bind("<Return>",lambda ev,q=key:self.commit(q));e.bind("<FocusOut>",lambda ev,q=key:self.commit(q))
-        ttk.Label(pbox,text="𝐹₀: Gleit- und Haftreibungsgrenze\n𝐹R = −𝐹₀ sgn(𝑣) / 𝐹R = −𝑘𝑣",style='Muted.TLabel',justify='left').grid(row=5,column=0,columnspan=3,sticky='w',pady=(2,2))
-        self.critical=ttk.Button(pbox,text="𝑘 = 𝑘krit (Grenzfall)",command=self.setcritical);self.critical.grid(row=6,column=0,columnspan=3,sticky='ew')
-        anim=ttk.LabelFrame(ctl,text="Zeit und Darstellung",padding=5);anim.grid(row=1,column=0,sticky='ew',pady=(0,6));anim.columnconfigure(1,weight=1)
+        MathLabel(pbox,text=r"$F_0$: Gleit- und Haftreibungsgrenze"+"\n"+r"$F_{\mathrm{R}}=-F_0\,\mathrm{sgn}(v)$;  $F_{\mathrm{R}}=-kv$",style='Muted.TLabel',size=10,color=MUTED).grid(row=5,column=0,columnspan=3,sticky='w',pady=(2,2))
+        self.critical=ttk.Button(pbox,text="Aperiodischer Grenzfall",command=self.setcritical);self.critical.grid(row=6,column=0,columnspan=3,sticky='ew')
+        anim=ttk.LabelFrame(ctl,text="Zeit und Darstellung",padding=3);anim.grid(row=1,column=0,sticky='ew',pady=(0,2));anim.columnconfigure(1,weight=1)
         ttk.Label(anim,text="Tempo / ×",style='Card.TLabel').grid(row=0,column=0,sticky='w')
         self.speed=ttk.Scale(anim,from_=.1,to=2.,command=self.settempo);self.speed.grid(row=0,column=1,sticky='ew',padx=4)
         te=ttk.Entry(anim,textvariable=self.tempon,width=8,justify='right');te.grid(row=0,column=2);te.bind("<Return>",self.committempo);te.bind("<FocusOut>",self.committempo)
-        ttk.Label(anim,text="Zeitfenster / s",style='Card.TLabel').grid(row=1,column=0,sticky='w',pady=3)
+        ttk.Label(anim,text="Zeitfenster / s",style='Card.TLabel').grid(row=1,column=0,sticky='w',pady=1)
         wbox=ttk.Combobox(anim,state='readonly',values=["3","6","10","20"],textvariable=self.window_text,width=8)
-        wbox.grid(row=1,column=1,columnspan=2,sticky='ew',pady=3);wbox.bind("<<ComboboxSelected>>",self.windowchange)
+        wbox.grid(row=1,column=1,columnspan=2,sticky='ew',pady=1);wbox.bind("<<ComboboxSelected>>",self.windowchange)
         ttk.Checkbutton(anim,text="Ungedämpfte Referenz",variable=self.show_ideal,command=self.render).grid(row=2,column=0,columnspan=3,sticky='w')
         ttk.Checkbutton(anim,text="Amplitudenverläufe / Umkehrpunkte",variable=self.show_hulls,command=self.render).grid(row=3,column=0,columnspan=3,sticky='w')
         ttk.Checkbutton(anim,text="Kraftpfeile am Wagen",variable=self.show_forces,command=self.render).grid(row=4,column=0,columnspan=3,sticky='w')
-        btns=ttk.Frame(anim);btns.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(5,0))
+        btns=ttk.Frame(anim);btns.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(3,0))
         for i in range(3):btns.columnconfigure(i,weight=1)
         self.play=ttk.Button(btns,textvariable=self.runtext,command=self.toggle,style='Primary.TButton');self.play.grid(row=0,column=0,sticky='ew',padx=(0,3))
         self.rewind_btn=ttk.Button(btns,text="Anfang",command=self.rewind);self.rewind_btn.grid(row=0,column=1,sticky='ew',padx=3)
         self.reset_btn=ttk.Button(btns,text="Startwerte",command=self.reset);self.reset_btn.grid(row=0,column=2,sticky='ew',padx=(3,0))
-        result=ttk.LabelFrame(ctl,text="Physikalische Größen",padding=5);result.grid(row=2,column=0,sticky='ew')
-        ttk.Label(result,textvariable=self.info,style='Card.TLabel',justify='left').grid(sticky='w')
+        result=ttk.LabelFrame(ctl,text="Physikalische Größen",padding=3);result.grid(row=2,column=0,sticky='ew')
+        self.info_label=MathLabel(result,textvariable=self.info,style='Card.TLabel',size=10);self.info_label.grid(sticky='w')
         ttk.Separator(result).grid(sticky='ew',pady=2)
-        self.live_label=ttk.Label(result,textvariable=self.live,style='Card.TLabel',justify='left');self.live_label.grid(sticky='w')
-        plot=ttk.LabelFrame(body,text="Vergleich der Bewegungen",padding=4);plot.grid(row=0,column=1,sticky='nsew');plot.rowconfigure(0,weight=1);plot.columnconfigure(0,weight=1)
+        self.live_label=MathLabel(result,textvariable=self.live,style='Card.TLabel',size=10);self.live_label.grid(sticky='w')
+        plot=ttk.LabelFrame(body,text="Vergleich der Bewegungen",padding=3);plot.grid(row=0,column=1,sticky='nsew');plot.rowconfigure(0,weight=1);plot.columnconfigure(0,weight=1)
         self.fig=Figure(figsize=(9,6.2),dpi=100,facecolor=WHITE)
-        gs=self.fig.add_gridspec(3,1,height_ratios=[.95,1.3,1.14],left=.095,right=.94,top=.965,bottom=.12,hspace=.48)
+        gs=self.fig.add_gridspec(3,1,height_ratios=[.95,1.3,1.14],left=.135,right=.94,top=.965,bottom=.12,hspace=.48)
         self.track=self.fig.add_subplot(gs[0]);self.ax=self.fig.add_subplot(gs[1]);self.en=self.fig.add_subplot(gs[2])
         self.canvas=FigureCanvasTkAgg(self.fig,master=plot);self.canvas.get_tk_widget().grid(row=0,column=0,sticky='nsew')
-        ttk.Label(root,textvariable=self.status,style='Status.TLabel',padding=(10,4)).grid(row=2,column=0,sticky='ew')
+        ttk.Label(root,textvariable=self.status,style='Status.TLabel',padding=(10,2)).grid(row=2,column=0,sticky='ew')
         self.sync();self.render();self.after_id=root.after(40,self.tick);root.protocol("WM_DELETE_WINDOW",self.close)
     def launchstyle(self):
         style=self.ttk.Style(self.root);style.theme_use('clam')
-        style.configure('.',font=('Arial',9),background=BG,foreground=INK)
-        style.configure('Card.TLabel',background=WHITE);style.configure('Muted.TLabel',background=WHITE,foreground=MUTED,font=('Arial',9))
+        style.configure('.',font=(UI_FONT,10),background=BG,foreground=INK)
+        style.configure('Card.TLabel',background=WHITE);style.configure('Muted.TLabel',background=WHITE,foreground=MUTED,font=(UI_FONT,10))
         style.configure('TLabelframe',background=WHITE,bordercolor=BORDER,relief='solid',borderwidth=1)
-        style.configure('TLabelframe.Label',background=WHITE,foreground=NAVY,font=('Arial',11,'bold'))
-        style.configure('TButton',padding=(6,3),background='#eef4f8');style.map('TButton',background=[('active','#dcebf4')])
+        style.configure('TLabelframe.Label',background=WHITE,foreground=NAVY,font=(UI_FONT,12,'bold'))
+        style.configure('TButton',padding=(5,2),background='#eef4f8');style.map('TButton',background=[('active','#dcebf4')])
         style.configure('Primary.TButton',background=NAVY,foreground=WHITE);style.map('Primary.TButton',background=[('active',BLUE)])
-        style.configure('TCheckbutton',background=WHITE);style.configure('Status.TLabel',background='#e6eef4',foreground=MUTED,font=('Arial',9))
+        style.configure('TCheckbutton',background=WHITE);style.configure('Status.TLabel',background='#e6eef4',foreground=MUTED,font=(UI_FONT,10))
     def sync(self):
         self.guard=True
         for key in LIMITS:
@@ -220,7 +298,7 @@ class App:
         try:new=replace(self.p,**{key:value})
         except (ValueError,TypeError):
             a,b,_=LIMITS[key];self.vars[key].set(fmt(getattr(self.p,key),6));self.status.set(f"Ungültiger Wert. Erlaubt: {fmt(a)} bis {fmt(b)}.");return
-        self.p=new;self.rewind("Parameter geändert: Vergleich startet wieder bei t = 0.");self.sync()
+        self.p=new;self.rewind("Parameter geändert: Vergleich startet wieder am Anfang.");self.sync()
     def slider(self,key,value):
         if self.guard:return
         lo,hi,step=LIMITS[key];v=round((float(value)-lo)/step)*step+lo;self.change(key,min(hi,max(lo,round(v,8))))
@@ -274,7 +352,7 @@ class App:
         if not hasattr(self,'tracks'):
             a.clear();a.set_xlim(-.60,.60);a.set_ylim(-.9,1.2);a.axis('off');self.tracks=[]
             for y,col,title in [(.59,DRY,"Konstante Reibung"),(-.43,VISC,"Viskose Reibung")]:
-                a.text(-.58,y+.27,title,fontsize=9,color=col,fontweight='bold',ha='left')
+                a.text(-.58,y+.27,title,fontsize=10,color=col,fontweight='normal',ha='left')
                 a.plot([-.47,.40],[y-.15,y-.15],color=INK,lw=.9)
                 a.plot([-.47,-.47],[y-.13,y+.20],color=INK,lw=3)
                 a.plot([0,0],[y-.22,y+.18],color=MUTED,linestyle='--',lw=.8)
@@ -283,11 +361,11 @@ class App:
                 arrows=[]
                 for dy,c in [(.145,GREEN),(-.18,PURPLE)]:
                     arrow=FancyArrowPatch((0,y+dy),(.1,y+dy),arrowstyle='-|>',mutation_scale=9,color=c,lw=1.3);a.add_patch(arrow);arrows.append(arrow)
-                reading=a.text(.58,y+.08,"",ha='right',va='center',fontsize=8,color=col)
+                reading=a.text(.58,y+.08,"",ha='right',va='center',fontsize=10,color=col)
                 self.tracks.append((y,spring,cart,arrows,reading))
-            a.text(.57,1.13,"Ruhelage  0",fontsize=8,color=MUTED,ha='right',va='top')
-            self.force_labels=[a.text(-.58,-.86,"Federkraft",color=GREEN,fontsize=8,ha='left'),a.text(-.37,-.86,"Reibungskraft",color=PURPLE,fontsize=8,ha='left')]
-            a.text(.58,-.86,"s > 0 nach rechts",fontsize=8,color=MUTED,ha='right')
+            a.text(.57,1.13,r"Ruhelage  $s=0$",fontsize=10,color=MUTED,ha='right',va='top')
+            self.force_labels=[a.text(-.58,-.86,"Federkraft",color=GREEN,fontsize=10,ha='left'),a.text(-.37,-.86,"Reibungskraft",color=PURPLE,fontsize=10,ha='left')]
+            a.text(.58,-.86,r"$s>0$ nach rechts",fontsize=10,color=MUTED,ha='right')
         for (y,spring,cart,arrows,reading), (s,v,fr) in zip(self.tracks,[(sd,vd,dry_contact_force(p,sd,vd,self.t)),(sv,vv,-p.k*vv)]):
             x=np.linspace(-.46,s-.037,170);zz=np.linspace(0,1,len(x))
             wig=.065*np.sin(zz*2*np.pi*12);wig[:3]=0;wig[-3:]=0
@@ -297,17 +375,17 @@ class App:
                 anchor=(s,y+dy)
                 arrow.set_positions(anchor,(s+.18*f/scale,y+dy))
                 arrow.set_visible(self.show_forces.get() and abs(f)>1e-7)
-            reading.set_text(f"s = {fmt(s*100,2)} cm")
+            reading.set_text(f"$s$ = {fmt(s*100,2)} cm")
         for label in self.force_labels:label.set_visible(self.show_forces.get())
     def axisstyle(self,a,ylabel,ymax=None):
         a.set_xlim(0,self.win)
         a.grid(True,color=GRID,linewidth=.7);a.spines[['top','right']].set_visible(False)
-        a.tick_params(labelsize=8,colors=INK,pad=2)
+        a.tick_params(labelsize=10,colors=INK,pad=2)
         a.xaxis.set_major_locator(MaxNLocator(7));a.yaxis.set_major_locator(MaxNLocator(5))
         a.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt(x,2)))
         a.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt(x,4)))
-        a.set_ylabel(ylabel,fontsize=9,color=INK,labelpad=5)
-        a.set_xlabel(r'$t$ / s',fontsize=9,color=INK,labelpad=2)
+        a.set_ylabel(ylabel,fontsize=10,color=INK,labelpad=5)
+        a.set_xlabel(r'$t$ / s',fontsize=10,color=INK,labelpad=2)
     def render(self,synchronous=False):
         if not hasattr(self,'fig') or self.closed:return
         p=self.p
@@ -327,17 +405,17 @@ class App:
             line('ed',self.en,color=DRY,lw=1.7,label='Konstante Reibung')
             line('ev',self.en,color=VISC,lw=1.7,label='Viskose Reibung')
             if self.show_hulls.get():
-                self.turnpoints=self.ax.scatter([],[],color=DRY,s=11,zorder=5,label='Umkehrpunkte (konstant)')
+                self.turnpoints=self.ax.scatter([],[],color=DRY,s=11,zorder=5,label='Umkehrpunkte')
                 if p.F>0:
-                    line('lo+',self.ax,color=DRY,ls='--',alpha=.6,lw=.9,label='Linearer Amplitudentrend')
+                    line('lo+',self.ax,color=DRY,ls='--',alpha=.6,lw=.9,label='Linearer Trend')
                     line('lo-',self.ax,color=DRY,ls='--',alpha=.6,lw=.9)
                 if p.k>0 and p.regime=="Schwingfall":
                     line('hi+',self.ax,color=VISC,ls='--',alpha=.65,lw=.9,label='Exponentielle Hülle')
                     line('hi-',self.ax,color=VISC,ls='--',alpha=.65,lw=.9)
             self.axisstyle(self.ax,r'$s$ / cm');self.ax.set_ylim(-max(1,p.amp*1.17),max(1,p.amp*1.17))
             self.axisstyle(self.en,r'$E_{\mathrm{mech}}$ / J');self.en.set_ylim(-max(.00001,p.E0*.025),max(.01,p.E0*1.18))
-            self.ax.legend(loc='upper right',fontsize=7.1,framealpha=.86,ncol=2,borderpad=.3,columnspacing=.85,handlelength=1.5)
-            self.en.legend(loc='upper right',fontsize=7.4,framealpha=.86,ncol=3,handlelength=1.5)
+            self.ax.legend(loc='lower center',bbox_to_anchor=(.5,1.005),fontsize=9,framealpha=.86,ncol=3,borderpad=.25,columnspacing=.6,handlelength=1.3)
+            self.en.legend(loc='upper right',fontsize=9,framealpha=.86,ncol=3,borderpad=.25,columnspacing=.65,handlelength=1.3)
         for k,y in [('si',si*100),('ei',np.full_like(ts,p.E0)),('sd',sd*100),('sv',sv*100),('ed',energy(p,sd,vd)),('ev',energy(p,sv,vv))]:
             if k in self.lines:self.lines[k].set_data(ts,y)
         if self.show_hulls.get():
@@ -356,14 +434,14 @@ class App:
                 hh=visc_envelope(p,ts)*100
                 self.lines['hi+'].set_data(ts,hh);self.lines['hi-'].set_data(ts,-hh)
         self.info.set(
-            "𝑇₀ = "+fmt(p.T0)+" s  ·  δ = "+fmt(p.delta)+" 1/s\n"+
-            "𝑠R = 𝐹₀/𝐷 = "+fmt(p.q*100)+" cm  ·  2𝑠R = "+fmt(2*p.q*100)+" cm\n"+
-            "𝑘krit = "+fmt(p.kcrit)+" kg/s\n"+
+            r"$T_0$ = "+fmt(p.T0)+" s  ·  "+r"$\delta$ = "+fmt(p.delta)+" 1/s\n"+
+            r"$s_{\mathrm{R}}=F_0/D$ = "+fmt(p.q*100)+" cm  ·  "+r"$2s_{\mathrm{R}}$ = "+fmt(2*p.q*100)+" cm\n"+
+            r"$k_{\mathrm{krit}}$ = "+fmt(p.kcrit)+" kg/s\n"+
             p.regime+
-            (" · 𝑇 = "+fmt(2*math.pi/math.sqrt(p.w0**2-p.delta**2))+" s" if p.regime=="Schwingfall" else " · keine Periode"))
-        self.live.set(f"𝑡 = {fmt(self.t,2)} s  ·  "+
+            (" · "+r"$T$ = "+fmt(2*math.pi/math.sqrt(p.w0**2-p.delta**2))+" s" if p.regime=="Schwingfall" else " · keine Periode"))
+        self.live.set(f"$t$ = {fmt(self.t,2)} s  ·  "+
              ("Konstant: Haftung" if dry_stopped(p,self.t) else "Konstant: Gleiten / Umkehr")+"\n"+
-             f"𝐸konst = {fmt(energy(p,sd[-1],vd[-1]),4)} J  ·  𝐸visk = {fmt(energy(p,sv[-1],vv[-1]),4)} J")
+             r"$E_{\mathrm{konst}}$ = "+fmt(energy(p,sd[-1],vd[-1]),4)+" J  ·  "+r"$E_{\mathrm{visk}}$ = "+fmt(energy(p,sv[-1],vv[-1]),4)+" J")
         if synchronous:self.canvas.draw()
         else:self.canvas.draw_idle()
 

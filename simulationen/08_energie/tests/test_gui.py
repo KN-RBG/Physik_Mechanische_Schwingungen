@@ -27,8 +27,18 @@ def entry(k,value):
     e=app.entries[k];e.focus_force();e.delete(0,tk.END);e.insert(0,value);root.update();e.event_generate('<Return>');root.update()
 check('GUI gestartet, Standardwerte', app.p==m.Params() and app.t==0)
 check('Zeitkurve anfangs nur Zeitpunkt 0',np.all(app.lines['ep'].get_xdata()==0))
+def descendants(widget):
+    for w in widget.winfo_children():
+        yield w
+        yield from descendants(w)
+labels=[w for w in descendants(root) if isinstance(w,m.MathLabel)]
+check("Mathematiklabels durch MathText gerendert",len(labels)==6 and all(w._math_image.width()>0 and w._math_image.height()>0 for w in labels))
+check("Physikalische Reglergrößen in MathText",set(w._math_text for w in labels)>= {r"Masse $m$ / kg",r"Richtgröße $D$ / N/m",r"Amplitude $\hat{s}$ / cm"})
+check("Gemeinsame Schriftfamilie für Einträge und MathText",all(m.UI_FONT in str(w.cget('font')) for w in app.entries.values()) and m._mpl.rcParams["mathtext.rm"]==m.UI_FONT)
+check("Mathematische Indizes im Plot und wissenschaftliche Schreibweise",r"E_\mathrm{pot}" in app.readout.get_text() and r"10^{-6}" in m.fmt_math(.000001,3))
+
 app.play.invoke();pump(.20);check('Start und realer Zeitfortschritt',app.running and app.t>0)
-check('Zeitkurve nur bis aktuelle Zeit',math.isclose(app.lines['ep'].get_xdata()[-1],app.t))
+check('Zeitkurve nur bis aktuelle Zeit',math.isclose(app.lines['ep'].get_xdata()[-1],app.t));check('Dynamisches MathText-Zeitlabel synchron',app.time_text.get()==r'$t$ = '+m.fmt_math(app.t,3)+' s')
 app.play.invoke();t=app.t;pump(.12);check('Pause hält Zeit',not app.running and app.t==t)
 app.timescale.set(app.p.T/4);pump();check('Zeitregler und Momentanwerte',abs(app.t-app.p.T/4)<.005 and abs(m.model(app.p,app.t)['ek']-app.p.E)<1e-5)
 check('Ortsdiagramm aktiver Punkt synchron',abs(app.posdots['ep'].get_xdata()[0])<.2)

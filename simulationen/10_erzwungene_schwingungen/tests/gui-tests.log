@@ -16,7 +16,7 @@ OK Vergleichskurven eingeblendet
 OK Startwerte vollständig zurück 
 OK Klick auf Frequenzdiagramm setzt Erregerfrequenz 0.65
 OK Zeitfenster geändert 
-OK Start/Pause lässt echte Simulationszeit fortschreiten 1.0011371400000257
+OK Start/Pause lässt echte Simulationszeit fortschreiten 1.1520032949999859
 OK Progressiver Kurvenaufbau nur bis t 
 OK Pause hält die Zeit fest 
 OK Anfang setzt Zeit und Kurve zurück 
@@ -29,7 +29,7 @@ SCREEN Simulation10_Ungedaempfte_Resonanz_1366x768.png 1326 722
 OK Starke Dämpfung: größter Wert bei Frequenz null 
 OK Erregeramplitude null: keine Anregung 
 SCREEN Simulation10_Start_1366x768.png 1326 722
-OK Wiedergabetempo 0,5 eingetragen und angewandt (0.3024903704999815, 0.305022305499989)
+OK Wiedergabetempo 0,5 eingetragen und angewandt (0.2767397419999895, 0.2824146755000072)
 OK Alle Hauptbedienelemente in 1000×690 sichtbar 
 SCREEN Simulation10_Kompakt_1000x690.png 1000 690
 OK Keine Tkinter-Callback-Ausnahmen []

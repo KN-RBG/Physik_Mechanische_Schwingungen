@@ -13,6 +13,6 @@ test_undamped_offres (__main__.run_tests.<locals>.Tests.test_undamped_offres) ..
 test_zero_drive (__main__.run_tests.<locals>.Tests.test_zero_drive) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.890s
+Ran 13 tests in 3.478s
 
 OK

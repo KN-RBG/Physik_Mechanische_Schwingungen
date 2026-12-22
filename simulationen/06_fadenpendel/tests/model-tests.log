@@ -9,6 +9,6 @@ test_small_angle (__main__.Tests.test_small_angle) ... ok
 test_stopwatch (__main__.Tests.test_stopwatch) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.154s
+Ran 9 tests in 0.312s
 
 OK

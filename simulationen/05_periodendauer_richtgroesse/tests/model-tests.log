@@ -8,6 +8,6 @@ test_scaling (__main__.run_tests.<locals>.Test.test_scaling) ... ok
 test_validation (__main__.run_tests.<locals>.Test.test_validation) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.010s
+Ran 8 tests in 0.016s
 
 OK

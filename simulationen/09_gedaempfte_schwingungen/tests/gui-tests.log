@@ -16,7 +16,7 @@ SCREEN Simulation09_Grenzfall_1366x768.png 1326 722
 OK Kriechfall auswählbar 
 SCREEN Simulation09_Kriechfall_1366x768.png 1326 722
 OK Vollständige Rücksetzung 
-OK Realer Animationsablauf und Pause 0.6907495250000011
+OK Realer Animationsablauf und Pause 0.2508647899999801
 OK Zeit steht in Pause 
 OK Fortschreitender Auslenkungsgraph 
 OK Fortschreitender Energiegraph 
@@ -33,5 +33,8 @@ OK Legenden vorhanden
 OK Alle Eingabefelder sichtbar 
 SCREEN Simulation09_Vergleich_1000x690.png 1000 690
 OK Kleinere Fenstergröße, alle Steuerelemente innerhalb Fenster 
+OK Mathematische Live- und Modellgrößen als MathText 
+OK Einheitliche Schriftfamilie in Tk-Controls und Matplotlib DejaVu Sans
+OK Kleine Ansicht: beide vollständigen Datenblöcke oberhalb der Statuszeile 
 OK Keine unbehandelten Tk-Callbackfehler []
-SUMME: 32/32 bestanden
+SUMME: 35/35 bestanden

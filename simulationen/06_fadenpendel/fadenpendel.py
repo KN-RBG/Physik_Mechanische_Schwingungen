@@ -21,6 +21,84 @@ from matplotlib.figure import Figure
 from matplotlib.patches import Circle, FancyArrowPatch
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
+# Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
+# falls back to another font on Windows, so draw math labels with MathText.
+import tkinter as _tk
+import tkinter.ttk as _ttk
+import tkinter.font as _tkfont
+import matplotlib as _mpl
+from matplotlib import font_manager as _font_manager
+from matplotlib.mathtext import MathTextParser as _MathTextParser
+from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
+from functools import lru_cache as _lru_cache
+import numpy as _np
+
+UI_FONT = "DejaVu Sans"
+_math_parser = _MathTextParser("agg")
+
+def setup_math_typography(root):
+    """Select a sans font available to both Tk and Matplotlib."""
+    global UI_FONT
+    available = {x.casefold():x for x in _tkfont.families(root)}
+    for preferred in (UI_FONT,"DejaVu Sans","Liberation Sans"):
+        if preferred.casefold() not in available: continue
+        try:
+            _font_manager.findfont(_font_manager.FontProperties(family=[preferred]),fallback_to_default=False)
+        except ValueError: continue
+        UI_FONT = preferred
+        break
+    _mpl.rcParams.update({"font.family":"sans-serif","font.sans-serif":[UI_FONT,"DejaVu Sans"],
+        "mathtext.fontset":"custom","mathtext.rm":UI_FONT,
+        "mathtext.it":UI_FONT+":italic","mathtext.bf":UI_FONT+":bold",
+        "mathtext.sf":UI_FONT,"mathtext.cal":UI_FONT+":italic",
+        "mathtext.tt":UI_FONT,"mathtext.fallback":"stixsans","mathtext.default":"it"})
+    _math_rgba.cache_clear()
+    return UI_FONT
+
+@_lru_cache(maxsize=256)
+def _math_rgba(line, size, dpi, color, family):
+    prop=_font_manager.FontProperties(family=[family],size=size,weight="normal")
+    parsed=_math_parser.parse(line,dpi=dpi,prop=prop)
+    alpha=_np.asarray(parsed.image,dtype=_np.uint8)
+    rgba=_np.empty((alpha.shape[0],alpha.shape[1],4),dtype=_np.uint8)
+    rgba[:,:,:3]=_ImageColor.getrgb(color)[:3];rgba[:,:,3]=alpha
+    return _Image.fromarray(rgba,"RGBA")
+
+def math_photo(master, text, size=10, color="#253946"):
+    """Rendered, transparent mixed math/text; multiline values align left."""
+    dpi=round(float(master.winfo_fpixels("1i")))
+    content=str(text).splitlines() or [" "]
+    imgs=[_math_rgba(line or " ",float(size),dpi,color,UI_FONT) for line in content]
+    # Stable label height, enough space for descenders and subscripts.
+    lineheight=max(round(size*dpi/72*1.35),max(im.height+3 for im in imgs))
+    canvas=_Image.new("RGBA",(max(im.width for im in imgs)+3,lineheight*len(imgs)))
+    for i,im in enumerate(imgs):canvas.alpha_composite(im,(1,i*lineheight+(lineheight-im.height)//2))
+    return _ImageTk.PhotoImage(canvas,master=master)
+
+class MathLabel(_ttk.Label):
+    """MathText label with an optional StringVar; native Tk controls stay native."""
+    def __init__(self,master,text="",textvariable=None,size=10,color="#253946",**kw):
+        self._math_var=textvariable;self._math_text=text;self._math_size=size;self._math_color=color;self._math_last=None
+        kw.pop("font",None);kw.pop("foreground",None)
+        super().__init__(master,**kw)
+        self._math_trace=None
+        if textvariable is not None:self._math_trace=textvariable.trace_add("write",self._redraw_math)
+        self._redraw_math()
+        self.bind("<Destroy>",self._remove_math_trace,add="+")
+    def _redraw_math(self,*_):
+        new=str(self._math_var.get() if self._math_var is not None else self._math_text)
+        if new==self._math_last:return
+        self._math_last=new
+        self._math_image=math_photo(self,new,self._math_size,self._math_color)
+        self.configure(image=self._math_image)
+    def _remove_math_trace(self,event):
+        if event.widget is self and self._math_trace is not None:
+            try:self._math_var.trace_remove("write",self._math_trace)
+            except _tk.TclError:pass
+            self._math_trace=None
+
+
+
 G=9.81
 NAVY="#193c58"; BLUE="#1759a7"; GREEN="#16805d"; RED="#b6383d"; PURPLE="#805ca4"
 INK="#253946"; MUTED="#536477"; GRID="#dce4ec"; BG="#f2f6f9"; WHITE="#ffffff"; BORDER="#d4dfe8"
@@ -37,6 +115,14 @@ def fmt(x,digits=3,scientific=True):
     s=f"{x:.{digits}f}"
     if digits:s=s.rstrip("0").rstrip(".")
     return s.replace(".",",").replace("-","−")
+
+def fmt_plot(x,digits=3):
+    x=float(x)
+    if math.isfinite(x) and x!=0 and (abs(x)<10**(-digits) or abs(x)>=1e5):
+        e=int(math.floor(math.log10(abs(x))))
+        coefficient=fmt(x/10**e,digits,False).replace(",",r"{,}").replace("−","-")
+        return rf"${coefficient}\,\cdot\,10^{{{e}}}$"
+    return fmt(x,digits,False)
 
 def parse(v):
     x=float(str(v).strip().replace(",",".").replace("−","-"))
@@ -119,8 +205,8 @@ def axes_style(ax):
     ax.spines[["top","right"]].set_visible(False)
     ax.grid(color=GRID,lw=.8);ax.set_axisbelow(True)
     ax.axhline(0,color="#acb8c2",lw=.8);ax.axvline(0,color="#acb8c2",lw=.8)
-    ax.tick_params(labelsize=9);ax.xaxis.set_major_locator(MaxNLocator(7));ax.yaxis.set_major_locator(MaxNLocator(5))
-    form=FuncFormatter(lambda x,pos:fmt(x,2));ax.xaxis.set_major_formatter(form);ax.yaxis.set_major_formatter(form)
+    ax.tick_params(labelsize=10);ax.xaxis.set_major_locator(MaxNLocator(7));ax.yaxis.set_major_locator(MaxNLocator(5))
+    form=FuncFormatter(lambda x,pos:fmt_plot(x,2));ax.xaxis.set_major_formatter(form);ax.yaxis.set_major_formatter(form)
 
 class App:
     def __init__(self,root):
@@ -128,6 +214,7 @@ class App:
         from tkinter import ttk
         from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
         self.tk,self.ttk,self.root=tk,ttk,root
+        setup_math_typography(root)
         self.params=DEFAULT;self.model=Exact(self.params);self.tempo=1.;self.t=0.;self.running=False
         self.last=time.monotonic();self.watch=Stopwatch();self.job=None;self.closing=False;self.syncing=False
         self.vars={};self.scales={};self.entries={};self._chart_key=None
@@ -143,22 +230,22 @@ class App:
         root.geometry(f"{min(1330,sw-32)}x{min(722,sh-40)}+10+10")
         root.minsize(min(1000,sw-25),min(645,sh-40));root.configure(bg=BG);root.columnconfigure(0,weight=1);root.rowconfigure(1,weight=1)
         self.style()
-        header=tk.Frame(root,bg=NAVY,padx=12,pady=8);header.grid(row=0,column=0,sticky="ew")
-        tk.Label(header,text="06 – Fadenpendel",font=("Arial",19,"bold"),bg=NAVY,fg=WHITE,anchor="w").pack(fill="x")
-        tk.Label(header,text="Kursstufe JG1/JG2 · Mathematisches Pendel und Kleinwinkelnäherung",font=("Arial",10),bg=NAVY,fg="#d6e8f4",anchor="w").pack(fill="x")
+        header=tk.Frame(root,bg="#f5f7fa",padx=12,pady=8);header.grid(row=0,column=0,sticky="ew")
+        tk.Label(header,text="06 – Fadenpendel",font=(UI_FONT,19,"bold"),bg="#f5f7fa",fg="#203248",anchor="w").pack(fill="x")
+        tk.Label(header,text="Kursstufe JG1/JG2 · Mathematisches Pendel und Kleinwinkelnäherung",font=(UI_FONT,10),bg="#f5f7fa",fg="#536477",anchor="w").pack(fill="x")
         body=ttk.Frame(root,padding=(7,5));body.grid(row=1,column=0,sticky="nsew")
         body.columnconfigure(0,weight=4,minsize=360);body.columnconfigure(1,weight=6,minsize=485);body.rowconfigure(0,weight=1)
         left=ttk.Frame(body);left.grid(row=0,column=0,sticky="nsew",padx=(0,5));left.columnconfigure(0,weight=1);left.rowconfigure(0,weight=1)
         right=ttk.Frame(body);right.grid(row=0,column=1,sticky="nsew");right.columnconfigure(0,weight=1);right.rowconfigure(0,weight=1)
-        lfig=ttk.LabelFrame(left,text="Bewegung und Kräfte (gleicher Pfeilmaßstab)",padding=3);lfig.grid(row=0,column=0,sticky="nsew")
+        lfig=ttk.LabelFrame(left,text="Bewegung · gleicher Kraftmaßstab",padding=3);lfig.grid(row=0,column=0,sticky="nsew")
         lfig.columnconfigure(0,weight=1);lfig.rowconfigure(0,weight=1)
         self.fig_l=Figure(figsize=(4.7,3.8),dpi=100,facecolor=WHITE);self.ax_l=self.fig_l.add_axes([.02,.04,.96,.93])
         self.canvas_l=FigureCanvasTkAgg(self.fig_l,master=lfig);self.canvas_l.get_tk_widget().grid(row=0,column=0,sticky="nsew")
         self.controls=ttk.LabelFrame(left,text="Versuchsparameter",padding=6);self.controls.grid(row=1,column=0,sticky="ew",pady=(5,0))
         self.controls.columnconfigure(1,weight=1)
-        for i,(k,label) in enumerate([("length","Pendellänge 𝑙 / m"),("mass","Masse 𝑚 / kg"),("theta","Max. Winkel φ̂ / °"),("tempo","Wiedergabetempo ×")]):
+        for i,(k,label) in enumerate([("length",r"Pendellänge $l$ / m"),("mass",r"Masse $m$ / kg"),("theta",r"Max. Winkel $\hat{\varphi}$ / °"),("tempo","Wiedergabetempo ×")]):
             lo,hi,step=LIMITS[k];val=getattr(self.params,k) if k!="tempo" else self.tempo
-            ttk.Label(self.controls,text=label,style="Card.TLabel").grid(row=i,column=0,sticky="w",padx=(0,6),pady=1)
+            MathLabel(self.controls,text=label,style="Card.TLabel").grid(row=i,column=0,sticky="w",padx=(0,6),pady=1)
             self.vars[k]=tk.StringVar(value=fmt(val,2,False))
             self.scales[k]=ttk.Scale(self.controls,from_=lo,to=hi,value=val,command=lambda x,q=k:self.slider(q,x))
             self.scales[k].grid(row=i,column=1,sticky="ew",pady=1,padx=(0,4))
@@ -167,7 +254,7 @@ class App:
         row=ttk.Frame(self.controls,style="Card.TFrame");row.grid(row=4,column=0,columnspan=3,sticky="ew",pady=(5,0))
         for i in range(3):row.columnconfigure(i,weight=1)
         self.btn_run=ttk.Button(row,textvariable=self.run_label,command=self.toggle_running,style="Primary.TButton");self.btn_run.grid(row=0,column=0,sticky="ew",padx=(0,2))
-        self.btn_rewind=ttk.Button(row,text="Zurück auf Anfang",command=self.rewind);self.btn_rewind.grid(row=0,column=1,sticky="ew",padx=2)
+        self.btn_rewind=ttk.Button(row,text="Zum Anfang",command=self.rewind);self.btn_rewind.grid(row=0,column=1,sticky="ew",padx=2)
         self.btn_reset=ttk.Button(row,text="Startwerte",command=self.reset);self.btn_reset.grid(row=0,column=2,sticky="ew",padx=(2,0))
         checks=ttk.Frame(self.controls,style="Card.TFrame");checks.grid(row=5,column=0,columnspan=3,sticky="ew",pady=(5,0))
         self.check_forces=ttk.Checkbutton(checks,text="Kräftezerlegung",variable=self.forces,command=self.draw,style="Card.TCheckbutton")
@@ -184,38 +271,38 @@ class App:
         self.fig_r.subplots_adjust(left=.12,right=.96,top=.91,bottom=.18,hspace=.80)
         self.canvas_r=FigureCanvasTkAgg(self.fig_r,master=rfig);self.canvas_r.get_tk_widget().grid(row=0,column=0,sticky="nsew")
         times=ttk.Frame(rfig,style="Card.TFrame");times.grid(row=1,column=0,sticky="ew")
-        ttk.Label(times,textvariable=self.now_label,style="Card.TLabel",font=("Arial",10,"bold")).pack(side="left")
+        MathLabel(times,textvariable=self.now_label,style="Card.TLabel").pack(side="left")
         self.cbox=ttk.Combobox(times,textvariable=self.window,values=("5","10","20","40","60"),width=5,state="readonly");self.cbox.pack(side="right",padx=3);ttk.Label(times,text="Zeitfenster / s",style="Card.TLabel").pack(side="right",padx=3)
         self.cbox.bind("<<ComboboxSelected>>",lambda e:self.draw())
         theory_frame=ttk.Frame(rfig,style="Card.TFrame");theory_frame.grid(row=2,column=0,sticky="ew",pady=(5,1))
-        ttk.Label(theory_frame,textvariable=self.theory_label,style="Green.TLabel",font=("Arial",10,"bold"),justify="left").pack(anchor="w")
+        MathLabel(theory_frame,textvariable=self.theory_label,style="Green.TLabel",color=GREEN).pack(anchor="w")
         watch=ttk.LabelFrame(right,text="Virtuelle Stoppuhr – Periodendauer selbst messen",padding=5);watch.grid(row=1,column=0,sticky="ew",pady=(5,0))
         for i in range(6):watch.columnconfigure(i,weight=1)
-        ttk.Label(watch,text="Δ𝑡 =",style="Card.TLabel").grid(row=0,column=0,sticky="w")
-        ttk.Label(watch,textvariable=self.watch_value,style="Readout.TLabel").grid(row=0,column=1,sticky="w")
+        MathLabel(watch,text=r"$\Delta t$ =",style="Card.TLabel").grid(row=0,column=0,sticky="w")
+        MathLabel(watch,textvariable=self.watch_value,style="Card.TLabel",color=BLUE).grid(row=0,column=1,sticky="w")
         self.btn_watch_start=ttk.Button(watch,text="Start",command=self.watch_start,style="Primary.TButton");self.btn_watch_start.grid(row=0,column=2,sticky="ew",padx=2)
         self.btn_watch_stop=ttk.Button(watch,text="Stopp",command=self.watch_stop);self.btn_watch_stop.grid(row=0,column=3,sticky="ew",padx=2)
         self.btn_watch_reset=ttk.Button(watch,text="Null",command=self.watch_reset);self.btn_watch_reset.grid(row=0,column=4,sticky="ew",padx=2)
-        ttk.Label(watch,text="Schwingungen 𝑁",style="Card.TLabel").grid(row=1,column=0,sticky="w",pady=2)
+        MathLabel(watch,text=r"Schwingungen $N$",style="Card.TLabel").grid(row=1,column=0,sticky="w",pady=2)
         entr=ttk.Entry(watch,textvariable=self.watch_n,width=6,justify="right");entr.grid(row=1,column=1,sticky="w");self.n_entry=entr
         entr.bind("<Return>",lambda e:self.update_watch());entr.bind("<FocusOut>",lambda e:self.update_watch())
-        ttk.Label(watch,text="𝑇ₘₑₛₛ = Δ𝑡 / 𝑁 =",style="Card.TLabel").grid(row=1,column=2,columnspan=2,sticky="e")
-        ttk.Label(watch,textvariable=self.meas_value,style="Readout.TLabel").grid(row=1,column=4,columnspan=2,sticky="w")
+        MathLabel(watch,text=r"$T_\mathrm{mess}=\Delta t/N=$",style="Card.TLabel").grid(row=1,column=2,columnspan=2,sticky="e")
+        MathLabel(watch,textvariable=self.meas_value,style="Card.TLabel",color=BLUE).grid(row=1,column=4,columnspan=2,sticky="w")
         ttk.Label(watch,text="Stoppuhr zählt nur Simulationszeit bei laufender Bewegung.",style="Muted.TLabel").grid(row=2,column=0,columnspan=6,sticky="w")
         ttk.Label(root,textvariable=self.status,style="Status.TLabel",padding=(10,4)).grid(row=2,column=0,sticky="ew")
         self.root.protocol("WM_DELETE_WINDOW",self.close);self.draw();self.update_watch();self.schedule()
 
     def style(self):
         style=self.ttk.Style(self.root);style.theme_use("clam")
-        style.configure(".",font=("Arial",10),background=BG,foreground=INK)
+        style.configure(".",font=(UI_FONT,10),background=BG,foreground=INK)
         style.configure("TFrame",background=BG);style.configure("Card.TFrame",background=WHITE)
         style.configure("Card.TLabel",background=WHITE,foreground=INK)
-        style.configure("Muted.TLabel",background=WHITE,foreground=MUTED,font=("Arial",9))
+        style.configure("Muted.TLabel",background=WHITE,foreground=MUTED,font=(UI_FONT,10))
         style.configure("Green.TLabel",background=WHITE,foreground=GREEN)
-        style.configure("Readout.TLabel",background=WHITE,foreground=BLUE,font=("Arial",12,"bold"))
-        style.configure("Status.TLabel",background="#e6eef4",foreground=MUTED,font=("Arial",9))
+        style.configure("Readout.TLabel",background=WHITE,foreground=BLUE,font=(UI_FONT,10))
+        style.configure("Status.TLabel",background="#e6eef4",foreground=MUTED,font=(UI_FONT,10))
         style.configure("TLabelframe",background=WHITE,bordercolor=BORDER,relief="solid",borderwidth=1)
-        style.configure("TLabelframe.Label",background=WHITE,foreground=NAVY,font=("Arial",11,"bold"))
+        style.configure("TLabelframe.Label",background=WHITE,foreground=NAVY,font=(UI_FONT,12,"bold"))
         style.configure("TButton",padding=(7,4),background="#eef4f8",foreground=INK,bordercolor="#afc2d0")
         style.configure("Primary.TButton",background=BLUE,foreground=WHITE);style.map("Primary.TButton",background=[("active","#124a8b")])
         style.configure("Card.TCheckbutton",background=WHITE,foreground=INK)
@@ -284,7 +371,7 @@ class App:
             n=parse(self.watch_n.get())
             if not n.is_integer() or not 1<=n<=1000:raise ValueError
             self.meas_value.set(fmt(self.watch.elapsed/n,4,False)+" s" if self.watch.elapsed>0 else "—")
-        except (ValueError,TypeError):self.meas_value.set("ungültiges 𝑁")
+        except (ValueError,TypeError):self.meas_value.set(r"ungültiges $N$")
     def draw(self):
         p=self.params;m=self.model.state(self.t);phi=float(m["phi"])
         self.draw_pendulum(p,m)
@@ -296,30 +383,30 @@ class App:
         key=(p,self.compare.get(),end)
         ax=self.ax_t
         if key!=self._chart_key:
-            ax.clear();axes_style(ax);ax.set_title("Auslenkung im Zeitverlauf",loc="left",fontweight="bold",fontsize=11,color=INK,pad=4)
+            ax.clear();axes_style(ax);ax.set_title("Auslenkung im Zeitverlauf",loc="left",fontweight="bold",fontsize=12,color=INK,pad=4)
             ylim=max(1.,p.amplitude*100*1.16);ax.set(ylim=(-ylim,ylim),xlabel=r"$t$ / s",ylabel=r"$s$ / cm");ax.xaxis.labelpad=1
             self.time_line,=ax.plot([],[],color=BLUE,lw=2,label="Exakte DGL")
             self.time_approx,=ax.plot([],[],color=PURPLE,lw=1.6,ls="--",label="Kleinwinkelnäherung" if self.compare.get() else "_nolegend_")
-            self.time_point,=ax.plot([],[],"o",color=BLUE,ms=5);ax.legend(loc="upper right",fontsize=8,framealpha=.95)
-            axf=self.ax_f;axf.clear();axes_style(axf);axf.set_title("Tangentiale Rückstellkraft",loc="left",fontweight="bold",fontsize=11,color=INK,pad=4)
+            self.time_point,=ax.plot([],[],"o",color=BLUE,ms=5);ax.legend(loc="upper right",fontsize=9,framealpha=.95)
+            axf=self.ax_f;axf.clear();axes_style(axf);axf.set_title("Tangentiale Rückstellkraft",loc="left",fontweight="bold",fontsize=12,color=INK,pad=4)
             span=max(p.amplitude,p.length*math.radians(15));ss=np.linspace(-span,span,301)
             # Entire constitutive curve, not a time diagram. Marker is instantaneous.
-            axf.plot(ss*100,self.model.force(ss),color=GREEN,lw=2,label=r"$F_\mathrm{rück}=-mg\,\sin(s/l)$")
-            if self.compare.get():axf.plot(ss*100,-p.D*ss,color=PURPLE,ls="--",lw=1.5,label=r"$F_\mathrm{rück}\approx -mg\,s/l$")
+            axf.plot(ss*100,self.model.force(ss),color=GREEN,lw=2,label=r"$F_\mathrm{rück}=-m\,g\,\sin(s/l)$")
+            if self.compare.get():axf.plot(ss*100,-p.D*ss,color=PURPLE,ls="--",lw=1.5,label=r"$F_\mathrm{rück}\approx -m\,g\,s/l$")
             self.force_point,=axf.plot([],[],"o",color=GREEN,ms=6);axf.set(xlabel=r"$s$ / cm",ylabel=r"$F_\mathrm{rück}$ / N",xlim=(-span*105,span*105));axf.xaxis.labelpad=1
-            fmax=max(.05,p.D*span*1.15);axf.set_ylim(-fmax,fmax);axf.legend(loc="upper right",fontsize=8,framealpha=.95)
+            fmax=max(.05,p.D*span*1.15);axf.set_ylim(-fmax,fmax);axf.legend(loc="upper right",fontsize=9,framealpha=.95)
             self._chart_key=key
         if ax.get_xlim()!=(start,stop):ax.set_xlim(start,stop)
         self.time_line.set_data(ts,states["s"]*100)
         self.time_approx.set_data(ts,states["s_h"]*100) if self.compare.get() else self.time_approx.set_data([],[])
         self.time_point.set_data([self.t],[float(m["s"])*100])
         self.force_point.set_data([float(m["s"])*100],[float(m["force"])])
-        self.now_label.set(f"𝑡 = {fmt(self.t,2,False)} s    φ = {fmt(math.degrees(phi),1,False)}°    𝑠 = {fmt(float(m['s'])*100,1,False)} cm    ŝ = {fmt(p.amplitude*100,1,False)} cm")
+        self.now_label.set(rf"$t$ = {fmt(self.t,2,False)} s   $\varphi$ = {fmt(math.degrees(phi),1,False)}°   $s$ = {fmt(float(m['s'])*100,1,False)} cm   $\hat s$ = {fmt(p.amplitude*100,1,False)} cm")
         if self.theory.get():
             err=100*(p.period/p.period0-1)
-            self.theory_label.set(f"𝑇 exakt = {fmt(p.period,4,False)} s     𝑇₀ = 2π√(𝑙/𝑔) = {fmt(p.period0,4,False)} s     Δ𝑇 / 𝑇₀ = {fmt(err,2,False)} %\n"
-                                  f"𝐷₀ = 𝑚·𝑔/𝑙 = {fmt(p.D,3)} N/m    •    Grenzfall: sin φ ≈ φ im Bogenmaß")
-        else:self.theory_label.set("Theorie ausgeblendet. Periodendauer mit der Stoppuhr bestimmen.\n𝑠 = 𝑙·φ  (φ im Bogenmaß)")
+            self.theory_label.set(rf"$T_\mathrm{{exakt}}$ = {fmt(p.period,4,False)} s    $T_0=2\pi\sqrt{{l/g}}$ = {fmt(p.period0,4,False)} s    $\Delta T/T_0$ = {fmt(err,2,False)} %"+"\n"+
+                                  rf"$D_0=m\,g/l$ = {fmt(p.D,3)} N/m    •    Grenzfall: $\sin\varphi\approx\varphi$ (Bogenmaß)")
+        else:self.theory_label.set("Theorie ausgeblendet. Periodendauer mit der Stoppuhr bestimmen.\n"+r"$s=l\,\varphi$ (Bogenmaß)")
         self.canvas_l.draw_idle();self.canvas_r.draw_idle()
     def draw_pendulum(self,p,m):
         ax=self.ax_l;ax.clear();ax.set_aspect("equal",adjustable="box");ax.set_xlim(-1.28,1.28);ax.set_ylim(-1.50,.20);ax.axis("off")
@@ -328,7 +415,7 @@ class App:
         b=np.array([r*math.sin(phi),-r*math.cos(phi)]);tangent=np.array([math.cos(phi),math.sin(phi)]);out=np.array([math.sin(phi),-math.cos(phi)])
         ax.plot([-.26,.26],[0,0],color=INK,lw=3)
         for z in np.linspace(-.24,.23,8):ax.plot([z,z+.07],[.01,.07],color=MUTED,lw=.8)
-        ax.plot([0,0],[0,-r],color=MUTED,ls=":",lw=1.3);ax.text(.085,-r+.10,"Ruhelage",fontsize=9,color=MUTED)
+        ax.plot([0,0],[0,-r],color=MUTED,ls=":",lw=1.3);ax.text(.085,-r+.10,"Ruhelage",fontsize=10,color=MUTED)
         aa=np.linspace(-p.phi0,p.phi0,121)
         ax.plot(r*np.sin(aa),-r*np.cos(aa),color=MUTED,ls="--",lw=.9)
         arc=np.linspace(0,phi,61)
@@ -339,10 +426,10 @@ class App:
             ph=float(m["phi_h"]);bh=[r*math.sin(ph),-r*math.cos(ph)]
             ax.plot([0,bh[0]],[0,bh[1]],color=PURPLE,ls="--",lw=1.4,zorder=1)
             ax.add_patch(Circle(bh,.055,edgecolor=PURPLE,facecolor="none",ls="--",lw=1.4,zorder=2))
-        ax.plot([0,b[0]],[0,b[1]],color=INK,lw=2.2);ax.text(b[0]*.52-.07,b[1]*.52,r"$l$",color=INK,fontsize=12)
+        ax.plot([0,b[0]],[0,b[1]],color=INK,lw=2.2);ax.text(b[0]*.52-.07,b[1]*.52,r"$l$",color=INK,fontsize=11)
         ax.add_patch(Circle((0,0),.017,fc=INK,ec=INK,zorder=5))
         ax.add_patch(Circle(b,.052,fc="#68a38b",ec=INK,lw=1.4,zorder=5))
-        ax.text(-1.19,.15,"Schematisch · s > 0 nach rechts",fontsize=9,color=MUTED,va="top")
+        ax.text(-1.19,.15,r"Schematisch · $s>0$ nach rechts",fontsize=10,color=MUTED,va="top")
         # same visual force scale for ALL force vectors, normalized to worst possible tension at max release angle
         maxT=p.mass*G*(3-2*math.cos(p.phi0));fs=.37/max(maxT,p.mass*G)
         g=np.array([0.,-p.mass*G]);ft=tangent*float(m["force"]);frad=out*float(m["radial_g"]);tens=-out*float(m["tension"])
@@ -354,12 +441,12 @@ class App:
             a1=b+fs*ft;a2=b+fs*frad;a3=b+fs*g
             ax.plot([a1[0],a3[0]],[a1[1],a3[1]],color=MUTED,lw=.8,ls=":",zorder=4)
             ax.plot([a2[0],a3[0]],[a2[1],a3[1]],color=MUTED,lw=.8,ls=":",zorder=4)
-            ax.text(-1.20,-1.23,r"$F_\mathrm{G}=$"+fmt(p.mass*G,2)+" N (Gewicht)",color=RED,fontsize=9,va="top")
-            ax.text(.08,-1.23,r"$F_\mathrm{rück}=$"+fmt(float(m["force"]),2)+" N (Tangential)",color=GREEN,fontsize=9,va="top")
-            ax.text(-1.20,-1.35,r"$F_\mathrm{G,r}=$"+fmt(float(m["radial_g"]),2)+" N (Radialanteil)",color=MUTED,fontsize=8.5,va="top")
+            ax.text(-1.20,-1.23,r"$F_\mathrm{G}=$"+fmt_plot(p.mass*G,2)+" N (Gewicht)",color=RED,fontsize=10,va="top")
+            ax.text(.08,-1.23,r"$F_\mathrm{rück}=$"+fmt_plot(float(m["force"]),2)+" N (tang.)",color=GREEN,fontsize=10,va="top")
+            ax.text(-1.20,-1.35,r"$F_\mathrm{G,r}=$"+fmt_plot(float(m["radial_g"]),2)+" N (radial)",color=MUTED,fontsize=10,va="top")
         if self.tension.get():
             arrow(tens,BLUE,2.1,ls="--")
-            ax.text(.08,-1.35,r"$F_\mathrm{F}=$"+fmt(float(m["tension"]),2)+" N (Fadenspannung)",color=BLUE,fontsize=8.5,va="top")
+            ax.text(.08,-1.35,r"$F_\mathrm{F}=$"+fmt_plot(float(m["tension"]),2)+" N (Faden)",color=BLUE,fontsize=10,va="top")
     def close(self):
         self.closing=True
         if self.job is not None:

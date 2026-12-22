@@ -13,6 +13,9 @@ OK Kräftezerlegung an
 OK Fadenspannung separat
 OK Theorie aus
 OK Theorie an
+OK Mathematiklabels als MathText gerendert
+OK Physikalische Indizes und Variablen als echte MathText-Zeichen
+OK Einheitliche Schriftfamilie
 OK Zeitfenster geändert
 OK Wiedergabetempo synchron
 OK Zeitdiagramm schreitet fort
@@ -23,8 +26,11 @@ OK Gemessene Zeit durch N
 OK Stoppuhr Null
 OK Kompaktes Fenster
 OK Alle Bedienelemente sichtbar
+OK Kraftbeschriftungen passen horizontal
+OK Schaltflächenbeschriftungen passen
+OK Abschnittstitel passen
 OK Zurückspulen
 OK Amplitude null ohne Messung
 OK Vollständiger Reset
 OK Keine GUI Callback-Ausnahmen
-RESULT 29/29
+RESULT 35/35

@@ -1,3 +1,4 @@
+Matplotlib is building the font cache; this may take a moment.
 test_analytical_dynamics (__main__.ModelTests.test_analytical_dynamics) ... ok
 test_bound_and_invalid_inputs (__main__.ModelTests.test_bound_and_invalid_inputs) ... ok
 test_clock_multiple_rates (__main__.ModelTests.test_clock_multiple_rates) ... ok
@@ -9,6 +10,6 @@ test_progressive_trace_and_rewind (__main__.ModelTests.test_progressive_trace_an
 test_signed_force_changes (__main__.ModelTests.test_signed_force_changes) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.248s
+Ran 9 tests in 0.711s
 
 OK

@@ -1,5 +1,7 @@
 OK Standardzustand und vollständig initialisierte GUI 
 OK Theorie beim Start verborgen 
+OK Mathematiklabels als transparente MathText-Grafiken 
+OK Typografie konsistente Schriftfamilie und aufrechte Einheiten 
 SCREEN Simulation07_Start_1366x768.png 1326 722
 OK Direkteingabe deutsches Dezimalkomma und Regler 
 OK Regler synchronisiert Zahleneingabe 
@@ -14,16 +16,16 @@ OK Zweite Zeitmarke und gemessene Zeitdifferenz
 SCREEN Simulation07_Asymmetrisch_1366x768.png 1326 722
 OK Einzelkräfte in Zeichnung und Diagramm unabhängig ausblendbar 
 OK Resultierende ausblendbar 
-OK Zeitsprung per echtem Mausereignis verkürzt Zeitkurve 0.18506621339460338
+OK Zeitsprung per echtem Mausereignis verkürzt Zeitkurve 0.18342857485077335
 OK Zeitmarken getrennt von Parametern gelöscht 
 OK Sinusstart: Anfangsauslenkung Null und Geschwindigkeit positiv 
 OK Cosinusstart: positive Amplitude, Geschwindigkeit Null 
 OK Vollständiger Startwerte-Reset 
-OK Echte GUI-Wiedergabe Tempo 0.25 (0.1180957107499978, 0.11808587099999102)
+OK Echte GUI-Wiedergabe Tempo 0.25 (0.12372356100000559, 0.12371168300001045)
 OK Pause hält Zeit Tempo 0.25 
-OK Echte GUI-Wiedergabe Tempo 1 (0.57270623200003, 0.5707748319999837)
+OK Echte GUI-Wiedergabe Tempo 1 (0.38890092000002596, 0.38878620700000965)
 OK Pause hält Zeit Tempo 1 
-OK Echte GUI-Wiedergabe Tempo 2 (0.9829358499999898, 0.982759261999945)
+OK Echte GUI-Wiedergabe Tempo 2 (2.9625071859999252, 2.9623510099999066)
 OK Pause hält Zeit Tempo 2 
 OK Zeitfenster folgt Zahl der Perioden 
 OK Start am Ende beginnt neue Bewegung 
@@ -31,4 +33,4 @@ OK Anfang setzt Zeit und Kurven zurück
 OK Kleines 1000x660-Fenster: Bedienelemente sichtbar 
 SCREEN Simulation07_Kleines_Fenster_1000x660.png 1000 660
 OK Keine unbehandelten Tk-Callbackfehler []
-FINAL 30/30
+FINAL 32/32

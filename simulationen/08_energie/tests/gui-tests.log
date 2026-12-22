@@ -1,7 +1,12 @@
 PASS GUI gestartet, Standardwerte
 PASS Zeitkurve anfangs nur Zeitpunkt 0
+PASS Mathematiklabels durch MathText gerendert
+PASS Physikalische Reglergrößen in MathText
+PASS Gemeinsame Schriftfamilie für Einträge und MathText
+PASS Mathematische Indizes im Plot und wissenschaftliche Schreibweise
 PASS Start und realer Zeitfortschritt
 PASS Zeitkurve nur bis aktuelle Zeit
+PASS Dynamisches MathText-Zeitlabel synchron
 PASS Pause hält Zeit
 PASS Zeitregler und Momentanwerte
 PASS Ortsdiagramm aktiver Punkt synchron
@@ -22,4 +27,4 @@ PASS Amp 0 läuft ohne NaN
 PASS Reset alle Standardwerte und Sichtbarkeit
 PASS kleineres Fenster enthält Bedienelemente
 PASS keine GUI-Callback-Fehler
-GUI-Prüfgruppen bestanden: 24
+GUI-Prüfgruppen bestanden: 29

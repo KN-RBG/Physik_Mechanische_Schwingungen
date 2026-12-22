@@ -18,6 +18,85 @@ import unittest
 import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.ticker import FuncFormatter, MaxNLocator, FixedLocator
+import re
+
+# Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
+# falls back to another font on Windows, so draw math labels with MathText.
+import tkinter as _tk
+import tkinter.ttk as _ttk
+import tkinter.font as _tkfont
+import matplotlib as _mpl
+from matplotlib import font_manager as _font_manager
+from matplotlib.mathtext import MathTextParser as _MathTextParser
+from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
+from functools import lru_cache as _lru_cache
+import numpy as _np
+
+UI_FONT = "DejaVu Sans"
+_math_parser = _MathTextParser("agg")
+
+def setup_math_typography(root):
+    """Select a sans font available to both Tk and Matplotlib."""
+    global UI_FONT
+    available = {x.casefold():x for x in _tkfont.families(root)}
+    for preferred in ("Arial","DejaVu Sans","Liberation Sans"):
+        if preferred.casefold() not in available: continue
+        try:
+            _font_manager.findfont(_font_manager.FontProperties(family=[preferred]),fallback_to_default=False)
+        except ValueError: continue
+        UI_FONT = preferred
+        break
+    _mpl.rcParams.update({"font.family":"sans-serif","font.sans-serif":[UI_FONT,"DejaVu Sans"],
+        "mathtext.fontset":"custom","mathtext.rm":UI_FONT,
+        "mathtext.it":UI_FONT+":italic","mathtext.bf":UI_FONT+":bold",
+        "mathtext.sf":UI_FONT,"mathtext.cal":UI_FONT+":italic",
+        "mathtext.tt":UI_FONT,"mathtext.fallback":"stixsans","mathtext.default":"it"})
+    _math_rgba.cache_clear()
+    return UI_FONT
+
+@_lru_cache(maxsize=256)
+def _math_rgba(line, size, dpi, color, family):
+    prop=_font_manager.FontProperties(family=[family],size=size,weight="normal")
+    parsed=_math_parser.parse(line,dpi=dpi,prop=prop)
+    alpha=_np.asarray(parsed.image,dtype=_np.uint8)
+    rgba=_np.empty((alpha.shape[0],alpha.shape[1],4),dtype=_np.uint8)
+    rgba[:,:,:3]=_ImageColor.getrgb(color)[:3];rgba[:,:,3]=alpha
+    return _Image.fromarray(rgba,"RGBA")
+
+def math_photo(master, text, size=10, color="#253946"):
+    """Rendered, transparent mixed math/text; multiline values align left."""
+    dpi=round(float(master.winfo_fpixels("1i")))
+    content=str(text).splitlines() or [" "]
+    imgs=[_math_rgba(line or " ",float(size),dpi,color,UI_FONT) for line in content]
+    # Stable label height, enough space for descenders and subscripts.
+    lineheight=max(round(size*dpi/72*1.35),max(im.height+3 for im in imgs))
+    canvas=_Image.new("RGBA",(max(im.width for im in imgs)+3,lineheight*len(imgs)))
+    for i,im in enumerate(imgs):canvas.alpha_composite(im,(1,i*lineheight+(lineheight-im.height)//2))
+    return _ImageTk.PhotoImage(canvas,master=master)
+
+class MathLabel(_ttk.Label):
+    """MathText label with an optional StringVar; native Tk controls stay native."""
+    def __init__(self,master,text="",textvariable=None,size=10,color="#253946",**kw):
+        self._math_var=textvariable;self._math_text=text;self._math_size=size;self._math_color=color;self._math_last=None
+        kw.pop("font",None);kw.pop("foreground",None)
+        super().__init__(master,**kw)
+        self._math_trace=None
+        if textvariable is not None:self._math_trace=textvariable.trace_add("write",self._redraw_math)
+        self._redraw_math()
+        self.bind("<Destroy>",self._remove_math_trace,add="+")
+    def _redraw_math(self,*_):
+        new=str(self._math_var.get() if self._math_var is not None else self._math_text)
+        if new==self._math_last:return
+        self._math_last=new
+        self._math_image=math_photo(self,new,self._math_size,self._math_color)
+        self.configure(image=self._math_image)
+    def _remove_math_trace(self,event):
+        if event.widget is self and self._math_trace is not None:
+            try:self._math_var.trace_remove("write",self._math_trace)
+            except _tk.TclError:pass
+            self._math_trace=None
+
+
 
 INK="#253946"; NAVY="#193c58"; BLUE="#1759a7"; GREEN="#16805d"; RED="#b6383d"
 PURPLE="#805ca4"; MUTED="#536477"; GRID="#dce4ec"; BG="#f2f6f9"; WHITE="#ffffff"; BORDER="#d4dfe8"
@@ -42,6 +121,29 @@ def parse_entry(text):
         if abs(e)>300:raise ValueError('Exponent außerhalb des zulässigen Bereichs.')
         return float(mant)*10.**e
     return float(text)
+
+def mathnum(x,digits=3):
+    text=fmt(x,digits)
+    if " · 10" in text:
+        mant,e=text.split(" · 10",1)
+        e=e.translate(str.maketrans("⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹","-+0123456789"))
+        mant=mant.replace(",", "{,}").replace("−","-")
+        return r"$"+mant+r"\cdot 10^{"+e+"}$"
+    return text
+
+def math_wrap(text, max_chars):
+    """Wrap plain words while preserving each complete MathText span."""
+    chunks=re.findall(r"\$[^$]*\$|[^$\s]+|\s+",text)
+    lines=[];line="";width=0
+    for part in chunks:
+        estimate=(len(re.sub(r"\\(?:mathrm|varphi|pi|Delta|hat|zeta)|[{}_^\$]","",part))+1
+                  if part.startswith("$") else len(part))
+        if not part.isspace() and width+estimate>max_chars and line.strip():
+            lines.append(line.rstrip());line="";width=0
+        if not line and part.isspace():continue
+        line+=part;width+=estimate
+    if line:lines.append(line.rstrip())
+    return "\n".join(lines)
 
 def entryfmt(value):
     return fmt(value,4,True)
@@ -148,30 +250,30 @@ class App:
         import tkinter as tk
         from tkinter import ttk
         from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-        self.tk,self.ttk=tk,ttk;self.root=root;self.p=Params();self.clock=Clock();self.updating=False
+        setup_math_typography(root);self._canvas_math={};self._preset_images=[];self._note_raw="";self.tk,self.ttk=tk,ttk;self.root=root;self.p=Params();self.clock=Clock();self.updating=False
         self.stationary=tk.BooleanVar(value=False);self.refs=tk.BooleanVar(value=True);self.window=tk.StringVar(value="12 s")
-        self.vars={};self.scales={};self.entries={};self.status=tk.StringVar(value="Erregung bei t = 0 aus der Ruhelage. Frequenz und Dämpfung variieren.")
+        self.vars={};self.scales={};self.entries={};self.status=tk.StringVar(value="Erregung ab dem Start aus der Ruhelage. Frequenz und Dämpfung variieren.")
         self.readout=tk.StringVar();self.note=tk.StringVar();self.live=tk.StringVar();self.after_id=None;self.closed=False;self.last_draw=-1.
         root.title("10 – Erzwungene Schwingungen und Resonanz | Physik Kursstufe JG1/JG2")
         sw,sh=root.winfo_screenwidth(),root.winfo_screenheight()
         root.geometry(f"{min(1340,sw-32)}x{min(790,sh-46)}+10+10")
         root.minsize(min(980,sw-20),min(620,sh-20));root.configure(bg=BG);root.columnconfigure(0,weight=1);root.rowconfigure(1,weight=1)
         self.style()
-        header=tk.Frame(root,bg=NAVY,padx=12,pady=8);header.grid(row=0,column=0,sticky='ew')
-        tk.Label(header,text="10 – Erzwungene Schwingungen und Resonanz",font=('Arial',19,'bold'),bg=NAVY,fg=WHITE,anchor='w').pack(fill='x')
-        tk.Label(header,text="Kursstufe JG1/JG2 · Federgekoppelter Erreger und Schwinger",font=('Arial',10),bg=NAVY,fg='#d6e8f4',anchor='w').pack(fill='x')
+        header=tk.Frame(root,bg="#f5f7fa",padx=12,pady=8);header.grid(row=0,column=0,sticky='ew')
+        tk.Label(header,text="10 – Erzwungene Schwingungen und Resonanz",font=(UI_FONT,19,'bold'),bg='#f5f7fa',fg='#203248',anchor='w').pack(fill='x')
+        tk.Label(header,text="Kursstufe JG1/JG2 · Federgekoppelter Erreger und Schwinger",font=(UI_FONT,10),bg='#f5f7fa',fg='#536477',anchor='w').pack(fill='x')
         body=ttk.Frame(root,padding=(8,5));body.grid(row=1,column=0,sticky='nsew');body.rowconfigure(0,weight=1);body.columnconfigure(1,weight=1)
-        left=ttk.Frame(body);left.grid(row=0,column=0,sticky='nsew',padx=(0,7));left.columnconfigure(0,weight=1);left.rowconfigure(0,weight=1,minsize=170)
+        left=ttk.Frame(body);left.grid(row=0,column=0,sticky='nsew',padx=(0,7));left.columnconfigure(0,weight=1);left.rowconfigure(0,weight=1,minsize=155)
         mech=ttk.LabelFrame(left,text="Mechanischer Versuch",padding=5);mech.grid(row=0,column=0,sticky='nsew',pady=(0,6));mech.columnconfigure(0,weight=1);mech.rowconfigure(0,weight=1)
-        self.c=tk.Canvas(mech,bg=WHITE,highlightthickness=0,width=360,height=184);self.c.grid(row=0,column=0,sticky='nsew');self.c.bind('<Configure>',lambda _e:self.draw_mech())
-        ttk.Label(mech,textvariable=self.live,style='Small.TLabel',anchor='center').grid(row=1,column=0,sticky='ew')
-        ttk.Label(mech,text="Schema: ideal geführter Exzenter, 𝐷 = 𝐷₁ + 𝐷₂",style='Small.TLabel',anchor='center').grid(row=2,column=0,sticky='ew')
+        self.c=tk.Canvas(mech,bg=WHITE,highlightthickness=0,width=380,height=184);self.c.grid(row=0,column=0,sticky='nsew');self.c.bind('<Configure>',lambda _e:self.draw_mech())
+        MathLabel(mech,textvariable=self.live,style='Small.TLabel',anchor='center',color=MUTED).grid(row=1,column=0,sticky='ew')
+        MathLabel(mech,text=r"Schema: geführter Exzenter, $D = D_1 + D_2$",style='Small.TLabel',anchor='center',color=MUTED).grid(row=2,column=0,sticky='ew')
         par=ttk.LabelFrame(left,text="Versuchsparameter",padding=7);par.grid(row=1,column=0,sticky='ew');par.columnconfigure(1,weight=1)
-        fields=[('m','𝑚 / kg'),('D','𝐷 / N/m'),('k','𝑘 / kg/s'),('se','ŝₑ / cm'),('fe','𝑓ₑ / Hz')]
+        fields=[('m',r'$m$ / kg'),('D',r'$D$ / N/m'),('k',r'$k$ / kg/s'),('se',r'$\hat{s}_\mathrm{E}$ / cm'),('fe',r'$f_\mathrm{E}$ / Hz')]
         for i,(key,label) in enumerate(fields):
-            ttk.Label(par,text=label,style='Card.TLabel',width=11).grid(row=i,column=0,sticky='w',pady=2)
+            MathLabel(par,text=label,style='Card.TLabel').grid(row=i,column=0,sticky='w',padx=(0,8),pady=1)
             v=tk.StringVar();self.vars[key]=v;lo,hi,_=LIMITS[key]
-            slider=ttk.Scale(par,from_=lo,to=hi,length=158,command=lambda x,k=key:self.slider(k,x));slider.grid(row=i,column=1,sticky='ew',padx=3,pady=3);self.scales[key]=slider
+            slider=ttk.Scale(par,from_=lo,to=hi,length=142,command=lambda x,k=key:self.slider(k,x));slider.grid(row=i,column=1,sticky='ew',padx=3,pady=3);self.scales[key]=slider
             entry=ttk.Entry(par,width=9,textvariable=v,justify='right');entry.grid(row=i,column=2,padx=(4,0));self.entries[key]=entry
             entry.bind('<Return>',lambda _e,k=key:self.commit(k));entry.bind('<FocusOut>',lambda _e,k=key:self.commit(k));entry.bind('<Escape>',lambda _e:self.sync())
         ttk.Label(par,text="Tempo",style='Card.TLabel').grid(row=5,column=0,sticky='w',pady=2)
@@ -179,38 +281,39 @@ class App:
         self.speedscale.grid(row=5,column=1,sticky='ew',padx=3);self.speedentry=ttk.Entry(par,width=9,textvariable=self.speedvar,justify='right');self.speedentry.grid(row=5,column=2,padx=(4,0));self.speedentry.bind('<Return>',lambda _e:self.commit_speed());self.speedentry.bind('<FocusOut>',lambda _e:self.commit_speed())
         presets=ttk.Frame(par,style="Card.TFrame");presets.grid(row=6,column=0,columnspan=3,sticky='ew',pady=(4,3))
         self.presets=[]
-        for i,(label,ratio) in enumerate([("𝑓ₑ ≪ 𝑓₀",.25),("𝑓ₑ = 𝑓₀",1.),("𝑓ₑ ≫ 𝑓₀",3.)]):
-            presets.columnconfigure(i,weight=1);b=ttk.Button(presets,text=label,command=lambda ratio=ratio:self.preset(ratio));b.grid(row=0,column=i,sticky='ew',padx=2);self.presets.append(b)
+        for i,(label,ratio,caption) in enumerate([(r"$f_\mathrm{E} \ll f_0$",.25,"Unterhalb der Eigenfrequenz"),(r"$f_\mathrm{E} = f_0$",1.,"Eigenfrequenz"),(r"$f_\mathrm{E} \gg f_0$",3.,"Oberhalb der Eigenfrequenz")]):
+            presets.columnconfigure(i,weight=1);im=math_photo(presets,label,10,INK);self._preset_images.append(im)
+            b=ttk.Button(presets,text=caption,image=im,compound='none',command=lambda ratio=ratio:self.preset(ratio));b.grid(row=0,column=i,sticky='ew',padx=2);self.presets.append(b)
         actions=ttk.Frame(par,style='Card.TFrame');actions.grid(row=7,column=0,columnspan=3,sticky='ew',pady=(0,4))
         for i in range(3):actions.columnconfigure(i,weight=1)
         self.play=ttk.Button(actions,text="Start",command=self.toggle,style="Primary.TButton");self.play.grid(row=0,column=0,sticky='ew',padx=2)
         self.begin=ttk.Button(actions,text="Anfang",command=self.rewind);self.begin.grid(row=0,column=1,sticky='ew',padx=2)
         self.reset_button=ttk.Button(actions,text="Startwerte",command=self.reset);self.reset_button.grid(row=0,column=2,sticky='ew',padx=2)
         self.steady_check=ttk.Checkbutton(par,text="Direkt eingeschwungen starten",variable=self.stationary,command=self.change_mode,style='Card.TCheckbutton');self.steady_check.grid(row=8,column=0,columnspan=3,sticky='w',pady=(2,0))
-        ttk.Label(par,text="Nur bei Dämpfung: stationäre Bewegung ab t = 0.",style='Small.TLabel').grid(row=9,column=0,columnspan=3,sticky='w')
-        ttk.Label(par,text='𝑚 𝑠̈ + 𝑘 𝑠̇ + 𝐷 𝑠 = 𝐷₂ 𝑠ₑ',style='Card.TLabel',foreground=NAVY).grid(row=10,column=0,columnspan=3,sticky='w',pady=(3,0))
+        MathLabel(par,text=r"Nur bei Dämpfung: stationäre Bewegung ab $t=0$.",style='Small.TLabel',color=MUTED).grid(row=9,column=0,columnspan=3,sticky='w')
+        MathLabel(par,text=r'$m\ddot{s} + k\dot{s} + Ds = D_2 s_\mathrm{E}$',style='Card.TLabel',color=NAVY).grid(row=10,column=0,columnspan=3,sticky='w',pady=(3,0))
         right=ttk.LabelFrame(body,text="Zeitverlauf und theoretische stationäre Frequenzantwort",padding=5);right.grid(row=0,column=1,sticky='nsew');right.columnconfigure(0,weight=1);right.rowconfigure(2,weight=1)
         top=ttk.Frame(right,style='Card.TFrame');top.grid(row=0,column=0,sticky='ew')
         ttk.Label(top,text="Zeitfenster:",style="Card.TLabel").pack(side='left',padx=(3,4))
         self.win=ttk.Combobox(top,state='readonly',values=["6 s","12 s","24 s","60 s"],textvariable=self.window,width=8);self.win.pack(side='left');self.win.bind('<<ComboboxSelected>>',lambda _e:self.draw_time(True))
         self.comparison=ttk.Checkbutton(top,text="Vergleich mehrerer Dämpfungen",variable=self.refs,style='Card.TCheckbutton',command=self.draw_theory);self.comparison.pack(side='right',padx=3)
-        ttk.Label(right,textvariable=self.readout,style="Card.TLabel",font=('Arial',10,'bold'),anchor='w').grid(row=1,column=0,sticky='ew',padx=3,pady=(4,1))
-        self.fig=Figure(figsize=(8,5.4),dpi=100,facecolor=WHITE);gs=self.fig.add_gridspec(2,2,left=.12,right=.96,bottom=.17,top=.94,wspace=.31,hspace=.40,height_ratios=[1.06,1])
+        MathLabel(right,textvariable=self.readout,style="Card.TLabel",anchor='w').grid(row=1,column=0,sticky='ew',padx=3,pady=(4,1))
+        self.theory_legend=None;self.fig=Figure(figsize=(8,5.4),dpi=100,facecolor=WHITE);gs=self.fig.add_gridspec(2,2,left=.13,right=.92,bottom=.25,top=.95,wspace=.35,hspace=.50,height_ratios=[1.06,1])
         self.ax_time=self.fig.add_subplot(gs[0,:]);self.ax_amp=self.fig.add_subplot(gs[1,0]);self.ax_phase=self.fig.add_subplot(gs[1,1]);self.g=FigureCanvasTkAgg(self.fig,master=right);self.g.get_tk_widget().grid(row=2,column=0,sticky='nsew')
         self.g.mpl_connect('button_press_event',self.chart_click)
-        self.note_label=ttk.Label(right,textvariable=self.note,style='Small.TLabel',wraplength=750,justify='left');self.note_label.grid(row=3,column=0,sticky='ew',padx=3,pady=(1,3))
-        right.bind('<Configure>',lambda ev:self.note_label.configure(wraplength=max(300,ev.width-25)))
+        self.note_label=MathLabel(right,textvariable=self.note,style='Small.TLabel',color=MUTED,anchor='w');self.note_label.grid(row=3,column=0,sticky='ew',padx=3,pady=(1,3))
+        self.right=right;right.bind('<Configure>',lambda ev:self.wrap_note())
         ttk.Label(root,textvariable=self.status,style='Status.TLabel',padding=(10,4),anchor='w').grid(row=2,column=0,sticky='ew')
         self.make_time();self.sync();self.draw_theory();self.draw_time(True);root.protocol("WM_DELETE_WINDOW",self.close);self.after_id=root.after(35,self.tick)
 
     def style(self):
         s=self.ttk.Style(self.root);s.theme_use('clam')
-        s.configure('.',font=('Arial',10),background=BG,foreground=INK)
+        s.configure('.',font=(UI_FONT,10),background=BG,foreground=INK)
         s.configure('TFrame',background=BG);s.configure('Card.TFrame',background=WHITE);s.configure('Card.TLabel',background=WHITE,foreground=INK)
-        s.configure('Small.TLabel',background=WHITE,foreground=MUTED,font=('Arial',9));s.configure("Status.TLabel",background="#e6eef4",foreground=MUTED,font=('Arial',9))
+        s.configure('Small.TLabel',background=WHITE,foreground=MUTED,font=(UI_FONT,10));s.configure("Status.TLabel",background="#e6eef4",foreground=MUTED,font=(UI_FONT,10))
         s.configure('TLabelframe',background=WHITE,bordercolor=BORDER,relief='solid',borderwidth=1)
-        s.configure('TLabelframe.Label',background=WHITE,foreground=NAVY,font=('Arial',11,'bold'))
-        s.configure('TButton',padding=(5,4),background='#eef4f8',foreground=INK,bordercolor='#afc2d0');s.map('TButton',background=[('active','#dcebf4')])
+        s.configure('TLabelframe.Label',background=WHITE,foreground=NAVY,font=(UI_FONT,12))
+        s.configure('TButton',padding=(5,3),background='#eef4f8',foreground=INK,bordercolor='#afc2d0');s.map('TButton',background=[('active','#dcebf4')])
         s.configure('Primary.TButton',background=BLUE,foreground=WHITE);s.map('Primary.TButton',background=[('active','#124a8b')])
         s.configure('Card.TCheckbutton',background=WHITE,foreground=INK)
 
@@ -231,7 +334,7 @@ class App:
             self.status.set(str(e));self.sync();return
         if p==self.p:self.sync();return
         self.p=p;self.clock.rewind();self.sync();self.update_play();self.draw_theory();self.draw_time(True)
-        self.status.set("Parameter geändert: neuer Versuch ab t = 0. Frequenzdiagramme sind stationäre Modellwerte.")
+        self.status.set("Parameter geändert: neuer Versuch ab Beginn. Frequenzdiagramme sind stationäre Modellwerte.")
 
     def slider(self,key,x):
         if self.updating:return
@@ -258,7 +361,7 @@ class App:
         if event.inaxes in (self.ax_amp,self.ax_phase) and event.xdata is not None and 0<=event.xdata<=8 and event.button==1:
             self.change('fe',min(8,max(.02,round(event.xdata,3))))
     def change_mode(self):
-        self.rewind();self.status.set("Eingeschwungene Lösung ab t = 0." if self.stationary.get() else "Erregung ab t = 0, Schwinger anfangs in Ruhe.")
+        self.rewind();self.status.set("Eingeschwungene Lösung ab Beginn." if self.stationary.get() else "Erregung ab Beginn, Schwinger anfangs in Ruhe.")
     def update_play(self):self.play.configure(text="Pause" if self.clock.running else "Start")
     def toggle(self):
         self.clock.set_running(not self.clock.running);self.update_play();self.draw_time(True)
@@ -268,18 +371,18 @@ class App:
         self.p=Params();self.clock.rewind();self.clock.set_speed(1.);self.stationary.set(False);self.refs.set(True);self.window.set("12 s");self.sync();self.update_play();self.draw_theory();self.draw_time(True);self.status.set("Alle Startwerte wiederhergestellt.")
 
     def format_axes(self,ax,xlabel,ylabel):
-        ax.set_xlabel(xlabel,labelpad=2);ax.set_ylabel(ylabel,labelpad=3);ax.tick_params(labelsize=8);ax.grid(True,color=GRID,lw=.8);ax.set_axisbelow(True)
+        ax.set_xlabel(xlabel,labelpad=2,fontsize=10);ax.set_ylabel(ylabel,labelpad=3,fontsize=10);ax.tick_params(labelsize=10);ax.grid(True,color=GRID,lw=.8);ax.set_axisbelow(True)
         ax.xaxis.set_major_locator(MaxNLocator(6));ax.yaxis.set_major_locator(MaxNLocator(5))
-        formatter=FuncFormatter(lambda v,_:fmt(v,2));ax.xaxis.set_major_formatter(formatter);ax.yaxis.set_major_formatter(formatter)
+        formatter=FuncFormatter(lambda v,_:mathnum(v,2));ax.xaxis.set_major_formatter(formatter);ax.yaxis.set_major_formatter(formatter)
         for sp in ax.spines.values():sp.set_color(BORDER)
 
     def make_time(self):
-        ax=self.ax_time;self.format_axes(ax,r'$t$ / s',r'$s$ / cm');ax.set_title("Bewegung (bis zur aktuellen Zeit)",fontsize=10,color=NAVY,loc='left')
+        ax=self.ax_time;self.format_axes(ax,r'$t$ / s',r'$s$ / cm');ax.set_title("Bewegung (bis zur aktuellen Zeit)",fontsize=12,color=NAVY,loc='left')
         ax.axhline(0,color=MUTED,lw=.8)
-        self.l_ex,=ax.plot([],[],color=RED,lw=1.6,label='Erreger')
-        self.l_s,=ax.plot([],[],color=BLUE,lw=2,label='Schwinger')
+        self.l_ex,=ax.plot([],[],color=RED,lw=1.6,label=r'Erreger $s_\mathrm{E}$')
+        self.l_s,=ax.plot([],[],color=BLUE,lw=2,label=r'Schwinger $s$')
         self.point_ex,=ax.plot([],[],'o',color=RED,ms=4);self.point_s,=ax.plot([],[],'o',color=BLUE,ms=4)
-        ax.legend(loc='upper right',fontsize=8,ncol=2,framealpha=.9)
+        ax.legend(loc='upper right',fontsize=10,ncol=2,framealpha=.9)
     def draw_time(self,force=False):
         if self.closed:return
         t=self.clock.t;window=float(self.window.get().split()[0]);start=max(0.,t-window)
@@ -288,13 +391,13 @@ class App:
         self.l_ex.set_data(ts,xe);self.l_s.set_data(ts,s);self.point_ex.set_data([t],[xe[-1]]);self.point_s.set_data([t],[s[-1]])
         lim=max(1.,self.p.se*1.1,float(np.max(np.abs(s)))*1.13)
         self.ax_time.set_xlim(start,start+window);self.ax_time.set_ylim(-lim,lim)
-        self.live.set(f"𝑡 = {fmt(t,2)} s    |    Erreger {fmt(xe[-1],2)} cm    |    Wagen {fmt(s[-1],2)} cm")
+        self.live.set(r'$t$ = '+mathnum(t,2)+r' s  |  $s_\mathrm{E}$ = '+mathnum(xe[-1],2)+r' cm  |  $s$ = '+mathnum(s[-1],2)+' cm')
         self.draw_mech(float(xe[-1]),float(s[-1]));self.g.draw_idle();self.last_draw=t
 
     def draw_theory(self):
         p=self.p;aa=self.ax_amp;ap=self.ax_phase;aa.clear();ap.clear()
-        self.format_axes(aa,r'$f_\mathrm{e}$ / Hz',r'$\hat{s}$ / cm');self.format_axes(ap,r'$f_\mathrm{e}$ / Hz',r'$\Delta\varphi$ / rad')
-        aa.set_title("Resonanzkurve",fontsize=10,color=NAVY,loc='left');ap.set_title("Phasenrückstand",fontsize=10,color=NAVY,loc='left')
+        self.format_axes(aa,r'$f_\mathrm{E}$ / Hz',r'$\hat{s}$ / cm');self.format_axes(ap,r'$f_\mathrm{E}$ / Hz',r'$\Delta\varphi$ / rad')
+        aa.set_title("Resonanzkurve",fontsize=12,color=NAVY,loc='left');ap.set_title("Phasenrückstand",fontsize=12,color=NAVY,loc='left')
         xmax=min(8.2,max(3*p.f0,p.fe*1.06,1.))
         # Include exact f0 and fmax; use local points around the peak for narrow resonances.
         f=np.unique(np.r_[np.linspace(0,xmax,800),p.f0,p.fmax,p.fe,np.clip(p.f0+np.linspace(-5,5,121)*max(p.delta/(2*PI),1e-8),0,xmax)])
@@ -303,7 +406,7 @@ class App:
         reference=[]
         if self.refs.get():
             for z,c,label in ((.08,PURPLE,"schwach"),(.25,GREEN,"mittel"),(.8,MUTED,"stark")):
-                q=comparison(p,z);a,b=transfer(q,f);reference.append((a*100,b,c,f"{label} (ζ={fmt(q.zeta,2)})"))
+                q=comparison(p,z);a,b=transfer(q,f);reference.append((a*100,b,c,label+r" ($\zeta$ = "+mathnum(q.zeta,2)+")"))
         ay=100*float(transfer(p,p.fe)[0]);ph=float(transfer(p,p.fe)[1])
         finite_max=max([float(np.max(v[np.isfinite(v)])) if np.any(np.isfinite(v)) else 0 for v in [y]+[r[0] for r in reference]]+[1])
         cap=max(10.,p.se*38)
@@ -318,7 +421,7 @@ class App:
         ap.plot(f,phi,color=BLUE,lw=2,label="aktuell")
         for ax in (aa,ap):
             ax.axvline(p.f0,color=MUTED,linestyle=':',lw=1.3,label=r'$f_0$')
-            ax.axvline(p.fe,color=RED,linestyle='--',lw=1.1,label=r'$f_\mathrm{e}$')
+            ax.axvline(p.fe,color=RED,linestyle='--',lw=1.1,label=r'$f_\mathrm{E}$')
             ax.set_xlim(0,xmax)
         if p.k>0 and p.se>0 and p.fmax>0:
             aa.axvline(p.fmax,color=GREEN,ls='-.',lw=1.1,label=r'$f_\mathrm{max}$')
@@ -326,21 +429,33 @@ class App:
         elif p.se>0:aa.annotate('↑',xy=(p.fe,ymax*.94),color=RED,fontsize=14,ha='center')
         if math.isfinite(ph):ap.plot(p.fe,ph,'o',color=RED,ms=5,zorder=6)
         aa.set_ylim(0,ymax);ap.set_ylim(-.12,PI+.12);ap.yaxis.set_major_locator(FixedLocator([0,PI/4,PI/2,3*PI/4,PI]))
-        ap.yaxis.set_major_formatter(FuncFormatter(lambda v,_: {0:"0",1:"π/4",2:"π/2",3:"3π/4",4:"π"}.get(round(4*v/PI),"")))
-        aa.legend(loc='upper right',fontsize=7,framealpha=.92,ncol=1)
-        ap.legend(loc='lower right',fontsize=7,framealpha=.92,ncol=1)
+        ap.yaxis.set_major_formatter(FuncFormatter(lambda v,_: {0:"0",1:r"$\pi/4$",2:r"$\pi/2$",3:r"$3\pi/4$",4:r"$\pi$"}.get(round(4*v/PI),"")))
+        if self.theory_legend is not None:self.theory_legend.remove()
+        handles,labels=aa.get_legend_handles_labels()
+        self.theory_legend=self.fig.legend(handles,labels,loc="lower center",bbox_to_anchor=(.52,.012),fontsize=10,ncol=4,frameon=False,borderpad=.15,labelspacing=.25,columnspacing=.8,handletextpad=.35,handlelength=1.3)
         if p.se==0:
             maxstr="—";ampstr="0 cm";phstr="—"
         else:
-            maxstr=(fmt(p.f0)+" Hz (unbeschr.)" if p.k==0 else fmt(p.fmax)+" Hz")
-            ampstr=(fmt(ay)+" cm" if math.isfinite(ay) else "unbeschränkt");phstr=fmt(ph,3)+" rad" if math.isfinite(ph) else "—"
-        self.readout.set(f"𝑓₀ = {fmt(p.f0)} Hz    |    𝑓ₘₐₓ = {maxstr}    |    ŝ = {ampstr}    |    Δ𝜑 = {phstr}")
-        note="Klick in Frequenzdiagramm setzt 𝑓ₑ. Stationär: Schwinger folgt 𝑓ₑ; bei 𝑓₀ beträgt der Phasenrückstand π/2 (𝑘 > 0)."
-        if p.k==0:note="𝑘 = 0: kein Einschwingen; bei 𝑓₀ wächst die Amplitude zeitlich. Kurve: mathematische Partikulärlösung außerhalb 𝑓₀."
-        elif p.fmax==0 and p.se>0:note="Starke Dämpfung: kein Resonanzmaximum bei positiver Frequenz; größter Modellwert bei 𝑓 = 0."
+            maxstr=(mathnum(p.f0)+" Hz (unbeschr.)" if p.k==0 else mathnum(p.fmax)+" Hz")
+            ampstr=(mathnum(ay)+" cm" if math.isfinite(ay) else "unbeschränkt");phstr=mathnum(ph,3)+" rad" if math.isfinite(ph) else "—"
+        self.readout.set(r"$f_0$ = "+mathnum(p.f0)+r" Hz   |   $f_\mathrm{max}$ = "+maxstr+r"   |   $\hat{s}$ = "+ampstr+r"   |   $\Delta\varphi$ = "+phstr)
+        note=r"Klick in Frequenzdiagramm setzt $f_\mathrm{E}$. Stationär: Schwinger folgt $f_\mathrm{E}$; bei $f_0$ beträgt der Phasenrückstand $\pi/2$ ($k>0$)."
+        if p.k==0:note=r"$k=0$: kein Einschwingen; bei $f_0$ wächst die Amplitude zeitlich. Kurve: mathematische Partikulärlösung außerhalb $f_0$."
+        elif p.fmax==0 and p.se>0:note=r"Starke Dämpfung: kein Resonanzmaximum bei positiver Frequenz; größter Modellwert bei $f=0$."
         if p.se==0:note="Erregeramplitude null: keine Anregung; Phase und Amplitudenmaximum sind nicht definiert."
         if clipped:note+=" Anzeige begrenzt; höhere Amplituden werden nicht als endliche Spitze gezeichnet."
-        self.note.set(note);self.g.draw_idle()
+        self._note_raw=note;self.wrap_note();self.g.draw_idle()
+    def wrap_note(self):
+        if not self._note_raw:return
+        width=self.right.winfo_width()
+        if width<=1:width=600
+        chars=max(42,int((width-30)/(10*self.root.winfo_fpixels("1i")/72*.6)))
+        wrapped=math_wrap(self._note_raw,chars)
+        if self.note.get()!=wrapped:self.note.set(wrapped)
+    def canvas_math(self,x,y,label,color=INK,anchor="center"):
+        key=(label,color)
+        if key not in self._canvas_math:self._canvas_math[key]=math_photo(self.c,label,10,color)
+        self.c.create_image(x,y,image=self._canvas_math[key],anchor=anchor)
     def draw_mech(self,ex=None,s=None):
         c=self.c;w=max(20,c.winfo_width());h=max(20,c.winfo_height());c.delete('all')
         if ex is None or s is None:
@@ -354,8 +469,8 @@ class App:
         c.create_rectangle(left-4,cy-27,left,cy+24,fill=MUTED,outline=INK)
         for i in range(6):c.create_line(left-13,cy-24+8*i,left-4,cy-20+8*i,fill=MUTED,width=1)
         c.create_line(left,cy+mh/2+9,w*.95,cy+mh/2+9,fill=INK,width=2)
-        c.create_line(x0,cy-h*.30,x0,cy+mh/2+10,fill=BLUE,dash=(4,3))
-        c.create_text(x0,cy-h*.32,text="Ruhelage",anchor='s',fill=BLUE,font=('Arial',9))
+        c.create_line(x0,cy-h*.20,x0,cy+mh/2+10,fill=BLUE,dash=(4,3))
+        c.create_text(x0,cy-h*.21,text="Ruhelage",anchor='s',fill=BLUE,font=(UI_FONT,10))
         c.create_line(right0,cy-h*.23,right0,cy+mh/2+8,fill=RED,dash=(3,3))
         def spring(a,b,y,col):
             if b<=a: b=a+.1
@@ -365,7 +480,7 @@ class App:
             points.extend([b-tail,y,b,y]);c.create_line(*points,fill=col,width=1.8)
         spring(left,x-mw/2,cy,INK);spring(x+mw/2,mount,cy,INK)
         c.create_rectangle(x-mw/2,cy-mh/2,x+mw/2,cy+mh/2,fill='#78aa93',outline=INK,width=1.5)
-        c.create_text(x,cy,text='𝑚',fill=INK,font=('Arial',11,'bold'))
+        self.canvas_math(x,cy,r'$m$')
         for dx in [-mw*.29,mw*.29]:c.create_oval(x+dx-4,cy+mh/2,x+dx+4,cy+mh/2+8,fill=INK,outline=INK)
         c.create_line(mount,cy-11,mount,cy+11,width=3,fill=RED)
         radius=max(3.,self.p.se*scale)
@@ -376,14 +491,14 @@ class App:
         if self.p.se==0:pinx,piny=centerx,centery
         c.create_line(pinx,piny,mount,cy+11,fill=MUTED,dash=(2,2))
         c.create_oval(pinx-3,piny-3,pinx+3,piny+3,fill=RED,outline=WHITE)
-        c.create_text(w*.97,min(h-12,centery+radius+2),text="Motor",fill=MUTED,font=('Arial',9),anchor='e')
-        c.create_text((left+x-mw/2)/2,cy-16,text="𝐷₁ = 𝐷/2",fill=MUTED,font=('Arial',9))
-        c.create_text((x+mw/2+mount)/2,cy-16,text="𝐷₂ = 𝐷/2",fill=MUTED,font=('Arial',9))
+        c.create_text(w*.97,min(h-12,centery+radius+2),text="Motor",fill=MUTED,font=(UI_FONT,10),anchor='e')
+        self.canvas_math((left+x-mw/2)/2,cy-17,r'$D_1 = D/2$',MUTED)
+        self.canvas_math((x+mw/2+mount)/2,cy-17,r'$D_2 = D/2$',MUTED)
         c.create_line(x0,cy+mh/2+16,x,cy+mh/2+16,arrow='last' if abs(x-x0)>2 else 'none',fill=BLUE,width=1.5)
         c.create_line(right0,cy-h*.15,mount,cy-h*.15,arrow='last' if abs(mount-right0)>2 else 'none',fill=RED,width=1.5)
-        c.create_text(w*.96,cy-h*.23,text='𝑠ₑ',fill=RED,anchor='e',font=('Arial',10,'bold'))
-        c.create_text(x0,cy+mh/2+19,text='𝑠',anchor='n',fill=BLUE,font=('Arial',10))
-        c.create_text(w*.04,4,text='𝑠 > 0 nach rechts; Maßstab passt sich an',anchor='nw',fill=MUTED,font=('Arial',9))
+        self.canvas_math(w*.96,cy-h*.23,r'$s_\mathrm{E}$',RED,'e')
+        self.canvas_math(x0,cy+mh/2+19,r'$s$',BLUE,'n')
+        self.canvas_math(w*.04,4,r'$s>0$ nach rechts; Maßstab passt sich an',MUTED,'nw')
     def tick(self):
         if self.closed:return
         t=self.clock.advance()

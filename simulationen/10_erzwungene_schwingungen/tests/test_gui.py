@@ -54,7 +54,7 @@ setentry(a,'k','0');a.presets[1].invoke();flush(root)
 check("Ungedämpft bei Resonanz: keine endliche stationäre Spitze",a.steady_check.instate(['disabled']) and not a.stationary.get() and 'unbeschränkt' in a.readout.get())
 old=a.p.fe;a.entries['fe'].focus_force();a.entries['m'].focus_force();flush(root);check("Exakter Resonanzwert bleibt auch beim Fokuswechsel",a.p.fe==old)
 a.play.invoke();loop(root,1.2);a.play.invoke();flush(root);check("Ungedämpfte Resonanz: finite zeitliche Kurve",np.isfinite(a.l_s.get_ydata()).all() and len(a.l_s.get_ydata())>1);shot(root,"Simulation10_Ungedaempfte_Resonanz_1366x768.png")
-setentry(a,'k','6');check("Starke Dämpfung: größter Wert bei Frequenz null",a.p.fmax==0 and '𝑓 = 0' in a.note.get())
+setentry(a,'k','6');check("Starke Dämpfung: größter Wert bei Frequenz null",a.p.fmax==0 and '$f=0$' in a.note.get())
 setentry(a,'se','0');check("Erregeramplitude null: keine Anregung",np.all(a.l_s.get_ydata()==0) and "nicht definiert" in a.note.get())
 a.reset_button.invoke();flush(root);shot(root,"Simulation10_Start_1366x768.png")
 # Test playback speed physically with root event loop.

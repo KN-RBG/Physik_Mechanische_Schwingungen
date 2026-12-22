@@ -10,6 +10,6 @@ test_validation (__main__.ModelTests.test_validation) ... ok
 test_zero (__main__.ModelTests.test_zero) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.167s
+Ran 10 tests in 0.214s
 
 OK
