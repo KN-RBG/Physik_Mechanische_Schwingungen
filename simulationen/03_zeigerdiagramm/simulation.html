@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeigerdiagramm und harmonische Schwingung | Physik Kursstufe</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8;--blue:#1759a7;--red:#b6383d;--muted:#536477}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:.8rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa;font-size:.88rem}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1450px;margin:1rem auto;padding:0 1rem;display:grid;gap:1rem}.panel{background:white;border:1px solid var(--border);border-radius:8px;padding:.9rem;min-width:0}h2{font-size:1.08rem;margin:0 0 .65rem}.formulas{display:flex;flex-wrap:wrap;gap:.45rem 1.8rem;align-items:center;margin:.1rem 0 .65rem;font:1.22rem/1.6 "Cambria Math",Cambria,Georgia,serif}.formulas span{white-space:nowrap}i{font-style:italic}sub{font-size:.72em;vertical-align:-.28em;line-height:0}svg{display:block;width:100%;height:auto}svg text{font:13px system-ui,sans-serif;fill:#253946}svg .heading{font-weight:650;font-size:15px}svg .math{font:italic 16px "Cambria Math",Cambria,Georgia,serif}svg .tick{font-size:12px}.diagram{min-width:0;overflow:auto}.bottom{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start}.parameter{display:grid;grid-template-columns:9rem minmax(0,1fr) 6.4rem;gap:.8rem;align-items:center;margin:.55rem 0}.parameter label{font-size:.95rem}.parameter input[type=range]{width:100%;min-width:0}.parameter input[type=text]{min-width:0;width:100%;border:1px solid #afc2d0;border-radius:4px;text-align:right;padding:.3rem .45rem;font-variant-numeric:tabular-nums}button,input{font:inherit;color:inherit}input[type=range],input[type=checkbox]{accent-color:var(--blue)}button{border:1px solid #afc2d0;background:#eef5fa;border-radius:5px;padding:.45rem .8rem;cursor:pointer}button:hover{background:#dcebf4}button.primary{background:#1759a7;border-color:#1759a7;color:white}button:focus-visible,input:focus-visible{outline:2px solid #1759a7;outline-offset:2px}.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.75rem 0 0}.checks{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;font-size:.93rem;margin:.75rem 0}.checks label{display:flex;gap:.35rem;align-items:center}.values{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .75rem;margin:0}.values div{padding:0 0 .45rem;border-bottom:1px solid #e4e9ef}.values .wide{grid-column:1/-1}.values dt{font-size:.89rem;color:var(--muted)}.values dd{font-size:1.08rem;font-weight:650;margin:.08rem 0 0;font-variant-numeric:tabular-nums}.hint{font-size:.85rem;color:var(--muted);margin:.65rem 0 0}.warning{display:none}.speed{display:grid;grid-template-columns:9rem minmax(0,1fr) 6.4rem;gap:.8rem;align-items:center;font-size:.95rem}.speed output{text-align:right;font-variant-numeric:tabular-nums}.speed input{width:100%;min-width:0}footer{max-width:1450px;margin:1rem auto;padding:0 1rem 1.2rem;font-size:.9rem}footer a{color:#1759a7}
+@media(min-width:1000px){.diagram svg{max-height:490px}}
+@media(max-width:850px){.bottom{grid-template-columns:1fr}.parameter,.speed{grid-template-columns:7rem minmax(0,1fr) 5rem;gap:.4rem}}
+@media(max-width:690px){main{padding:0 .6rem}.warning{display:block}.formulas{font-size:1.02rem}.panel{padding:.65rem}.diagram svg{min-width:680px}.values dd{font-size:.98rem}}
+</style></head>
+<body>
+<header><a href="https://kn-rbg.github.io/Physik_Simulationen/">← Physik-Simulationen</a><h1>03 – Zeigerdiagramm und harmonische Schwingung</h1></header>
+<main>
+<section class="panel">
+<div class="formulas"><span><i>s</i>(<i>t</i>) = <i>A</i>&thinsp;sin&thinsp;(<i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub>)</span><span><i>φ</i> = <i>ω</i>&thinsp;<i>t</i> + <i>φ</i><sub>0</sub></span><span><i>ω</i> = 2&thinsp;π&thinsp;<i>f</i></span></div>
+<div class="diagram"><svg id="plot" viewBox="0 0 1200 425" role="img" aria-label="Rotierender Zeiger und harmonische Schwingung mit gleichem vertikalem Maßstab"></svg></div>
+<p class="hint warning">Für die Untersuchung wird ein PC oder Laptop empfohlen. Auf kleinen Bildschirmen lässt sich das Diagramm horizontal verschieben.</p>
+</section>
+<div class="bottom">
+<section class="panel">
+<h2>Einstellungen</h2><div id="parameters"></div>
+<div class="speed"><label for="speed">Wiedergabetempo</label><input id="speed" type="range" min=".25" max="2" step=".25" value="1"><output id="speed-out">1 ×</output></div>
+<div class="checks"><label><input id="projection" type="checkbox" checked> Projektion</label><label><input id="full" type="checkbox"> Vollständige Kurve</label></div>
+<p class="hint">Direkte Eingabe mit Dezimalkomma; für Anfangsphasen auch π, pi/2 oder 3*pi/2.</p>
+</section>
+<section class="panel"><h2>Aktuelle Größen</h2><dl class="values" id="values"></dl>
+<p class="hint"><i>ω</i>&thinsp;<i>t</i> = durchlaufener Winkel; <i>φ</i> = Phase. Der Kreisbogen zeigt die Phase modulo 360°.</p>
+<div class="buttons"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button><button id="reset">Zurücksetzen</button></div>
+</section>
+</div></main>
+<footer><a href="https://kn-rbg.github.io/Physik_Simulationen/downloads/python/zeigerdiagramm/zeigerdiagramm.py" download>Python-Version herunterladen</a> · <a href="https://kn-rbg.github.io/Physik_Simulationen/">Alle Simulationen</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),P=Math.PI,BLUE="#1759a7",RED="#b6383d",INK="#253946",MUTED="#536477",GRID="#dce4ec";
+const defaults={A:.35,f:.5,phi0:0,t:0};
+let p={...defaults},playing=false,last=0,raf=null;
+const controls={};
+const end=()=>2/p.f;
+const specs=[["A","<i>A</i> / m","Amplitude",.05,.5,.005],["f","<i>f</i> / Hz","Frequenz",.2,2,.05],["phi0","<i>φ</i><sub>0</sub> / rad","Anfangsphase",-P,P,"any"],["t","<i>t</i> / s","Zeit",0,end(),"any"]];
+function de(v,d=3){if(Math.abs(v)<.5*10**(-d))v=0;return Number(v.toFixed(d)).toString().replace(".",",")}
+function parse(s){const t=s.trim().replaceAll(" ","").replaceAll(",",".").replaceAll("π","pi").toLowerCase();if(!t)return NaN;if(t.includes("pi")){const m=t.match(/^([+-]?)([0-9]*(?:\.[0-9]+)?)\*?pi(?:\/([0-9]+(?:\.[0-9]+)?))?$/);if(!m||Number(m[3]||1)===0)return NaN;return(m[1]==="-"?-1:1)*Number(m[2]||1)*P/Number(m[3]||1)}return Number(t)}
+function model(t){const w=2*P*p.f,phi=w*t+p.phi0;return{w,T:1/p.f,phi,x:p.A*Math.cos(phi),s:p.A*Math.sin(phi)}}
+function sync(key){const c=controls[key];if(key==="t"){c.max=end();c.range.max=end()}c.range.value=p[key];c.field.value=de(p[key])}
+function stop(){playing=false;if(raf!==null){cancelAnimationFrame(raf);raf=null}$("play").textContent="Start"}
+function change(key,v,typed){stop();const c=controls[key];if(typed&&Number.isFinite(v)){if(v<c.min&&de(v)===de(c.min))v=c.min;if(v>c.max&&de(v)===de(c.max))v=c.max}
+ if(!Number.isFinite(v)||v<c.min||v>c.max)v=p[key];
+ if(key==="f"){const turns=p.f*p.t;p.f=v;p.t=Math.min(end(),turns/v);sync("t")}else p[key]=v;sync(key);render()}
+function build(){
+ for(const [key,label,desc,min,max,step] of specs){
+   const row=document.createElement("div");row.className="parameter";
+   row.innerHTML='<label for="'+key+'-field">'+label+'</label><input id="'+key+'-range" type="range" min="'+min+'" max="'+max+'" step="'+step+'" aria-label="'+desc+'"><input id="'+key+'-field" type="text" inputmode="decimal" aria-label="'+desc+' (direkte Eingabe)" autocomplete="off">';
+   $("parameters").append(row);const range=$(key+"-range"),field=$(key+"-field");controls[key]={range,field,min,max};
+   range.addEventListener("input",()=>change(key,Number(range.value),false));
+   field.addEventListener("focus",stop);
+   function confirm(){if(field.value.trim()===de(p[key]))return;change(key,parse(field.value),true)}
+   field.addEventListener("change",confirm);field.addEventListener("keydown",e=>{if(e.key==="Enter"){confirm();field.blur()}});sync(key);
+ }
+}
+const mi=s=>'<tspan font-style="italic">'+s+'</tspan>';
+const r=v=>Number(v.toFixed(3));
+function ln(x1,y1,x2,y2,c=GRID,w=1,dash="",opacity=1){return '<line x1="'+r(x1)+'" y1="'+r(y1)+'" x2="'+r(x2)+'" y2="'+r(y2)+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+opacity+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function txt(x,y,s,c=INK,anchor="middle",cls="tick"){return '<text x="'+r(x)+'" y="'+r(y)+'" text-anchor="'+anchor+'" class="'+cls+'" style="fill:'+c+'">'+s+'</text>'}
+function circle(x,y,rad,fill="none",stroke="none",w=1){return '<circle cx="'+r(x)+'" cy="'+r(y)+'" r="'+r(rad)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+function rect(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="white" stroke="#bac8d5"/>'}
+function arrow(x1,y1,x2,y2,c,w=2){const a=Math.atan2(y2-y1,x2-x1),l=Math.min(11,Math.hypot(x2-x1,y2-y1)*.4),h=l*.47;return ln(x1,y1,x2,y2,c,w)+'<polygon fill="'+c+'" points="'+[[x2,y2],[x2-l*Math.cos(a)+h*Math.sin(a),y2-l*Math.sin(a)-h*Math.cos(a)],[x2-l*Math.cos(a)-h*Math.sin(a),y2-l*Math.sin(a)+h*Math.cos(a)]].map(q=>q.map(r).join(",")).join(" ")+'"/>'}
+function poly(pts,c,w=2,opacity=1){return '<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+opacity+'" stroke-linecap="round" stroke-linejoin="round" points="'+pts.map(q=>q.map(r).join(",")).join(" ")+'"/>'}
+function piTick(n){if(!n)return "0";if(n%2===0)return(n===2?"":n/2+" ")+"π";return(n===1?"":n+" ")+"π/2"}
+function render(){
+ const m=model(p.t),limit=.62,top=28,h=315,cl=58,gl=418,gw=715,center=cl+h/2,cy=top+h/2,sc=h/(2*limit);
+ const Xc=x=>center+sc*x,Y=s=>cy-sc*s,X=t=>gl+gw*t/end();
+ let out=txt(cl,16,"Kreisbewegung und Projektion",INK,"start","heading")+txt(gl,16,"Zeit-Auslenkungs-Diagramm",INK,"start","heading");
+ out+=rect(cl,top,h,h)+rect(gl,top,gw,h);
+ for(let i=-3;i<=3;i++){let v=i*.2;out+=ln(cl,Y(v),cl+h,Y(v))+ln(Xc(v),top,Xc(v),top+h)+ln(gl,Y(v),gl+gw,Y(v))+txt(cl-9,Y(v)+4,de(v,1),INK,"end")+txt(gl+gw+9,Y(v)+4,de(v,1),INK,"start")}
+ out+=ln(cl,cy,cl+h,cy,MUTED,1)+ln(center,top,center,top+h,MUTED,1)+ln(gl,cy,gl+gw,cy,MUTED,1)+txt(cl+9,top+15,mi("s")+" / m",MUTED,"start")+txt(gl+gw-8,top+15,mi("s")+" / m",MUTED,"end")+txt(cl+h-12,top+h-9,mi("x")+" / m",MUTED,"end");
+ for(let i=0;i<9;i++){
+   let t=i*m.T/4,x=X(t);out+=ln(x,top,x,top+h)+txt(x,top+h+19,de(t,2))+txt(x,top+h+41,piTick(i),MUTED)+txt(x,top+h+63,String(90*i),MUTED);
+ }
+ out+=txt(gl-14,top+h+19,mi("t")+" / s",MUTED,"end")+txt(gl-14,top+h+41,mi("ω")+" "+mi("t")+" / rad",MUTED,"end")+txt(gl-14,top+h+63,mi("ω")+" "+mi("t")+" / °",MUTED,"end");
+ for(const v of [-p.A,p.A])out+=ln(gl,Y(v),gl+gw,Y(v),BLUE,.9,"2 4",.7);
+ out+=circle(center,cy,p.A*sc,"none",RED,1.8);
+ const ra=Math.min(p.A+.065,.56),rot=Array.from({length:30},(_,i)=>(73+59*i/29)*P/180).map(a=>[Xc(ra*Math.cos(a)),Y(ra*Math.sin(a))]);
+ out+=poly(rot,MUTED,1.4)+arrow(...rot[rot.length-3],...rot[rot.length-1],MUTED,1.4)+txt(center,Y(ra)-6,"ω",MUTED,"middle","math");
+ const angle=m.phi>=0?m.phi%(2*P):-((-m.phi)%(2*P)),ar=.47*p.A;
+ if(Math.abs(angle)>1e-6){
+   out+=poly(Array.from({length:60},(_,i)=>{const a=angle*i/59;return[Xc(ar*Math.cos(a)),Y(ar*Math.sin(a))]}),INK,1.2);
+   out+=txt(Xc((ar+.043)*Math.cos(angle/2)),Y((ar+.043)*Math.sin(angle/2))+4,"φ",INK,"middle","math")
+ }
+ if($("projection").checked){out+=ln(Xc(m.x),Y(m.s),X(p.t),Y(m.s),BLUE,1.05,"3 4",.8)+ln(Xc(m.x),Y(m.s),center,Y(m.s),BLUE,1.4,"6 4")+ln(center,cy,center,Y(m.s),BLUE,2.7)+circle(center,Y(m.s),3.7,BLUE)}
+ out+=arrow(center,cy,Xc(m.x),Y(m.s),RED,2.6)+circle(Xc(m.x),Y(m.s),3.4,RED)+txt(Xc(.55*m.x-.038*Math.sin(m.phi)),Y(.55*m.s+.038*Math.cos(m.phi))+4,"A",RED,"middle","math");
+ function sineTrace(tMax,opacity,lw){const n=Math.max(2,Math.ceil(750*tMax/end()));return poly(Array.from({length:n+1},(_,i)=>{const t=i*tMax/n;return[X(t),Y(model(t).s)]}),BLUE,lw,opacity)}
+ if($("full").checked)out+=sineTrace(end(),.27,1.5);
+ out+=sineTrace(p.t,1,2.6)+ln(X(p.t),cy,X(p.t),Y(m.s),MUTED,1.2,"2 4")+circle(X(p.t),Y(m.s),4,RED);
+ $("plot").innerHTML=out;
+ const vals=[["Zeit <i>t</i>",de(p.t)+" s"],["Auslenkung <i>s</i>",de(m.s)+" m"],["Periodendauer <i>T</i>",de(m.T)+" s"],["Kreisfrequenz <i>ω</i>",de(m.w)+" rad/s"],["Phase <i>φ</i>",de(m.phi)+" rad = "+de(m.phi*180/P,1)+"°"]];
+ $("values").innerHTML=vals.map(([k,v],i)=>'<div'+(i===4?' class="wide"':'')+'><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("");
+}
+function tick(now){if(!playing)return;const dt=Math.max(0,(now-last)/1000)*Number($("speed").value);last=now;p.t=Math.min(end(),p.t+dt);sync("t");render();if(p.t>=end()-1e-9)stop();else raf=requestAnimationFrame(tick)}
+$("play").addEventListener("click",()=>{if(playing){stop();return}if(p.t>=end()-1e-9)p.t=0;playing=true;last=performance.now();$("play").textContent="Pause";sync("t");render();raf=requestAnimationFrame(tick)});
+$("rewind").addEventListener("click",()=>change("t",0,false));
+$("reset").addEventListener("click",()=>{stop();p={...defaults};$("projection").checked=true;$("full").checked=false;$("speed").value=1;$("speed-out").textContent="1 ×";Object.keys(controls).forEach(sync);render()});
+$("speed").addEventListener("input",()=>$("speed-out").textContent=de(Number($("speed").value),2)+" ×");
+for(const k of ["projection","full"])$(k).addEventListener("change",render);
+build();render();
+</script></body></html>
