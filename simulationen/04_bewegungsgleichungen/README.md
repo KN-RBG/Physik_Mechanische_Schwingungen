@@ -1,7 +1,12 @@
 # 04 – Bewegungsgleichungen harmonischer Schwingungen
 
-## Python-Prototyp (Praxistest offen)
-[Python-Datei](bewegungsgleichungen.py)
+## Verfügbare Versionen (Stand: 22.12.2026)
+
+- [HTML-Simulation starten](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/04_bewegungsgleichungen/simulation.html) – eigenständig lauffähig, auch lokal ohne Internet.
+- [Python-Prototyp herunterladen](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/04_bewegungsgleichungen/bewegungsgleichungen.py) – Modell- und Agg-Interaktionstests erfolgreich; separater Python-Praxistest offen.
+- [Zentrales Simulationsportal](https://kn-rbg.github.io/Physik_Simulationen/) – HTML, Python und QR-Code.
+
+### Python starten
 
 `pip install numpy matplotlib`  
 `python bewegungsgleichungen.py`
@@ -13,6 +18,10 @@
 - Tangenten und Steigungsdreiecke zu s(t) und v(t), aktueller Wert der jeweiligen Ableitung.
 - Optionaler Phasenvergleich durch markierte Maxima.
 - Zwei Perioden; Frequenzänderung erhält die durchlaufene Phase. Animation mit Start/Pause, Anfang, Reset und einstellbarem Wiedergabetempo.
-- Render- und Logiktest mit Agg erfolgreich; interaktiver Praxistest offen.
+- Render- und Logiktest mit Agg erfolgreich.
 
-HTML-Version und Portalaktualisierung folgen nach Freigabe.
+## Qualitätsprüfung und Freigabe
+
+22.12.2026: 77 Browser-Prüfgruppen bestanden (darunter 316 numerische Python/JavaScript-Vergleichsfälle und 216 Ableitungsvergleiche); lokale Ausführung ohne Netzwerk und grafische Prüfung bei fünf Bildschirmgrößen. Vier Startformen, Phasenerhalt bei Frequenzänderung, Tangenten, synchroner Kurvenaufbau und vollständiger Reset geprüft.
+
+Die HTML-Version wurde vom Nutzer persönlich erprobt und fachlich, technisch sowie gestalterisch freigegeben. Die veröffentlichte Datei entspricht der zuvor freigegebenen lokalen Testversion.
