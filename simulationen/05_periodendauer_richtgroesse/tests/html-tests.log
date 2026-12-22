@@ -1,0 +1,66 @@
+OK Technik Lokale HTML-Datei startet offline 
+OK Bedienung Startwerte und Experimentiermodus ohne Theorie 
+OK Kurven Keine Zukunftsspur, Startpunkt vorhanden 
+OK Physik Python-Parität: 240 Parameter- und Randfälle max. absolute Abweichung 1.11e-16
+OK Physik Feder stets ungestaucht, Rückstellkraft = ma 
+OK Physik Quadratwurzelgesetze und Amplitudenunabhängigkeit [1.4142135623730951, 2, 0.5, 1]
+OK Modell Virtuelle Uhr inkl. Pause, Start und Ende bei fünf Tempi [[0, 0.30000000000000004, 0.4, 0.4, 0.5], [0, 0.75, 1, 1, 1.25], [0, 1.5, 2, 2, 2.5], [0, 3, 4, 4, 5], [0, 6, 8, 8, 10]]
+OK Modell Rundung der Messzeit wie Python (einschl. binär exakter Halbwerte) 
+OK Modell Ausgleich Lineare Ausgleichsgerade [3.0000000000000004, 1.9999999999999998]
+OK Modell Ausgleich Ursprungsgerade [4, 0]
+OK Modell Ausgleich Konstante Funktion [2.3, 0]
+OK Modell Ausgleich Wurzelfunktion [2, 0]
+OK Modell Ausgleich Umgekehrt proportionale Wurzelfunktion [5.000000000000001, 0]
+OK Modell Unzulässige Eingaben/Fits abgewiesen 
+OK Bedienung Masse direkt und Regler synchron 
+OK Bedienung Tastaturregler exakt im Schritt von 0,01 kg 
+OK Bedienung Richtgrößenregler synchron 
+OK Bedienung Direkte Amplitude 
+OK Bedienung Amplitude automatisch begrenzt 
+OK Bedienung Ungültiger Wert abgewiesen 
+OK Bedienung Startwerte, Tempo, N, Fenster, Uhr zurückgesetzt 
+OK Bedienung Stoppuhr zählt bei Pause nicht 
+OK Bedienung Echte Browserwiedergabe Tempo 0.25: Uhr in Simulationszeit [0.16852499999999415, 0.1654499999999971, 0.16882500000001166]
+OK Bedienung Echte Browserwiedergabe Tempo 1: Uhr in Simulationszeit [0.8513000000000472, 0.8290000000000006, 0.8523999999999656]
+OK Bedienung Echte Browserwiedergabe Tempo 2: Uhr in Simulationszeit [1.3411999999999527, 1.2893999999999064, 1.3485999999999763]
+OK Bedienung Stoppuhrmessung ist tatsächlich gemessene Zeit / N {'number': 1, 'm': 0.25, 'D': 12, 'A': 8, 'N': 3, 'dt': 1.341, 'T': 0.447}
+OK Kurven Zeitmarke per Maus gezogen [0, 3.451452124528954]
+OK Kurven Zeitmarken direkt, Δt = 2,200 s 
+OK Kurven Zeitmarke jenseits simulierter Zeit verworfen 
+OK Bedienung Zeitmarkenmessung übernommen {'number': 2, 'm': 0.25, 'D': 12, 'A': 8, 'N': 2, 'dt': 2.2, 'T': 1.1}
+OK Kurven Fortschreitender Aufbau endet exakt bei aktueller Zeit 
+OK Kurven Zeitfenster folgt Simulationszeit 
+OK Bedienung Parameteränderung setzt Versuch zurück, Daten bleiben 
+OK Bedienung Doppelklick öffnet Bearbeitung 
+OK Bedienung Bearbeitung berechnet T erneut {'number': 1, 'm': 0.25, 'D': 12, 'A': 8, 'N': 4, 'dt': 3.7, 'T': 0.925}
+OK Bedienung Einzelne Messung löschen 
+OK Bedienung Tabellenreset inkl. Nummerierung 
+OK Bedienung Experimentiermodus nur gemessene Punkte, keine automatische Anpassung 
+OK Bedienung Ausgleich im Browser: Lineare Ausgleichsgerade 
+OK Bedienung Ausgleich im Browser: Ursprungsgerade 
+OK Bedienung Ausgleich im Browser: Konstante Funktion 
+OK Bedienung Ausgleich im Browser: Wurzelfunktion 
+OK Bedienung Ausgleich im Browser: Umgekehrt proportionale Wurzelfunktion 
+OK Kurven Alle 64 Achsenkombinationen aufgebaut 
+OK Physik Linearisierung T²(m) numerisch gleich Python {'a': 3.334034285714285, 'b': 0}
+OK Export CSV tatsächlicher Browserdownload 205
+OK Export PNG tatsächlicher Browserdownload 66124
+OK Export SVG tatsächlicher Browserdownload 9807
+OK Export PDF tatsächlicher Browserdownload 66067
+OK Bedienung Demo-Vergleich optional und getrennt 
+OK Bedienung Demo-Zahlen und Formel sichtbar 
+OK Bedienung Experimentiermodus blendet Theorie aus 
+OK Bedienung Auswertung pausiert laufende Bewegung 
+OK Bedienung Nullamplitude blockiert Messwertaufnahme 
+OK Darstellung 1920×1080 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('play', 1021), ('reset', 1021), ('watchStart', 929), ('recordWatch', 1002), ('recordMarks', 1002), ('count', 962)]
+OK Darstellung 1920×1080 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('csv', 1002), ('clear', 1002), ('edit', 964), ('image', 1021), ('fitname', 265), ('xkey', 202), ('ykey', 234)]
+OK Darstellung 1366×768 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('play', 717), ('reset', 717), ('watchStart', 636), ('recordWatch', 700), ('recordMarks', 700), ('count', 666)]
+OK Darstellung 1366×768 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('csv', 700), ('clear', 700), ('edit', 666), ('image', 717), ('fitname', 231), ('xkey', 173), ('ykey', 202)]
+OK Darstellung 1000×690 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('play', 633), ('reset', 633), ('watchStart', 552), ('recordWatch', 616), ('recordMarks', 616), ('count', 582)]
+OK Darstellung 1000×690 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('csv', 602), ('clear', 602), ('edit', 569), ('image', 633), ('fitname', 225), ('xkey', 167), ('ykey', 196)]
+OK Darstellung 390×844 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('play', 762), ('reset', 762), ('watchStart', 1358), ('recordWatch', 1444), ('recordMarks', 1444), ('count', 1391)]
+OK Darstellung 390×844 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar [('csv', 555), ('clear', 555), ('edit', 522), ('image', 1124), ('fitname', 732), ('xkey', 668), ('ykey', 700)]
+OK Technik Keine unbehandelten JavaScript-Fehler []
+OK Technik Keine Konsolenwarnungen/-fehler []
+OK Technik Keine externen Ressourcen im Offlinebetrieb ['file:///workspace/scratch/e706dc0bfea3/sim05-html/simulation.html', 'blob:null/d78e196f-f08b-4198-82de-beb4a8e0004c', 'blob:null/d4d0d88e-208e-4158-bd23-27729c11b13a']
+FINAL 65 / 65

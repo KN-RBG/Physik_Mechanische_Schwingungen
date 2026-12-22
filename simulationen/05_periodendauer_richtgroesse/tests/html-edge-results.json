@@ -1,0 +1,37 @@
+[
+  {
+    "name": "1000x690: 27 Randfälle ohne kollidierende Skalenwerte",
+    "passed": true,
+    "details": "[]"
+  },
+  {
+    "name": "1366x768: 27 Randfälle ohne kollidierende Skalenwerte",
+    "passed": true,
+    "details": "[]"
+  },
+  {
+    "name": "1920x1080: 27 Randfälle ohne kollidierende Skalenwerte",
+    "passed": true,
+    "details": "[]"
+  },
+  {
+    "name": "390x844: 27 Randfälle ohne kollidierende Skalenwerte",
+    "passed": true,
+    "details": "[]"
+  },
+  {
+    "name": "Physik: T²(1/D) Ursprungsgerade",
+    "passed": true,
+    "details": "11.843538133136526"
+  },
+  {
+    "name": "Theoriepunkte ohne Füllung: decken Messpunkte nicht ab",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Keine unbehandelten JavaScript-Fehler",
+    "passed": true,
+    "details": "[]"
+  }
+]

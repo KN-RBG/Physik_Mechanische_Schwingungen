@@ -1,0 +1,1065 @@
+{
+  "tests": [
+    {
+      "group": "Technik",
+      "name": "Lokale HTML-Datei startet offline",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Startwerte und Experimentiermodus ohne Theorie",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Kurven",
+      "name": "Keine Zukunftsspur, Startpunkt vorhanden",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Physik",
+      "name": "Python-Parität: 240 Parameter- und Randfälle",
+      "passed": true,
+      "details": "max. absolute Abweichung 1.11e-16"
+    },
+    {
+      "group": "Physik",
+      "name": "Feder stets ungestaucht, Rückstellkraft = ma",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Physik",
+      "name": "Quadratwurzelgesetze und Amplitudenunabhängigkeit",
+      "passed": true,
+      "details": "[1.4142135623730951, 2, 0.5, 1]"
+    },
+    {
+      "group": "Modell",
+      "name": "Virtuelle Uhr inkl. Pause, Start und Ende bei fünf Tempi",
+      "passed": true,
+      "details": "[[0, 0.30000000000000004, 0.4, 0.4, 0.5], [0, 0.75, 1, 1, 1.25], [0, 1.5, 2, 2, 2.5], [0, 3, 4, 4, 5], [0, 6, 8, 8, 10]]"
+    },
+    {
+      "group": "Modell",
+      "name": "Rundung der Messzeit wie Python (einschl. binär exakter Halbwerte)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Modell",
+      "name": "Ausgleich Lineare Ausgleichsgerade",
+      "passed": true,
+      "details": "[3.0000000000000004, 1.9999999999999998]"
+    },
+    {
+      "group": "Modell",
+      "name": "Ausgleich Ursprungsgerade",
+      "passed": true,
+      "details": "[4, 0]"
+    },
+    {
+      "group": "Modell",
+      "name": "Ausgleich Konstante Funktion",
+      "passed": true,
+      "details": "[2.3, 0]"
+    },
+    {
+      "group": "Modell",
+      "name": "Ausgleich Wurzelfunktion",
+      "passed": true,
+      "details": "[2, 0]"
+    },
+    {
+      "group": "Modell",
+      "name": "Ausgleich Umgekehrt proportionale Wurzelfunktion",
+      "passed": true,
+      "details": "[5.000000000000001, 0]"
+    },
+    {
+      "group": "Modell",
+      "name": "Unzulässige Eingaben/Fits abgewiesen",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Masse direkt und Regler synchron",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Tastaturregler exakt im Schritt von 0,01 kg",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Richtgrößenregler synchron",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Direkte Amplitude",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Amplitude automatisch begrenzt",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Ungültiger Wert abgewiesen",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Startwerte, Tempo, N, Fenster, Uhr zurückgesetzt",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Stoppuhr zählt bei Pause nicht",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Echte Browserwiedergabe Tempo 0.25: Uhr in Simulationszeit",
+      "passed": true,
+      "details": "[0.16852499999999415, 0.1654499999999971, 0.16882500000001166]"
+    },
+    {
+      "group": "Bedienung",
+      "name": "Echte Browserwiedergabe Tempo 1: Uhr in Simulationszeit",
+      "passed": true,
+      "details": "[0.8513000000000472, 0.8290000000000006, 0.8523999999999656]"
+    },
+    {
+      "group": "Bedienung",
+      "name": "Echte Browserwiedergabe Tempo 2: Uhr in Simulationszeit",
+      "passed": true,
+      "details": "[1.3411999999999527, 1.2893999999999064, 1.3485999999999763]"
+    },
+    {
+      "group": "Bedienung",
+      "name": "Stoppuhrmessung ist tatsächlich gemessene Zeit / N",
+      "passed": true,
+      "details": "{'number': 1, 'm': 0.25, 'D': 12, 'A': 8, 'N': 3, 'dt': 1.341, 'T': 0.447}"
+    },
+    {
+      "group": "Kurven",
+      "name": "Zeitmarke per Maus gezogen",
+      "passed": true,
+      "details": "[0, 3.451452124528954]"
+    },
+    {
+      "group": "Kurven",
+      "name": "Zeitmarken direkt, Δt = 2,200 s",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Kurven",
+      "name": "Zeitmarke jenseits simulierter Zeit verworfen",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Zeitmarkenmessung übernommen",
+      "passed": true,
+      "details": "{'number': 2, 'm': 0.25, 'D': 12, 'A': 8, 'N': 2, 'dt': 2.2, 'T': 1.1}"
+    },
+    {
+      "group": "Kurven",
+      "name": "Fortschreitender Aufbau endet exakt bei aktueller Zeit",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Kurven",
+      "name": "Zeitfenster folgt Simulationszeit",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Parameteränderung setzt Versuch zurück, Daten bleiben",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Doppelklick öffnet Bearbeitung",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Bearbeitung berechnet T erneut",
+      "passed": true,
+      "details": "{'number': 1, 'm': 0.25, 'D': 12, 'A': 8, 'N': 4, 'dt': 3.7, 'T': 0.925}"
+    },
+    {
+      "group": "Bedienung",
+      "name": "Einzelne Messung löschen",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Tabellenreset inkl. Nummerierung",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Experimentiermodus nur gemessene Punkte, keine automatische Anpassung",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Ausgleich im Browser: Lineare Ausgleichsgerade",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Ausgleich im Browser: Ursprungsgerade",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Ausgleich im Browser: Konstante Funktion",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Ausgleich im Browser: Wurzelfunktion",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Ausgleich im Browser: Umgekehrt proportionale Wurzelfunktion",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Kurven",
+      "name": "Alle 64 Achsenkombinationen aufgebaut",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Physik",
+      "name": "Linearisierung T²(m) numerisch gleich Python",
+      "passed": true,
+      "details": "{'a': 3.334034285714285, 'b': 0}"
+    },
+    {
+      "group": "Export",
+      "name": "CSV tatsächlicher Browserdownload",
+      "passed": true,
+      "details": "205"
+    },
+    {
+      "group": "Export",
+      "name": "PNG tatsächlicher Browserdownload",
+      "passed": true,
+      "details": "66124"
+    },
+    {
+      "group": "Export",
+      "name": "SVG tatsächlicher Browserdownload",
+      "passed": true,
+      "details": "9807"
+    },
+    {
+      "group": "Export",
+      "name": "PDF tatsächlicher Browserdownload",
+      "passed": true,
+      "details": "66067"
+    },
+    {
+      "group": "Bedienung",
+      "name": "Demo-Vergleich optional und getrennt",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Demo-Zahlen und Formel sichtbar",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Experimentiermodus blendet Theorie aus",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Auswertung pausiert laufende Bewegung",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Bedienung",
+      "name": "Nullamplitude blockiert Messwertaufnahme",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "group": "Darstellung",
+      "name": "1920×1080 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('play', 1021), ('reset', 1021), ('watchStart', 929), ('recordWatch', 1002), ('recordMarks', 1002), ('count', 962)]"
+    },
+    {
+      "group": "Darstellung",
+      "name": "1920×1080 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('csv', 1002), ('clear', 1002), ('edit', 964), ('image', 1021), ('fitname', 265), ('xkey', 202), ('ykey', 234)]"
+    },
+    {
+      "group": "Darstellung",
+      "name": "1366×768 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('play', 717), ('reset', 717), ('watchStart', 636), ('recordWatch', 700), ('recordMarks', 700), ('count', 666)]"
+    },
+    {
+      "group": "Darstellung",
+      "name": "1366×768 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('csv', 700), ('clear', 700), ('edit', 666), ('image', 717), ('fitname', 231), ('xkey', 173), ('ykey', 202)]"
+    },
+    {
+      "group": "Darstellung",
+      "name": "1000×690 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('play', 633), ('reset', 633), ('watchStart', 552), ('recordWatch', 616), ('recordMarks', 616), ('count', 582)]"
+    },
+    {
+      "group": "Darstellung",
+      "name": "1000×690 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('csv', 602), ('clear', 602), ('edit', 569), ('image', 633), ('fitname', 225), ('xkey', 167), ('ykey', 196)]"
+    },
+    {
+      "group": "Darstellung",
+      "name": "390×844 Experiment: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('play', 762), ('reset', 762), ('watchStart', 1358), ('recordWatch', 1444), ('recordMarks', 1444), ('count', 1391)]"
+    },
+    {
+      "group": "Darstellung",
+      "name": "390×844 Auswertung: kein horizontaler Überlauf, PC-Hauptsteuerung sichtbar",
+      "passed": true,
+      "details": "[('csv', 555), ('clear', 555), ('edit', 522), ('image', 1124), ('fitname', 732), ('xkey', 668), ('ykey', 700)]"
+    },
+    {
+      "group": "Technik",
+      "name": "Keine unbehandelten JavaScript-Fehler",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "group": "Technik",
+      "name": "Keine Konsolenwarnungen/-fehler",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "group": "Technik",
+      "name": "Keine externen Ressourcen im Offlinebetrieb",
+      "passed": true,
+      "details": "['file:///workspace/scratch/e706dc0bfea3/sim05-html/simulation.html', 'blob:null/d78e196f-f08b-4198-82de-beb4a8e0004c', 'blob:null/d4d0d88e-208e-4158-bd23-27729c11b13a']"
+    }
+  ],
+  "parity_cases": 240,
+  "max_error": 1.1102230246251565e-16,
+  "layout": [
+    [
+      1920,
+      1080,
+      "Experiment",
+      {
+        "scrollW": 1920,
+        "scrollH": 1080,
+        "boxes": [
+          {
+            "id": "play",
+            "x": 185,
+            "y": 988.25,
+            "width": 191.75,
+            "height": 32.75,
+            "top": 988.25,
+            "right": 376.75,
+            "bottom": 1021,
+            "left": 185
+          },
+          {
+            "id": "reset",
+            "x": 579,
+            "y": 988.25,
+            "width": 191.75,
+            "height": 32.75,
+            "top": 988.25,
+            "right": 770.75,
+            "bottom": 1021,
+            "left": 579
+          },
+          {
+            "id": "watchStart",
+            "x": 805,
+            "y": 896.171875,
+            "width": 306.5,
+            "height": 32.75,
+            "top": 896.171875,
+            "right": 1111.5,
+            "bottom": 928.921875,
+            "left": 805
+          },
+          {
+            "id": "recordWatch",
+            "x": 805,
+            "y": 969.296875,
+            "width": 462.375,
+            "height": 32.75,
+            "top": 969.296875,
+            "right": 1267.375,
+            "bottom": 1002.046875,
+            "left": 805
+          },
+          {
+            "id": "recordMarks",
+            "x": 1272.625,
+            "y": 969.296875,
+            "width": 462.375,
+            "height": 32.75,
+            "top": 969.296875,
+            "right": 1735,
+            "bottom": 1002.046875,
+            "left": 1272.625
+          },
+          {
+            "id": "count",
+            "x": 930.09375,
+            "y": 932.671875,
+            "width": 75,
+            "height": 29.125,
+            "top": 932.671875,
+            "right": 1005.09375,
+            "bottom": 961.796875,
+            "left": 930.09375
+          }
+        ]
+      }
+    ],
+    [
+      1920,
+      1080,
+      "Auswertung",
+      {
+        "scrollW": 1920,
+        "scrollH": 1080,
+        "boxes": [
+          {
+            "id": "csv",
+            "x": 590.03125,
+            "y": 969.296875,
+            "width": 399.78125,
+            "height": 32.75,
+            "top": 969.296875,
+            "right": 989.8125,
+            "bottom": 1002.046875,
+            "left": 590.03125
+          },
+          {
+            "id": "clear",
+            "x": 185,
+            "y": 969.296875,
+            "width": 399.78125,
+            "height": 32.75,
+            "top": 969.296875,
+            "right": 584.78125,
+            "bottom": 1002.046875,
+            "left": 185
+          },
+          {
+            "id": "edit",
+            "x": 185,
+            "y": 931.296875,
+            "width": 399.78125,
+            "height": 32.75,
+            "top": 931.296875,
+            "right": 584.78125,
+            "bottom": 964.046875,
+            "left": 185
+          },
+          {
+            "id": "image",
+            "x": 1095.84375,
+            "y": 988.25,
+            "width": 639.15625,
+            "height": 32.75,
+            "top": 988.25,
+            "right": 1735,
+            "bottom": 1021,
+            "left": 1095.84375
+          },
+          {
+            "id": "fitname",
+            "x": 1120.0625,
+            "y": 237.3125,
+            "width": 614.9375,
+            "height": 27.875,
+            "top": 237.3125,
+            "right": 1735,
+            "bottom": 265.1875,
+            "left": 1120.0625
+          },
+          {
+            "id": "xkey",
+            "x": 1120.0625,
+            "y": 174.0625,
+            "width": 614.9375,
+            "height": 27.875,
+            "top": 174.0625,
+            "right": 1735,
+            "bottom": 201.9375,
+            "left": 1120.0625
+          },
+          {
+            "id": "ykey",
+            "x": 1120.0625,
+            "y": 205.6875,
+            "width": 614.9375,
+            "height": 27.875,
+            "top": 205.6875,
+            "right": 1735,
+            "bottom": 233.5625,
+            "left": 1120.0625
+          }
+        ]
+      }
+    ],
+    [
+      1366,
+      768,
+      "Experiment",
+      {
+        "scrollW": 1366,
+        "scrollH": 768,
+        "boxes": [
+          {
+            "id": "play",
+            "x": 21.984375,
+            "y": 687.921875,
+            "width": 163.671875,
+            "height": 28.71875,
+            "top": 687.921875,
+            "right": 185.65625,
+            "bottom": 716.640625,
+            "left": 21.984375
+          },
+          {
+            "id": "reset",
+            "x": 359.109375,
+            "y": 687.921875,
+            "width": 163.671875,
+            "height": 28.71875,
+            "top": 687.921875,
+            "right": 522.78125,
+            "bottom": 716.640625,
+            "left": 359.109375
+          },
+          {
+            "id": "watchStart",
+            "x": 549.28125,
+            "y": 607.140625,
+            "width": 261.640625,
+            "height": 28.71875,
+            "top": 607.140625,
+            "right": 810.921875,
+            "bottom": 635.859375,
+            "left": 549.28125
+          },
+          {
+            "id": "recordWatch",
+            "x": 549.28125,
+            "y": 671.296875,
+            "width": 394.921875,
+            "height": 28.71875,
+            "top": 671.296875,
+            "right": 944.203125,
+            "bottom": 700.015625,
+            "left": 549.28125
+          },
+          {
+            "id": "recordMarks",
+            "x": 949.09375,
+            "y": 671.296875,
+            "width": 394.921875,
+            "height": 28.71875,
+            "top": 671.296875,
+            "right": 1344.015625,
+            "bottom": 700.015625,
+            "left": 949.09375
+          },
+          {
+            "id": "count",
+            "x": 666.046875,
+            "y": 638.65625,
+            "width": 70,
+            "height": 27.328125,
+            "top": 638.65625,
+            "right": 736.046875,
+            "bottom": 665.984375,
+            "left": 666.046875
+          }
+        ]
+      }
+    ],
+    [
+      1366,
+      768,
+      "Auswertung",
+      {
+        "scrollW": 1366,
+        "scrollH": 768,
+        "boxes": [
+          {
+            "id": "csv",
+            "x": 368.34375,
+            "y": 671.296875,
+            "width": 341.484375,
+            "height": 28.71875,
+            "top": 671.296875,
+            "right": 709.828125,
+            "bottom": 700.015625,
+            "left": 368.34375
+          },
+          {
+            "id": "clear",
+            "x": 21.984375,
+            "y": 671.296875,
+            "width": 341.46875,
+            "height": 28.71875,
+            "top": 671.296875,
+            "right": 363.453125,
+            "bottom": 700.015625,
+            "left": 21.984375
+          },
+          {
+            "id": "edit",
+            "x": 21.984375,
+            "y": 637.6875,
+            "width": 341.46875,
+            "height": 28.71875,
+            "top": 637.6875,
+            "right": 363.453125,
+            "bottom": 666.40625,
+            "left": 21.984375
+          },
+          {
+            "id": "image",
+            "x": 804.96875,
+            "y": 687.921875,
+            "width": 539.046875,
+            "height": 28.71875,
+            "top": 687.921875,
+            "right": 1344.015625,
+            "bottom": 716.640625,
+            "left": 804.96875
+          },
+          {
+            "id": "fitname",
+            "x": 825.90625,
+            "y": 204.671875,
+            "width": 518.109375,
+            "height": 26.4375,
+            "top": 204.671875,
+            "right": 1344.015625,
+            "bottom": 231.109375,
+            "left": 825.90625
+          },
+          {
+            "id": "xkey",
+            "x": 825.90625,
+            "y": 146.203125,
+            "width": 518.109375,
+            "height": 26.4375,
+            "top": 146.203125,
+            "right": 1344.015625,
+            "bottom": 172.640625,
+            "left": 825.90625
+          },
+          {
+            "id": "ykey",
+            "x": 825.90625,
+            "y": 175.4375,
+            "width": 518.109375,
+            "height": 26.4375,
+            "top": 175.4375,
+            "right": 1344.015625,
+            "bottom": 201.875,
+            "left": 825.90625
+          }
+        ]
+      }
+    ],
+    [
+      1000,
+      690,
+      "Experiment",
+      {
+        "scrollW": 1000,
+        "scrollH": 690,
+        "boxes": [
+          {
+            "id": "play",
+            "x": 21.984375,
+            "y": 603.875,
+            "width": 116.09375,
+            "height": 28.71875,
+            "top": 603.875,
+            "right": 138.078125,
+            "bottom": 632.59375,
+            "left": 21.984375
+          },
+          {
+            "id": "reset",
+            "x": 263.953125,
+            "y": 603.875,
+            "width": 116.109375,
+            "height": 28.71875,
+            "top": 603.875,
+            "right": 380.0625,
+            "bottom": 632.59375,
+            "left": 263.953125
+          },
+          {
+            "id": "watchStart",
+            "x": 406.546875,
+            "y": 523.09375,
+            "width": 187.21875,
+            "height": 28.71875,
+            "top": 523.09375,
+            "right": 593.765625,
+            "bottom": 551.8125,
+            "left": 406.546875
+          },
+          {
+            "id": "recordWatch",
+            "x": 406.546875,
+            "y": 587.25,
+            "width": 283.28125,
+            "height": 28.71875,
+            "top": 587.25,
+            "right": 689.828125,
+            "bottom": 615.96875,
+            "left": 406.546875
+          },
+          {
+            "id": "recordMarks",
+            "x": 694.71875,
+            "y": 587.25,
+            "width": 283.296875,
+            "height": 28.71875,
+            "top": 587.25,
+            "right": 978.015625,
+            "bottom": 615.96875,
+            "left": 694.71875
+          },
+          {
+            "id": "count",
+            "x": 523.3125,
+            "y": 554.609375,
+            "width": 70,
+            "height": 27.328125,
+            "top": 554.609375,
+            "right": 593.3125,
+            "bottom": 581.9375,
+            "left": 523.3125
+          }
+        ]
+      }
+    ],
+    [
+      1000,
+      690,
+      "Auswertung",
+      {
+        "scrollW": 1000,
+        "scrollH": 690,
+        "boxes": [
+          {
+            "id": "csv",
+            "x": 271.359375,
+            "y": 573.421875,
+            "width": 244.484375,
+            "height": 28.71875,
+            "top": 573.421875,
+            "right": 515.84375,
+            "bottom": 602.140625,
+            "left": 271.359375
+          },
+          {
+            "id": "clear",
+            "x": 21.984375,
+            "y": 573.421875,
+            "width": 244.484375,
+            "height": 28.71875,
+            "top": 573.421875,
+            "right": 266.46875,
+            "bottom": 602.140625,
+            "left": 21.984375
+          },
+          {
+            "id": "edit",
+            "x": 21.984375,
+            "y": 539.8125,
+            "width": 244.484375,
+            "height": 28.71875,
+            "top": 539.8125,
+            "right": 266.46875,
+            "bottom": 568.53125,
+            "left": 21.984375
+          },
+          {
+            "id": "image",
+            "x": 610.984375,
+            "y": 603.875,
+            "width": 367.03125,
+            "height": 28.71875,
+            "top": 603.875,
+            "right": 978.015625,
+            "bottom": 632.59375,
+            "left": 610.984375
+          },
+          {
+            "id": "fitname",
+            "x": 631.921875,
+            "y": 198.625,
+            "width": 346.09375,
+            "height": 26.4375,
+            "top": 198.625,
+            "right": 978.015625,
+            "bottom": 225.0625,
+            "left": 631.921875
+          },
+          {
+            "id": "xkey",
+            "x": 631.921875,
+            "y": 140.15625,
+            "width": 346.09375,
+            "height": 26.4375,
+            "top": 140.15625,
+            "right": 978.015625,
+            "bottom": 166.59375,
+            "left": 631.921875
+          },
+          {
+            "id": "ykey",
+            "x": 631.921875,
+            "y": 169.390625,
+            "width": 346.09375,
+            "height": 26.4375,
+            "top": 169.390625,
+            "right": 978.015625,
+            "bottom": 195.828125,
+            "left": 631.921875
+          }
+        ]
+      }
+    ],
+    [
+      390,
+      844,
+      "Experiment",
+      {
+        "scrollW": 390,
+        "scrollH": 1546,
+        "boxes": [
+          {
+            "id": "play",
+            "x": 16,
+            "y": 732.03125,
+            "width": 116.828125,
+            "height": 29.734375,
+            "top": 732.03125,
+            "right": 132.828125,
+            "bottom": 761.765625,
+            "left": 16
+          },
+          {
+            "id": "reset",
+            "x": 257.15625,
+            "y": 732.03125,
+            "width": 116.84375,
+            "height": 29.734375,
+            "top": 732.03125,
+            "right": 374,
+            "bottom": 761.765625,
+            "left": 257.15625
+          },
+          {
+            "id": "watchStart",
+            "x": 16,
+            "y": 1328.421875,
+            "width": 116.828125,
+            "height": 29.734375,
+            "top": 1328.421875,
+            "right": 132.828125,
+            "bottom": 1358.15625,
+            "left": 16
+          },
+          {
+            "id": "recordWatch",
+            "x": 16,
+            "y": 1398.53125,
+            "width": 177.125,
+            "height": 45.46875,
+            "top": 1398.53125,
+            "right": 193.125,
+            "bottom": 1444,
+            "left": 16
+          },
+          {
+            "id": "recordMarks",
+            "x": 196.875,
+            "y": 1398.53125,
+            "width": 177.125,
+            "height": 45.46875,
+            "top": 1398.53125,
+            "right": 374,
+            "bottom": 1444,
+            "left": 196.875
+          },
+          {
+            "id": "count",
+            "x": 141.09375,
+            "y": 1361.90625,
+            "width": 75,
+            "height": 29.125,
+            "top": 1361.90625,
+            "right": 216.09375,
+            "bottom": 1391.03125,
+            "left": 141.09375
+          }
+        ]
+      }
+    ],
+    [
+      390,
+      844,
+      "Auswertung",
+      {
+        "scrollW": 390,
+        "scrollH": 1191,
+        "boxes": [
+          {
+            "id": "csv",
+            "x": 196.875,
+            "y": 525.359375,
+            "width": 177.125,
+            "height": 29.734375,
+            "top": 525.359375,
+            "right": 374,
+            "bottom": 555.09375,
+            "left": 196.875
+          },
+          {
+            "id": "clear",
+            "x": 16,
+            "y": 525.359375,
+            "width": 177.125,
+            "height": 29.734375,
+            "top": 525.359375,
+            "right": 193.125,
+            "bottom": 555.09375,
+            "left": 16
+          },
+          {
+            "id": "edit",
+            "x": 16,
+            "y": 476.140625,
+            "width": 177.125,
+            "height": 45.46875,
+            "top": 476.140625,
+            "right": 193.125,
+            "bottom": 521.609375,
+            "left": 16
+          },
+          {
+            "id": "image",
+            "x": 87.78125,
+            "y": 1072.296875,
+            "width": 286.21875,
+            "height": 51.5,
+            "top": 1072.296875,
+            "right": 374,
+            "bottom": 1123.796875,
+            "left": 87.78125
+          },
+          {
+            "id": "fitname",
+            "x": 92.5,
+            "y": 703.8125,
+            "width": 281.5,
+            "height": 27.875,
+            "top": 703.8125,
+            "right": 374,
+            "bottom": 731.6875,
+            "left": 92.5
+          },
+          {
+            "id": "xkey",
+            "x": 92.5,
+            "y": 640.5625,
+            "width": 281.5,
+            "height": 27.875,
+            "top": 640.5625,
+            "right": 374,
+            "bottom": 668.4375,
+            "left": 92.5
+          },
+          {
+            "id": "ykey",
+            "x": 92.5,
+            "y": 672.1875,
+            "width": 281.5,
+            "height": 27.875,
+            "top": 672.1875,
+            "right": 374,
+            "bottom": 700.0625,
+            "left": 92.5
+          }
+        ]
+      }
+    ]
+  ],
+  "console": [],
+  "errors": [],
+  "requests": [
+    "file:///workspace/scratch/e706dc0bfea3/sim05-html/simulation.html",
+    "blob:null/d78e196f-f08b-4198-82de-beb4a8e0004c",
+    "blob:null/d4d0d88e-208e-4158-bd23-27729c11b13a"
+  ]
+}
