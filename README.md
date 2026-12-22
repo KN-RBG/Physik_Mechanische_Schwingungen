@@ -9,4 +9,4 @@ Physik Kursstufe JG1/JG2 – Simulationen zu den mechanischen Schwingungen gemä
 - [Virtuelle Experimente (zurückgestellt)](virtuelle_experimente/README.md)
 - [Zentrales Simulationsportal](https://kn-rbg.github.io/Physik_Simulationen/)
 
-Stand: 10 Simulationen geplant. Simulation 01 ist in Python freigegeben und als HTML verfügbar; HTML-Praxistest offen. Die bisherigen Links der bestehenden Simulationen im Portal bleiben bis zur Freigabe und HTML-Veröffentlichung erhalten.
+Stand: 10 Simulationen geplant. Simulationen 01 und 02 sind in Python freigegeben und als HTML verfügbar; HTML-Praxistests offen. Die bisherigen Links der bestehenden Simulationen im Portal bleiben bis zur Freigabe und HTML-Veröffentlichung erhalten.
