@@ -1,6 +1,6 @@
 # HTML-Testbericht – Simulation 08: Energie bei harmonischen Schwingungen
 
-**Stand:** 23.12.2026 · Python persönlich freigegeben; HTML entwickelt und getestet, persönliche HTML-/Veröffentlichungsfreigabe ausstehend. Keine offizielle Veröffentlichung.
+**Stand:** 23.12.2026 · Python persönlich freigegeben; HTML entwickelt und getestet, ausdrücklich freigegeben und veröffentlicht am 23.12.2026.
 
 ## Referenz und Umsetzung
 
@@ -32,7 +32,7 @@ Das ideale horizontale Federpendel ist reibungsfrei, mit positiver Auslenkung na
 - Bei wechselnder Browser-/CPU-Auslastung kann die Bildwiederholrate variieren; Simulationszeit und Modell bleiben davon unabhängig.
 - Keine festgestellten funktionalen Abweichungen im Modell, in den Anfangswerten, im Bedienkonzept oder Rücksetzverhalten. Die Darstellung sehr kleiner Werte erfolgt wie Python mit Zehnerpotenzen.
 
-Die HTML-Datei benötigt im Betrieb weder Bibliotheken noch Internet. Der persönliche Windows-/Edge-/Chrome-Praxistest steht aus; Portal, QR-Code und offizielle Übersicht bleiben bis zur Veröffentlichungsfreigabe unverändert.
+Die HTML-Datei benötigt im Betrieb weder Bibliotheken noch Internet. Die automatisierten Tests liefen in der virtuellen Linux-Umgebung; die ausdrückliche Veröffentlichungsfreigabe wurde am 23.12.2026 erteilt. Die veröffentlichte Fassung ist bytegleich mit der getesteten HTML-Datei.
 
 ## Nachvollziehbarkeit
 

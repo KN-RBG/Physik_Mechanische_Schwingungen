@@ -9,9 +9,9 @@ Abgestimmt auf Unterrichtsskript Kapitel 4, Kursstufe JG1/JG2.
 | 03 | Zeigerdiagramm | Kreisbewegung, Projektion auf die Schwingungsachse, Phasenwinkel. Vorhandene Simulation erweitern. | Python freigegeben, HTML verfügbar; HTML-Praxistest offen |
 | 04 | Bewegungsgleichungen harmonischer Schwingungen | Zusammenhang s(t), v(t), a(t); Tangenten und Phasenverschiebungen. | Python-Prototyp verfügbar; HTML verfügbar und vom Nutzer am 22.12.2026 fachlich, technisch und gestalterisch freigegeben |
 | 05 | Periodendauer und Richtgröße | Einfluss von Masse, Richtgröße und Amplitude; geeignete Linearisierungen; virtuelle Messwertaufnahme und grafische Auswertung. | Python und HTML persönlich freigegeben; veröffentlicht am 23.12.2026 |
-| 06 | Fadenpendel | Kräftezerlegung, Rückstellkraft, exakte Bewegung und Kleinwinkelnäherung, Periodendauer. | geplant |
-| 07 | Horizontaler Federschwinger | Wagen zwischen zwei Federn, Gleichgewicht, resultierende Richtgröße D1 + D2. | geplant |
-| 08 | Energie bei harmonischen Schwingungen | Potenzielle und kinetische Energie, Energieerhaltung, Energie-Zeit- und Energie-Ort-Diagramme. | geplant |
+| 06 | Fadenpendel | Kräftezerlegung, Rückstellkraft, exakte Bewegung bei Winkelamplituden 0°–15°, Periodendauer und virtuelle Stoppuhr. | Python und HTML freigegeben; veröffentlicht am 23.12.2026 |
+| 07 | Horizontaler Federschwinger | Wagen zwischen zwei Federn, Gleichgewicht, resultierende Richtgröße D1 + D2. | Python und HTML freigegeben; veröffentlicht am 23.12.2026 |
+| 08 | Energie bei harmonischen Schwingungen | Potenzielle und kinetische Energie, Energieerhaltung, Energie-Zeit- und Energie-Ort-Diagramme. | Python und HTML freigegeben; veröffentlicht am 23.12.2026 |
 | 09 | Gedämpfte Schwingungen | Konstante und geschwindigkeitsproportionale Reibung, Vergleich der Amplitudenabnahme. | geplant |
 | 10 | Erzwungene Schwingungen und Resonanz | Erregerbewegung, Resonanzkurven, Phasenverschiebung und Dämpfung. | geplant |
 

@@ -1,6 +1,6 @@
 # HTML-Testbericht – Simulation 07: Horizontaler Federschwinger
 
-**Stand:** 23.12.2026 · Python persönlich freigegeben; HTML-Fassung entwickelt und getestet. Persönliche HTML-/Veröffentlichungsfreigabe ausstehend.
+**Stand:** 23.12.2026 · Python persönlich freigegeben; HTML-Fassung entwickelt und getestet. Ausdrücklich freigegeben und veröffentlicht am 23.12.2026.
 
 ## Referenz und physikalisches Modell
 
@@ -32,9 +32,9 @@ Im ersten vollständigen Browserlauf konnten intrinsische SVG-Abmessungen nach e
 - Die Legenden stehen unterhalb der Diagramme, damit die Messkurven auch in kompakten Fenstern frei bleiben. Die Kraftpfeile werden wie im Python-Prototyp nach unten versetzt, besitzen einen gemeinsamen Maßstab und die Vorzeichen der Momentanwerte. Subpixel-kleine Pfeile werden als Punkt dargestellt; der angezeigte Zahlenwert bleibt erhalten.
 - Keine festgestellten funktionalen Abweichungen. Die Python-Fassung enthält keine Exportfunktion; eine solche wurde auch im HTML nicht neu hinzugefügt.
 
-## Ausstehend
+## Persönliche Freigabe und Veröffentlichung
 
-Persönlicher HTML-Test unter Windows mit tatsächlich verwendetem Browser sowie ausdrückliche Veröffentlichungsfreigabe. Keine Änderungen produktiver Simulationen, des zentralen Portals, der offiziellen QR-Codes oder der Kapitelübersicht.
+Die ausdrückliche Veröffentlichungsfreigabe wurde am 23.12.2026 erteilt. Die veröffentlichte HTML-Datei ist bytegleich mit der getesteten Fassung. Die Portal-Kachel, Downloads und der QR-Code sind Bestandteil der Veröffentlichung.
 
 ## Nachvollziehbarkeit und Wiederholung
 

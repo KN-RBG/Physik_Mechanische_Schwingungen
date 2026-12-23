@@ -1,5 +1,5 @@
 # Simulation 06 – Fadenpendel: HTML-Entwicklungs- und Testbericht
-Stand: 23.12.2026. **HTML-Testversion fertig; persönliche Veröffentlichungsfreigabe ausstehend.**
+Stand: 23.12.2026. **HTML-Version getestet; ausdrücklich freigegeben und veröffentlicht am 23.12.2026.**
 
 ## Umfang und Referenz
 Übertragung des persönlich freigegebenen Python-Prototyps (Git-Blob 10e5bd1f2c20b22bcf06461775a6a33541c7d750) in eine eigenständig lokal lauffähige HTML-Datei. Winkelamplitude strikt 0°–15°, Default 10°; ausschließlich exakte Sinus-Bewegungsgleichung, keine Vergleichskurve oder Näherungsauswahl. Periodendauer aus AGM/elliptischem Integral; Nullwinkel als Grenzwert. Richtgröße an der Ruhelage. Bedienelemente, Kräfte, SVG-Diagramme, Stoppuhr, Anfangsbedingungen, Zeitfenster und Modellparameter entsprechen der Python-Version.
@@ -18,4 +18,4 @@ Erster Durchlauf erkannte einen geringfügigen Überstand am 1920×1080-Fenster.
 `python -m pip install playwright numpy matplotlib` und `python -m playwright install chromium`; anschließend `python test_html_06.py` (im Testverzeichnis) bzw. Pfade per `--html`, `--python`, `--output` setzen. Bei vorhandenem Browser kann `CHROMIUM_EXECUTABLE` verwendet werden.
 
 ## Einschränkungen
-Kein persönlicher Unterrichtstest auf dem Windows-PC, Firefox/Safari nicht separat geprüft. Offizielle Veröffentlichung, Portal, Handbuch und QR-Code wurden nicht verändert. Persönliche Freigabe erforderlich.
+Die automatisierten Tests liefen auf dem virtuellen Linux-Desktop; Firefox/Safari wurden nicht separat geprüft. Die Veröffentlichungsfreigabe wurde am 23.12.2026 erteilt. Die offiziell veröffentlichte HTML-Datei entspricht bytegenau der geprüften Fassung.
