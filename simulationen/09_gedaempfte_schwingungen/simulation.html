@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 – Gedämpfte Schwingungen | Physik Kursstufe</title>
+<style>
+:root{font:15px/1.35 Arial,"DejaVu Sans",sans-serif;color:#253946;background:#f5f7fa;--ink:#253946;--navy:#193c58;--blue:#1759a7;--dry:#b6383d;--green:#16805d;--purple:#805ca4;--muted:#536477;--grid:#dce4ec;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:.5rem clamp(.8rem,2.7vw,2rem) .6rem;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header a{color:#c5eafa;font-size:.81rem}h1{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.16;margin:.18rem 0 0;font-weight:650}header small{font-size:.77rem}main{max-width:1800px;margin:.55rem auto;padding:0 .7rem;display:grid;grid-template-columns:minmax(305px,29fr) minmax(0,71fr);gap:.6rem;align-items:start}button,input,select{font:inherit;color:inherit}button{border:1px solid #afc2d0;background:#eef5fa;border-radius:5px;padding:.37rem .55rem;cursor:pointer;line-height:1.25}button:hover{background:#dcebf4}button.primary{color:white;background:#1759a7;border-color:#1759a7}button.primary:hover{background:#124a8b}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1759a7;outline-offset:2px}input[type=range]{accent-color:#1759a7;width:100%;margin:0;min-width:0}input[type=text],select{border:1px solid #afc2d0;border-radius:4px;padding:.22rem .32rem;background:white;text-align:right;width:100%;min-width:0;font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:#1759a7;margin:.12rem .28rem .12rem 0;vertical-align:middle}i{font-style:italic;font-weight:normal}sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}sup{vertical-align:.48em}.panel{background:white;border:1px solid var(--border);border-radius:8px;min-width:0;min-height:0;padding:.48rem .7rem;display:flex;flex-direction:column;gap:.22rem}h2{font-size:1.03rem;line-height:1.25;margin:0;color:var(--navy);font-weight:bold}.controls{display:flex;flex-direction:column;gap:.5rem}.params{display:grid;gap:.3rem}.param,.timeRow{display:grid;grid-template-columns:minmax(4.5rem,auto) minmax(0,1fr) 5rem;gap:.45rem;align-items:center}.param label,.timeRow label{font-size:.92rem;white-space:nowrap;min-width:4.7rem}.note{font-size:.84rem;color:var(--muted);margin:0;line-height:1.35}.wide{width:100%;margin-top:.18rem}.checkgroup{display:flex;flex-wrap:wrap;align-items:center;gap:.18rem .65rem;font-size:.88rem;line-height:1.4}.checkgroup label{white-space:nowrap}.checkgroup span{white-space:nowrap}.playbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.playbar button{white-space:nowrap;padding:.34rem .2rem}.read{font-size:.9rem;font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}.read div{margin:.06rem 0}.divider{height:1px;background:var(--border);margin:.14rem 0}.status{font-size:.82rem;color:var(--muted);min-height:1.2em;line-height:1.25}.status.error{color:var(--dry)}.graphics{height:calc(100vh - 92px);min-height:510px;display:grid;grid-template-rows:minmax(140px,.95fr) minmax(175px,1.2fr) minmax(150px,1.05fr);gap:.5rem}.graphics .panel{min-width:0;min-height:0}svg{display:block;width:100%;flex:1;min-height:0}svg text{user-select:none;pointer-events:none;font-family:Arial,"DejaVu Sans",sans-serif;fill:var(--ink)}.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem .85rem;font-size:.82rem;line-height:1.25;min-height:1rem}.legend span{white-space:nowrap}.swatch{display:inline-block;width:1.45rem;vertical-align:middle;border-top:2.5px solid;margin-right:.32rem}.swatch.dash{border-top-style:dashed}.swatch.dot{border-top-style:dotted}.swatch.point{width:.42rem;height:.42rem;border:0;border-radius:100%;background:var(--dry);margin-left:.5rem;margin-right:.82rem}.forces{font-size:.83rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.2rem .6rem}.forces span{white-space:nowrap}.tick{font-size:11px}.axis-label{font-size:12px}.hide{display:none!important}
+@media(min-width:881px) and (max-height:850px){:root{font-size:14px}header{padding:.35rem 1rem}main{margin:.38rem auto;gap:.45rem}.panel{padding:.32rem .62rem;gap:.17rem}.controls{gap:.35rem}.params{gap:.23rem}.param,.timeRow{gap:.34rem;grid-template-columns:minmax(4.4rem,auto) minmax(0,1fr) 4.65rem}.graphics{height:calc(100vh - 76px);gap:.4rem}.playbar button{padding:.3rem .18rem}.read{font-size:.87rem;line-height:1.4}}
+@media(max-width:880px){main{grid-template-columns:1fr;gap:.5rem}.graphics{height:auto;grid-template-rows:250px 310px 280px;min-height:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.controls .readPanel{grid-column:1/-1}.status{grid-column:1/-1}}
+@media(max-width:600px){main{padding:0 .45rem}.controls{display:flex}.graphics{grid-template-rows:240px 290px 265px}.legend{font-size:.76rem;gap:.15rem .5rem}.swatch{width:1rem;margin-right:.26rem}.read{font-size:.87rem}.graphics .panel{padding:.48rem}.forces{font-size:.75rem}.checkgroup{font-size:.87rem}}
+</style></head>
+<body>
+<header><div><a href="https://kn-rbg.github.io/Physik_Simulationen/" rel="noopener">← Physik-Simulationen</a><h1>09 – Gedämpfte Schwingungen</h1></div><small>Kursstufe JG1/JG2</small></header>
+<main>
+<aside class="controls" aria-label="Steuerung">
+<section class="panel"><h2>Versuchsparameter</h2><div class="params" id="params"></div>
+<p class="note"><i>F</i><sub>0</sub>: Gleit- und Haftreibungsgrenze<br><i>F</i><sub>R</sub> = −<i>F</i><sub>0</sub> sgn(<i>v</i>); <i>F</i><sub>R</sub> = −<i>kv</i></p>
+<button id="critical" class="wide">Aperiodischer Grenzfall</button></section>
+<section class="panel"><h2>Zeit und Darstellung</h2>
+<div class="timeRow"><label for="speed-field">Tempo / ×</label><input id="speed-range" type="range" min=".1" max="2" step="any" aria-label="Wiedergabetempo"><input id="speed-field" type="text" inputmode="decimal" aria-label="Wiedergabetempo als Zahl"></div>
+<div class="timeRow"><label for="window">Zeitfenster / s</label><select id="window" style="grid-column:span 2"><option>3</option><option selected>6</option><option>10</option><option>20</option></select></div>
+<div class="checkgroup"><span><i>s</i>-<i>t</i>-Kurven:</span><label><input id="dry" type="checkbox" checked>Konstant</label><label><input id="visc" type="checkbox" checked>Viskos</label></div>
+<div class="checkgroup"><label><input id="ideal" type="checkbox" checked>Ungedämpfte Referenz</label><label><input id="forces" type="checkbox" checked>Kraftpfeile</label></div>
+<div class="checkgroup"><label><input id="hulls" type="checkbox" checked>Amplitudenverläufe / Umkehrpunkte</label></div>
+<div class="playbar"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button><button id="reset">Startwerte</button></div>
+</section>
+<section class="panel readPanel"><h2>Physikalische Größen</h2><div id="info" class="read"></div><div class="divider"></div><div id="live" class="read"></div></section>
+<div id="status" class="status" role="status">Startauslenkung positiv, Anfangsgeschwindigkeit null.</div>
+</aside>
+<div class="graphics">
+<section class="panel"><h2>Vergleich der Bewegungen</h2><svg id="motion" role="img" aria-label="Zwei horizontale Federschwinger mit konstanter und geschwindigkeitsproportionaler Reibung"></svg><div class="forces"><span id="forceLegend"><span style="color:var(--green)">Federkraft</span> · <span style="color:var(--purple)">Reibungskraft</span></span><span><i>s</i> &gt; 0 nach rechts; Ruhelage <i>s</i> = 0</span></div></section>
+<section class="panel"><h2>Auslenkung im Zeitverlauf</h2><div class="legend" id="sLegend"></div><svg id="st" role="img" aria-label="Zeit-Auslenkungs-Diagramm beider Dämpfungen"></svg></section>
+<section class="panel"><h2>Mechanische Energie im Zeitverlauf</h2><div class="legend" id="eLegend"></div><svg id="et" role="img" aria-label="Mechanische Energie beider Dämpfungen als Funktion der Zeit"></svg></section>
+</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const specs={m:{label:"<i>m</i> / kg",min:.1,max:.6,step:.01},D:{label:"<i>D</i> / N/m",min:5,max:30,step:.5},amp:{label:"<i>ŝ</i> / cm",min:0,max:15,step:.5},F:{label:"<i>F</i><sub>0</sub> / N",min:0,max:1.5,step:.025},k:{label:"<i>k</i> / kg/s",min:0,max:10,step:.025},speed:{label:"Tempo / ×",min:.1,max:2,step:.05}};
+const defaults=()=>({m:.25,D:12,amp:8,F:.075,k:.35,speed:1}),defaultVis=()=>({dry:true,visc:true,ideal:true,forces:true,hulls:true});
+let p=defaults(),vis=defaultVis(),win=6,t=0,running=false,last=0;
+const ink="#253946",dryColor="#b6383d",viscColor="#1759a7",green="#16805d",purple="#805ca4",grey="#7d8992",muted="#536477",grid="#dce4ec";
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),x0=q=>q.amp/100,w0=q=>Math.sqrt(q.D/q.m),T0=q=>2*Math.PI/w0(q),delta=q=>q.k/(2*q.m),kcrit=q=>2*Math.sqrt(q.m*q.D),qR=q=>q.F/q.D,E0=q=>.5*q.D*x0(q)**2;
+function regime(q){return Math.abs(q.k-kcrit(q))<=1e-10*Math.max(Math.abs(q.k),kcrit(q))?"Aperiodischer Grenzfall":q.k<kcrit(q)?"Schwingfall":"Kriechfall"}
+function undamped(q,time){const w=w0(q),x=x0(q);return {s:x*Math.cos(w*time),v:-x*w*Math.sin(w*time)}}
+function viscous(q,time){
+ const d=delta(q),w=w0(q),x=x0(q),diff=w*w-d*d;
+ if(Math.abs(diff)<1e-10*w*w){const e=Math.exp(-d*time);return {s:x*(1+d*time)*e,v:-x*d*d*time*e}}
+ if(diff>0){const b=Math.sqrt(diff),z=b*time,ss=z===0?time:time*Math.sin(z)/z,e=Math.exp(-d*time);return {s:x*e*(Math.cos(z)+d*ss),v:-x*w*w*e*ss}}
+ const b=Math.sqrt(-diff),r1=-w*w/(d+b),r2=-d-b,e1=Math.exp(r1*time),ss=-e1*Math.expm1((r2-r1)*time)/(2*b);return {s:x*(e1-r1*ss),v:-x*w*w*ss}
+}
+function dry(q,time){
+ const r=qR(q),h=T0(q)/2,x=x0(q);
+ if(q.F===0||r<1e-15)return undamped(q,time);
+ if(x<=r+1e-14)return {s:x,v:0};
+ const n=Math.max(1,Math.ceil((x-r)/(2*r)-1e-12)),duration=n*h;
+ if(time>=duration-1e-12)return {s:(n%2?-1:1)*(x-2*r*n),v:0};
+ const j=Math.min(Math.floor(time/h),n-1),sign=j%2?-1:1,xs=sign*(x-2*r*j),c=sign*r,phase=w0(q)*Math.min(time-j*h,h);
+ return {s:c+(xs-c)*Math.cos(phase),v:-w0(q)*(xs-c)*Math.sin(phase)}
+}
+function dryStopped(q,time){const r=qR(q),x=x0(q);if(q.F===0||r<1e-15)return x===0;const n=Math.max(0,Math.ceil((x-r)/(2*r)-1e-12));return time>=n*T0(q)/2-1e-12}
+function copySign(mag,sign){return sign<0||Object.is(sign,-0)?-Math.abs(mag):Math.abs(mag)}
+function dryContact(q,s,v,time){if(dryStopped(q,time))return q.D*s;if(Math.abs(v)<1e-11)return q.F?copySign(q.F,s):0;return -copySign(q.F,v)}
+function energy(q,s,v){return .5*q.D*s*s+.5*q.m*v*v}
+function dryTurns(q,time){const h=T0(q)/2,r=qR(q),x=x0(q);let n=Math.floor(time/h+1e-10);if(q.F&&r>=1e-15)n=Math.min(n,Math.max(0,Math.ceil((x-r)/(2*r)-1e-12)));return Array.from({length:n+1},(_,j)=>[j*h,(j%2?-1:1)*(x-2*r*j)])}
+function linearEnvelope(q,time){return Math.max(0,x0(q)-4*qR(q)*time/T0(q))}
+function viscEnvelope(q,time){if(q.k>=kcrit(q))return null;const w=w0(q),d=delta(q);return x0(q)*w/Math.sqrt(w*w-d*d)*Math.exp(-d*time)}
+function fmtRaw(x,d=3){if(!Number.isFinite(x))return "—";if(Math.abs(x)<.5*10**(-d))return "0";return x.toFixed(d).replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"").replace(".",",").replace("-","−")}
+function fmt(x,d=3,svg=false){if(!Number.isFinite(x))return "—";if(x===0||Math.abs(x)<1e-15)return "0";if(Math.abs(x)<10**(-d)||Math.abs(x)>=1e5){const e=Math.floor(Math.log10(Math.abs(x))),m=fmtRaw(x/10**e,d);return m+" · 10"+(svg?`<tspan font-size="8" baseline-shift="super">${String(e).replace("-","−")}</tspan>`:`<sup>${String(e).replace("-","−")}</sup>`)}return fmtRaw(x,d)}
+function parse(s){const x=s.trim().replace("−","-").replace(",",".");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(x))throw new Error("Ungültig");const v=Number(x);if(!Number.isFinite(v))throw new Error("Ungültig");return v}
+function evenRound(x){const lo=Math.floor(x),f=x-lo;if(f===.5)return lo%2===0?lo:lo+1;return Math.round(x)}
+function snap(k,v){const s=specs[k];return clamp(Number((evenRound((v-s.min)/s.step)*s.step+s.min).toFixed(8)),s.min,s.max)}
+for(const [k,s] of Object.entries(specs))if(k!=="speed"){$("params").insertAdjacentHTML("beforeend",`<div class="param"><label for="${k}-field">${s.label}</label><input id="${k}-range" type="range" min="${s.min}" max="${s.max}" step="any" aria-label="${s.label.replace(/<[^>]+>/g,"")}"><input id="${k}-field" type="text" inputmode="decimal" aria-label="${s.label.replace(/<[^>]+>/g,"")} als Zahl"></div>`)}
+function syncField(k){$(k+"-range").value=String(p[k]);$(k+"-field").value=fmtRaw(p[k],k==="speed"?2:6)}
+function syncAll(){Object.keys(specs).forEach(syncField);$("window").value=String(win);Object.keys(vis).forEach(k=>$(k).checked=vis[k])}
+function status(s,error=false){$("status").textContent=s;$("status").classList.toggle("error",error)}
+function stop(label="Start"){running=false;$("play").textContent=label}
+function rewind(message){stop();t=0;last=0;status(message);draw()}
+function advance(now){if(running){t=Math.min(win,t+Math.max(0,now-last)/1000*p.speed);if(t>=win-1e-12){t=win;stop("Neu starten");status("Zeitfenster erreicht. Neu starten oder Zeitfenster ändern.")}}last=now}
+function change(k,v){if(Math.abs(p[k]-v)<1e-12){syncField(k);return}if(k==="speed"){if(running)advance(performance.now());p={...p,[k]:v};syncField(k);draw();return}p={...p,[k]:v};syncField(k);rewind("Parameter geändert: Vergleich startet wieder am Anfang.")}
+for(const [k,s] of Object.entries(specs)){
+ $(k+"-range").addEventListener("input",e=>change(k,snap(k,Number(e.target.value))));
+ // step="any" preserves direct/critical values; explicit keyboard steps remain usable.
+ $(k+"-range").addEventListener("keydown",e=>{
+  const dir=["ArrowRight","ArrowUp"].includes(e.key)?1:["ArrowLeft","ArrowDown"].includes(e.key)?-1:0;
+  if(dir||e.key==="Home"||e.key==="End"){e.preventDefault();change(k,e.key==="Home"?s.min:e.key==="End"?s.max:clamp(Number((p[k]+dir*s.step).toFixed(8)),s.min,s.max))}
+ });
+ const commit=()=>{try{const field=$(k+"-field");if(field.value===fmtRaw(p[k],k==="speed"?2:6))return;const v=parse(field.value);if(v<s.min||v>s.max)throw new Error("Ungültig");change(k,v);if(k==="speed")status("Wiedergabetempo geändert.")}catch{syncField(k);status("Ungültiger Wert. Erlaubt: "+fmtRaw(s.min)+" bis "+fmtRaw(s.max)+".",true)}};
+ $(k+"-field").addEventListener("blur",commit);$(k+"-field").addEventListener("keydown",e=>{if(e.key==="Enter"){commit();e.preventDefault()}});
+}
+$("window").addEventListener("change",()=>{win=Number($("window").value);rewind("Zeitfenster geändert.")});
+$("critical").addEventListener("click",()=>change("k",kcrit(p)));
+$("play").addEventListener("click",()=>{if(running){advance(performance.now());if(running){stop("Fortsetzen");status("Pause.")}draw();return}if(t>=win-1e-12)t=0;last=performance.now();running=true;$("play").textContent="Pause";status("Bewegung läuft.");draw()});
+$("rewind").addEventListener("click",()=>rewind("Zeit auf null gesetzt."));
+$("reset").addEventListener("click",()=>{p=defaults();vis=defaultVis();win=6;syncAll();rewind("Startwerte wiederhergestellt.")});
+Object.keys(vis).forEach(k=>$(k).addEventListener("change",()=>{vis[k]=$(k).checked;draw()}));
+function mi(v){return `<tspan font-style="italic">${v}</tspan>`}
+function label(x,y,v,opts=""){return `<text x="${x}" y="${y}" font-size="12" ${opts}>${v}</text>`}
+function line(x1,y1,x2,y2,c=grid,w=1,dash=""){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:""}/>`}
+function dot(x,y,c,k){return `<circle cx="${x}" cy="${y}" r="2.8" fill="${c}" data-point="${k}"/>`}
+function curve(points,c,k,dash="",width=2){return `<polyline points="${points.map(([x,y])=>x.toFixed(3)+","+y.toFixed(3)).join(" ")}" fill="none" stroke="${c}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:""} data-curve="${k}"/>`}
+function dims(svg){const r=svg.getBoundingClientRect(),W=Math.max(200,r.width),H=Math.max(65,r.height);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);return {W,H}}
+function ticks(lo,hi,n){const target=(hi-lo)/Math.max(2,n),b=10**Math.floor(Math.log10(target)),step=([1,2,2.5,5,10].find(v=>v*b>=target-1e-12)||10)*b;let a=[];for(let i=Math.ceil(lo/step-1e-9);i<=Math.floor(hi/step+1e-9);i++)a.push(Number((i*step).toPrecision(12)));return a}
+function chart(svg,lo,hi,isEnergy){const {W,H}=dims(svg),left=isEnergy?82:59,right=15,top=8,bottom=H-35,innerW=W-left-right,innerH=Math.max(20,bottom-top),X=x=>left+x/win*innerW,Y=y=>bottom-(y-lo)/(hi-lo)*innerH;let out="";
+ for(const x of ticks(0,win,Math.floor(innerW/65))){const u=X(x);out+=line(u,top,u,bottom)+label(u,bottom+15,fmt(x,2,true),'text-anchor="middle" class="tick"')}
+ for(const y of ticks(lo,hi,Math.floor(innerH/28))){const v=Y(y);out+=line(left,v,W-right,v)+label(left-6,v+4,fmt(y,4,true),'text-anchor="end" class="tick"')}
+ const sub=isEnergy?'<tspan font-size="9" baseline-shift="sub" font-style="normal">mech</tspan>':"",ylab=mi(isEnergy?"E":"s")+sub+" / "+(isEnergy?"J":"cm");
+ out+=line(left,top,left,bottom,ink)+line(left,bottom,W-right,bottom,ink)+label(left+innerW/2,H-6,mi("t")+" / s",'text-anchor="middle" class="axis-label"')+label(15,top+innerH/2,ylab,`text-anchor="middle" transform="rotate(-90 15 ${top+innerH/2})" class="axis-label"`);
+ return {X,Y,top,bottom,out:out+`<defs><clipPath id="${svg.id}-clip"><rect x="${left}" y="${top}" width="${innerW}" height="${innerH}"/></clipPath></defs>`};}
+function arrow(x,y,f,scale,c){
+ const d=f/scale;if(Math.abs(f)<=1e-7)return "";
+ const ex=x+d*scaleArrow,sg=Math.sign(d);
+ return line(x,y,ex,y,c,1.5)+`<polygon points="${ex},${y} ${ex-sg*5},${y-3} ${ex-sg*5},${y+3}" fill="${c}" data-force="true"/>`;
+}
+let scaleArrow=40;
+function drawMotion(sd,sv){
+ const svg=$("motion"),{W,H}=dims(svg),X=x=>W*(.5+x/.60*.42),eq=X(0),scale=Math.max(p.D*x0(p),p.F,p.k*x0(p)*w0(p),.15);scaleArrow=W*.126;
+ let out="";
+ for(const [z,y,col,title,id,fr] of [[sd,H*.30,dryColor,"Konstante Reibung","dry",dryContact(p,sd.s,sd.v,t)],[sv,H*.79,viscColor,"Viskose Reibung","visc",-p.k*sv.v]]){
+  const rail=y+H*.072,wall=X(-.47),r=X(z.s),half=Math.max(11,W*.026),yl=y-H*.060,yh=H*.12;
+  out+=label(8,y-H*.15,title,`style="fill:${col}"`)+label(W-6,y-H*.15,mi("s")+" = "+fmt(z.s*100,2,true)+" cm",`text-anchor="end" style="fill:${col}"`)+line(wall,rail,X(.40),rail,ink)+line(wall,y-H*.12,wall,rail,ink,3)+line(eq,y-H*.10,eq,rail+H*.025,muted,1,"3 3");
+  const points=[];for(let i=0;i<=144;i++){const u=i/144;points.push([wall+2+(r-half-wall-2)*u,y+H*.034*Math.sin(2*Math.PI*12*u)*Math.sin(Math.PI*u)**.25])}
+  out+=curve(points,muted,"spring-"+id,"",1.3)+`<rect data-cart="${id}" x="${r-half}" y="${yl}" width="${2*half}" height="${yh}" fill="${col}" fill-opacity=".85" stroke="${ink}" stroke-width=".8"/>`;
+  if(vis.forces){out+=arrow(r,y-H*.077,-p.D*z.s,scale,green)+arrow(r,rail+H*.028,fr,scale,purple)}
+ }
+ svg.innerHTML=out;$("forceLegend").classList.toggle("hide",!vis.forces);
+}
+function legendItem(color,text,type=""){return `<span><b class="swatch ${type}" style="color:${color}"></b>${text}</span>`}
+function renderLegends(){let st="",et="";
+ if(vis.ideal){st+=legendItem(grey,"Ungedämpft","dot");et+=legendItem(grey,"Ungedämpft","dot")}
+ if(vis.dry)st+=legendItem(dryColor,"Konstante Reibung");
+ if(vis.visc)st+=legendItem(viscColor,"Viskose Reibung");
+ if(vis.hulls&&vis.dry){st+=legendItem(dryColor,"Umkehrpunkte","point");if(p.F>0)st+=legendItem(dryColor,"Linearer Trend","dash")}
+ if(vis.hulls&&vis.visc&&p.k>0&&regime(p)==="Schwingfall")st+=legendItem(viscColor,"Exponentielle Hülle","dash");
+ et+=legendItem(dryColor,"Konstante Reibung")+legendItem(viscColor,"Viskose Reibung");
+ if($("sLegend").innerHTML!==st)$("sLegend").innerHTML=st;
+ if($("eLegend").innerHTML!==et)$("eLegend").innerHTML=et;
+ $("sLegend").classList.toggle("hide",!st);
+}
+function draw(){
+ const sd=dry(p,t),sv=viscous(p,t),r=regime(p);drawMotion(sd,sv);renderLegends();
+ const n=Math.max(2,Math.floor(t*170)+1),ts=Array.from({length:n},(_,i)=>t*i/(n-1)),ds=ts.map(x=>dry(p,x)),vs=ts.map(x=>viscous(p,x)),us=vis.ideal?ts.map(x=>undamped(p,x)):[];
+ const st=$("st"),et=$("et"),sMax=Math.max(1,p.amp*1.17),eMax=Math.max(.01,E0(p)*1.18),S=chart(st,-sMax,sMax,false),E=chart(et,0,eMax,true);
+ let so=S.out+`<g clip-path="url(#st-clip)">`,eo=E.out+`<g clip-path="url(#et-clip)">`;
+ const sCurve=(z,c,k,dash="",w=2)=>t>0?curve(ts.map((u,i)=>[S.X(u),S.Y(z[i].s*100)]),c,k,dash,w):dot(S.X(0),S.Y(z[0].s*100),c,k);
+ const eCurve=(z,c,k,dash="",w=2)=>t>0?curve(ts.map((u,i)=>[E.X(u),E.Y(energy(p,z[i].s,z[i].v))]),c,k,dash,w):dot(E.X(0),E.Y(energy(p,z[0].s,z[0].v)),c,k);
+ if(vis.ideal){so+=sCurve(us,grey,"ideal","2 4",1.2);eo+=t>0?curve(ts.map(u=>[E.X(u),E.Y(E0(p))]),grey,"ideal","2 4",1.2):dot(E.X(0),E.Y(E0(p)),grey,"ideal")}
+ if(vis.dry)so+=sCurve(ds,dryColor,"dry");
+ if(vis.visc)so+=sCurve(vs,viscColor,"visc");
+ if(vis.hulls&&vis.dry){
+   for(const [tt,ss] of dryTurns(p,t))if(tt<=t+1e-10)so+=dot(S.X(tt),S.Y(ss*100),dryColor,"turn");
+   if(p.F>0){let limited=ts.filter(u=>linearEnvelope(p,u)>1e-12);const rr=qR(p);if(rr>=1e-15){const limit=Math.max(0,Math.ceil((x0(p)-rr)/(2*rr)-1e-12))*T0(p)/2;limited=limited.filter(u=>u<=limit+1e-12)}if(!limited.length)limited=[0];for(const sign of [1,-1])if(t>0)so+=curve(limited.map(u=>[S.X(u),S.Y(sign*linearEnvelope(p,u)*100)]),dryColor,"linear","5 4",1)}
+ }
+ if(vis.hulls&&vis.visc&&p.k>0&&r==="Schwingfall")for(const sign of [1,-1])if(t>0)so+=curve(ts.map(u=>[S.X(u),S.Y(sign*viscEnvelope(p,u)*100)]),viscColor,"exponential","5 4",1);
+ eo+=eCurve(ds,dryColor,"dry")+eCurve(vs,viscColor,"visc");st.innerHTML=so+"</g>";et.innerHTML=eo+"</g>";
+ $("info").innerHTML=`<div><i>T</i><sub>0</sub> = ${fmt(T0(p))} s · <i>δ</i> = ${fmt(delta(p))} 1/s</div><div><i>s</i><sub>R</sub> = <i>F</i><sub>0</sub>/<i>D</i> = ${fmt(qR(p)*100)} cm · 2<i>s</i><sub>R</sub> = ${fmt(2*qR(p)*100)} cm</div><div><i>k</i><sub>krit</sub> = ${fmt(kcrit(p))} kg/s</div><div>${r}${r==="Schwingfall"?" · <i>T</i> = "+fmt(2*Math.PI/Math.sqrt(w0(p)**2-delta(p)**2))+" s":" · keine Periode"}</div>`;
+ $("live").innerHTML=`<div><i>t</i> = ${fmt(t,2)} s · Konstant: ${dryStopped(p,t)?"Haftung":"Gleiten / Umkehr"}</div><div><i>E</i><sub>konst</sub> = ${fmt(energy(p,sd.s,sd.v),4)} J · <i>E</i><sub>visk</sub> = ${fmt(energy(p,sv.s,sv.v),4)} J</div>`;
+}
+let painted=0;
+function loop(ms){if(running&&ms-painted>=32){advance(ms);draw();painted=ms}requestAnimationFrame(loop)}
+let pending=false;const ro=new ResizeObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}});["motion","st","et"].forEach(id=>ro.observe($(id)));
+syncAll();draw();requestAnimationFrame(loop);
+</script>
+</body></html>

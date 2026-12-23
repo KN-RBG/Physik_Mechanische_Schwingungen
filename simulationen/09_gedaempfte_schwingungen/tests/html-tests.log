@@ -1,0 +1,69 @@
+OK Offline-Start und drei Grafiken 
+OK Defaultparameter, Beginn und Checkboxen 
+OK Keine Zukunftskurven am Anfang 
+OK Anfangswerte, Dezimalkomma und echte Indizes 
+OK Python-Parität: 2884 Fälle / 16 skalare Werte max. absolute Abweichung 3.2e-14
+OK Python-Parität Regimeklassifikation 
+OK Python-Parität exponentielle Hüllen 
+OK Python-Parität vollständige Umkehrpunktfolgen 
+OK Nichtnegative mechanische Energie und Energieabnahme 
+OK Trockene Haftreibung balanciert Federkraft 
+OK Viskose Energie monotone Abnahme in allen drei Regimen 
+OK Direkte Eingabe m 0.41
+OK Direkte Eingabe D 20.1
+OK Direkte Eingabe amp 12.35
+OK Direkte Eingabe F 0.1234
+OK Direkte Eingabe k 0.8345
+OK Direkte Eingabe speed 0.53
+OK Regler synchronisiert m 0.18
+OK Regler synchronisiert D 25.5
+OK Regler synchronisiert amp 5.5
+OK Regler synchronisiert F 0.225
+OK Regler synchronisiert k 6.525
+OK Regler synchronisiert speed 1.8
+OK Regler mit Tastatur bedienbar 
+OK Regler-Tastatur Home erreicht Grenze 
+OK Ungültige Eingabe m 
+OK Ungültige Eingabe D 
+OK Ungültige Eingabe amp 
+OK Ungültige Eingabe F 
+OK Ungültige Eingabe k 
+OK Ungültige Eingabe speed 
+OK Grenzfall direkt und exakt einstellbar 
+OK Rundung der Anzeige ändert den exakten Grenzfall nicht 
+OK Überkritischer Kriechfall 
+OK Fortschreitende Zeitkurven 
+OK Zeitkurve endet bei aktueller Zeit, nicht Fensterende 
+OK Konstante Kurve unabhängig verborgen 
+OK Konstante Legenden folgen Ausblenden 
+OK Konstant aus: Energie und Wagen unverändert 
+OK Viskose Kurve und Hüllen unabhängig verborgen 
+OK Viskos aus: Energie und Wagen unverändert 
+OK Beide Dämpfungen ausgeblendet: Referenz bleibt 
+OK Alle Auslenkungen aus: keine leere Legende, beide Energien weiter vorhanden 
+OK Wiedereinblenden stellt zurückliegenden Verlauf wieder her 
+OK Hüllen und Punkte separat ausblendbar 
+OK Kraftpfeile separat ausblendbar 
+OK Checkbox während laufender Animation pausiert/rewindet nicht 
+OK Animation nach Checkboxwechsel läuft weiter 
+OK Pause hält Zeit konstant 
+OK Tempoänderung während Bewegung ohne Phasensprung 
+OK Parameteränderung stoppt und startet bei 0 
+OK Zeitfenster synchron 
+OK Automatisches Ende der Animation exakt am Zeitfenster 
+OK Start nach Ende beginnt neu 
+OK Anfang stoppt und setzt Uhr zurück, behält Parameter und Checkboxen 
+OK Startwerte setzen alle Parameter und Checkboxen zurück 
+OK Nullamplitude, ruhende Wagen und keine Energie 
+OK Nullreibung: identische ungedämpfte Kurven 
+OK 1920x1080: Grafikbeschriftungen und horizontale Seitenbreite {'page': [1920, 1920, 1080, 1080], 'body': 1067, 'svgs': [{'w': 1234, 'h': 230, 'overflow': []}, {'w': 1234, 'h': 307, 'overflow': []}, {'w': 1234, 'h': 262, 'overflow': []}]}
+OK 1920x1080: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK 1366x768: Grafikbeschriftungen und horizontale Seitenbreite {'page': [1366, 1366, 768, 768], 'body': 757.734375, 'svgs': [{'w': 932, 'h': 153, 'overflow': []}, {'w': 932, 'h': 207, 'overflow': []}, {'w': 932, 'h': 175, 'overflow': []}]}
+OK 1366x768: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK 1000x690: Grafikbeschriftungen und horizontale Seitenbreite {'page': [1000, 1000, 690, 690], 'body': 673.6875, 'svgs': [{'w': 650, 'h': 130, 'overflow': []}, {'w': 650, 'h': 161, 'overflow': []}, {'w': 650, 'h': 150, 'overflow': []}]}
+OK 1000x690: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK 390x844: Grafikbeschriftungen und horizontale Seitenbreite {'page': [390, 390, 1607, 844], 'body': 1598.53125, 'svgs': [{'w': 360, 'h': 183, 'overflow': []}, {'w': 360, 'h': 217, 'overflow': []}, {'w': 360, 'h': 208, 'overflow': []}]}
+OK 390x844: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK Keine externen Ressourcenabrufe ['file:///workspace/scratch/e706dc0bfea3/sim09-html/simulation.html']
+OK Keine JS-Fehler, Konsolenwarnungen oder -fehler ([], [])
+FINAL 68 / 68

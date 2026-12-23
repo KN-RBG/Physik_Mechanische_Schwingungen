@@ -1,0 +1,342 @@
+[
+  {
+    "name": "Offline-Start und drei Grafiken",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Defaultparameter, Beginn und Checkboxen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Keine Zukunftskurven am Anfang",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Anfangswerte, Dezimalkomma und echte Indizes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Python-Parität: 2884 Fälle / 16 skalare Werte",
+    "passed": true,
+    "detail": "max. absolute Abweichung 3.2e-14"
+  },
+  {
+    "name": "Python-Parität Regimeklassifikation",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Python-Parität exponentielle Hüllen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Python-Parität vollständige Umkehrpunktfolgen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Nichtnegative mechanische Energie und Energieabnahme",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Trockene Haftreibung balanciert Federkraft",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Viskose Energie monotone Abnahme in allen drei Regimen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Direkte Eingabe m",
+    "passed": true,
+    "detail": "0.41"
+  },
+  {
+    "name": "Direkte Eingabe D",
+    "passed": true,
+    "detail": "20.1"
+  },
+  {
+    "name": "Direkte Eingabe amp",
+    "passed": true,
+    "detail": "12.35"
+  },
+  {
+    "name": "Direkte Eingabe F",
+    "passed": true,
+    "detail": "0.1234"
+  },
+  {
+    "name": "Direkte Eingabe k",
+    "passed": true,
+    "detail": "0.8345"
+  },
+  {
+    "name": "Direkte Eingabe speed",
+    "passed": true,
+    "detail": "0.53"
+  },
+  {
+    "name": "Regler synchronisiert m",
+    "passed": true,
+    "detail": "0.18"
+  },
+  {
+    "name": "Regler synchronisiert D",
+    "passed": true,
+    "detail": "25.5"
+  },
+  {
+    "name": "Regler synchronisiert amp",
+    "passed": true,
+    "detail": "5.5"
+  },
+  {
+    "name": "Regler synchronisiert F",
+    "passed": true,
+    "detail": "0.225"
+  },
+  {
+    "name": "Regler synchronisiert k",
+    "passed": true,
+    "detail": "6.525"
+  },
+  {
+    "name": "Regler synchronisiert speed",
+    "passed": true,
+    "detail": "1.8"
+  },
+  {
+    "name": "Regler mit Tastatur bedienbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Regler-Tastatur Home erreicht Grenze",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe D",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe amp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe F",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe k",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe speed",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Grenzfall direkt und exakt einstellbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Rundung der Anzeige ändert den exakten Grenzfall nicht",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Überkritischer Kriechfall",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Fortschreitende Zeitkurven",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zeitkurve endet bei aktueller Zeit, nicht Fensterende",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Konstante Kurve unabhängig verborgen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Konstante Legenden folgen Ausblenden",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Konstant aus: Energie und Wagen unverändert",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Viskose Kurve und Hüllen unabhängig verborgen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Viskos aus: Energie und Wagen unverändert",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Beide Dämpfungen ausgeblendet: Referenz bleibt",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Alle Auslenkungen aus: keine leere Legende, beide Energien weiter vorhanden",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Wiedereinblenden stellt zurückliegenden Verlauf wieder her",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Hüllen und Punkte separat ausblendbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Kraftpfeile separat ausblendbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Checkbox während laufender Animation pausiert/rewindet nicht",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Animation nach Checkboxwechsel läuft weiter",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Pause hält Zeit konstant",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Tempoänderung während Bewegung ohne Phasensprung",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Parameteränderung stoppt und startet bei 0",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zeitfenster synchron",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Automatisches Ende der Animation exakt am Zeitfenster",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Start nach Ende beginnt neu",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Anfang stoppt und setzt Uhr zurück, behält Parameter und Checkboxen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Startwerte setzen alle Parameter und Checkboxen zurück",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Nullamplitude, ruhende Wagen und keine Energie",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Nullreibung: identische ungedämpfte Kurven",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "1920x1080: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [1920, 1920, 1080, 1080], 'body': 1067, 'svgs': [{'w': 1234, 'h': 230, 'overflow': []}, {'w': 1234, 'h': 307, 'overflow': []}, {'w': 1234, 'h': 262, 'overflow': []}]}"
+  },
+  {
+    "name": "1920x1080: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "1366x768: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [1366, 1366, 768, 768], 'body': 757.734375, 'svgs': [{'w': 932, 'h': 153, 'overflow': []}, {'w': 932, 'h': 207, 'overflow': []}, {'w': 932, 'h': 175, 'overflow': []}]}"
+  },
+  {
+    "name": "1366x768: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "1000x690: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [1000, 1000, 690, 690], 'body': 673.6875, 'svgs': [{'w': 650, 'h': 130, 'overflow': []}, {'w': 650, 'h': 161, 'overflow': []}, {'w': 650, 'h': 150, 'overflow': []}]}"
+  },
+  {
+    "name": "1000x690: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "390x844: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [390, 390, 1607, 844], 'body': 1598.53125, 'svgs': [{'w': 360, 'h': 183, 'overflow': []}, {'w': 360, 'h': 217, 'overflow': []}, {'w': 360, 'h': 208, 'overflow': []}]}"
+  },
+  {
+    "name": "390x844: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "Keine externen Ressourcenabrufe",
+    "passed": true,
+    "detail": "['file:///workspace/scratch/e706dc0bfea3/sim09-html/simulation.html']"
+  },
+  {
+    "name": "Keine JS-Fehler, Konsolenwarnungen oder -fehler",
+    "passed": true,
+    "detail": "([], [])"
+  }
+]
