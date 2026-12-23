@@ -15,6 +15,6 @@ test_viscous_force_law (__main__.ModelTests.test_viscous_force_law) ... ok
 test_viscous_period_and_hull (__main__.ModelTests.test_viscous_period_and_hull) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.450s
+Ran 15 tests in 0.044s
 
 OK

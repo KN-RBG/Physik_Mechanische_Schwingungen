@@ -229,6 +229,7 @@ class App:
         self.status=tk.StringVar(value="Startauslenkung positiv, Anfangsgeschwindigkeit null.")
         self.runtext=tk.StringVar(value="Start")
         self.show_ideal=tk.BooleanVar(value=True);self.show_hulls=tk.BooleanVar(value=True);self.show_forces=tk.BooleanVar(value=True)
+        self.show_dry=tk.BooleanVar(value=True);self.show_visc=tk.BooleanVar(value=True)
         self.live=tk.StringVar();self.info=tk.StringVar();self.window_text=tk.StringVar(value="6")
         self.tempon=tk.StringVar(value="1"); self.launchstyle()
         sw,sh=root.winfo_screenwidth(),root.winfo_screenheight()
@@ -259,9 +260,15 @@ class App:
         ttk.Label(anim,text="Zeitfenster / s",style='Card.TLabel').grid(row=1,column=0,sticky='w',pady=1)
         wbox=ttk.Combobox(anim,state='readonly',values=["3","6","10","20"],textvariable=self.window_text,width=8)
         wbox.grid(row=1,column=1,columnspan=2,sticky='ew',pady=1);wbox.bind("<<ComboboxSelected>>",self.windowchange)
-        ttk.Checkbutton(anim,text="Ungedämpfte Referenz",variable=self.show_ideal,command=self.render).grid(row=2,column=0,columnspan=3,sticky='w')
-        ttk.Checkbutton(anim,text="Amplitudenverläufe / Umkehrpunkte",variable=self.show_hulls,command=self.render).grid(row=3,column=0,columnspan=3,sticky='w')
-        ttk.Checkbutton(anim,text="Kraftpfeile am Wagen",variable=self.show_forces,command=self.render).grid(row=4,column=0,columnspan=3,sticky='w')
+        # Paired controls fit one row; their scope is only the displacement plot.
+        curves=ttk.Frame(anim,style='Card.TFrame');curves.grid(row=2,column=0,columnspan=3,sticky='w')
+        MathLabel(curves,text=r"$s$-$t$-Kurven:",style='Card.TLabel',size=10).pack(side='left',padx=(0,5))
+        self.dry_check=ttk.Checkbutton(curves,text="Konstant",variable=self.show_dry,command=self.render);self.dry_check.pack(side='left',padx=(0,5))
+        self.visc_check=ttk.Checkbutton(curves,text="Viskos",variable=self.show_visc,command=self.render);self.visc_check.pack(side='left')
+        opts=ttk.Frame(anim,style='Card.TFrame');opts.grid(row=3,column=0,columnspan=3,sticky='w')
+        ttk.Checkbutton(opts,text="Ungedämpfte Referenz",variable=self.show_ideal,command=self.render).pack(side='left',padx=(0,5))
+        ttk.Checkbutton(opts,text="Kraftpfeile",variable=self.show_forces,command=self.render).pack(side='left')
+        ttk.Checkbutton(anim,text="Amplitudenverläufe / Umkehrpunkte",variable=self.show_hulls,command=self.render).grid(row=4,column=0,columnspan=3,sticky='w')
         btns=ttk.Frame(anim);btns.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(3,0))
         for i in range(3):btns.columnconfigure(i,weight=1)
         self.play=ttk.Button(btns,textvariable=self.runtext,command=self.toggle,style='Primary.TButton');self.play.grid(row=0,column=0,sticky='ew',padx=(0,3))
@@ -281,7 +288,7 @@ class App:
     def launchstyle(self):
         style=self.ttk.Style(self.root);style.theme_use('clam')
         style.configure('.',font=(UI_FONT,10),background=BG,foreground=INK)
-        style.configure('Card.TLabel',background=WHITE);style.configure('Muted.TLabel',background=WHITE,foreground=MUTED,font=(UI_FONT,10))
+        style.configure('Card.TFrame',background=WHITE);style.configure('Card.TLabel',background=WHITE);style.configure('Muted.TLabel',background=WHITE,foreground=MUTED,font=(UI_FONT,10))
         style.configure('TLabelframe',background=WHITE,bordercolor=BORDER,relief='solid',borderwidth=1)
         style.configure('TLabelframe.Label',background=WHITE,foreground=NAVY,font=(UI_FONT,12,'bold'))
         style.configure('TButton',padding=(5,2),background='#eef4f8');style.map('TButton',background=[('active','#dcebf4')])
@@ -327,7 +334,7 @@ class App:
     def rewind(self,notice="Zeit auf null gesetzt."):
         self.running=False;self.runtext.set("Start");self.t=0.;self.last=None;self.status.set(notice);self.render()
     def reset(self):
-        self.p=DEFAULT;self.win=6.;self.tempo=1.;self.show_hulls.set(True);self.show_ideal.set(True);self.show_forces.set(True);self.sync();self.rewind("Startwerte wiederhergestellt.")
+        self.p=DEFAULT;self.win=6.;self.tempo=1.;self.show_hulls.set(True);self.show_ideal.set(True);self.show_forces.set(True);self.show_dry.set(True);self.show_visc.set(True);self.sync();self.rewind("Startwerte wiederhergestellt.")
     def toggle(self):
         if self.running:
             self.running=False;self.runtext.set("Fortsetzen");self.last=None;self.status.set("Pause.")
@@ -392,35 +399,35 @@ class App:
         ts=np.linspace(0,self.t,max(2,int(self.t*170)+1))
         sd,vd=dry(p,ts);sv,vv=viscous(p,ts);si,vi=undamped(p,ts)
         self.draw_track(p,float(sd[-1]),float(vd[-1]),float(sv[-1]),float(vv[-1]))
-        key=(p,self.win,self.show_ideal.get(),self.show_hulls.get())
+        key=(p,self.win,self.show_ideal.get(),self.show_hulls.get(),self.show_dry.get(),self.show_visc.get())
         if key!=getattr(self,'plotkey',None):
-            self.plotkey=key;self.ax.clear();self.en.clear();self.lines={}
+            self.plotkey=key;self.ax.clear();self.en.clear();self.lines={};self.turnpoints=None
             def line(key,a,**kw):
                 self.lines[key],=a.plot([],[],**kw)
             if self.show_ideal.get():
                 line('si',self.ax,color=IDEAL,lw=1,ls=':',label="Ungedämpft")
                 line('ei',self.en,color=IDEAL,lw=1,ls=':',label='Ungedämpft')
-            line('sd',self.ax,color=DRY,lw=1.7,label='Konstante Reibung')
-            line('sv',self.ax,color=VISC,lw=1.7,label='Viskose Reibung')
+            if self.show_dry.get():line('sd',self.ax,color=DRY,lw=1.7,label='Konstante Reibung')
+            if self.show_visc.get():line('sv',self.ax,color=VISC,lw=1.7,label='Viskose Reibung')
             line('ed',self.en,color=DRY,lw=1.7,label='Konstante Reibung')
             line('ev',self.en,color=VISC,lw=1.7,label='Viskose Reibung')
             if self.show_hulls.get():
-                self.turnpoints=self.ax.scatter([],[],color=DRY,s=11,zorder=5,label='Umkehrpunkte')
-                if p.F>0:
+                if self.show_dry.get():self.turnpoints=self.ax.scatter([],[],color=DRY,s=11,zorder=5,label='Umkehrpunkte')
+                if self.show_dry.get() and p.F>0:
                     line('lo+',self.ax,color=DRY,ls='--',alpha=.6,lw=.9,label='Linearer Trend')
                     line('lo-',self.ax,color=DRY,ls='--',alpha=.6,lw=.9)
-                if p.k>0 and p.regime=="Schwingfall":
+                if self.show_visc.get() and p.k>0 and p.regime=="Schwingfall":
                     line('hi+',self.ax,color=VISC,ls='--',alpha=.65,lw=.9,label='Exponentielle Hülle')
                     line('hi-',self.ax,color=VISC,ls='--',alpha=.65,lw=.9)
             self.axisstyle(self.ax,r'$s$ / cm');self.ax.set_ylim(-max(1,p.amp*1.17),max(1,p.amp*1.17))
             self.axisstyle(self.en,r'$E_{\mathrm{mech}}$ / J');self.en.set_ylim(-max(.00001,p.E0*.025),max(.01,p.E0*1.18))
-            self.ax.legend(loc='lower center',bbox_to_anchor=(.5,1.005),fontsize=9,framealpha=.86,ncol=3,borderpad=.25,columnspacing=.6,handlelength=1.3)
+            if self.ax.get_legend_handles_labels()[0]:self.ax.legend(loc='lower center',bbox_to_anchor=(.5,1.005),fontsize=9,framealpha=.86,ncol=3,borderpad=.25,columnspacing=.6,handlelength=1.3)
             self.en.legend(loc='upper right',fontsize=9,framealpha=.86,ncol=3,borderpad=.25,columnspacing=.65,handlelength=1.3)
         for k,y in [('si',si*100),('ei',np.full_like(ts,p.E0)),('sd',sd*100),('sv',sv*100),('ed',energy(p,sd,vd)),('ev',energy(p,sv,vv))]:
             if k in self.lines:self.lines[k].set_data(ts,y)
         if self.show_hulls.get():
             turns,xs=dry_turns(p,self.t)
-            self.turnpoints.set_offsets(np.column_stack((turns,xs*100)))
+            if self.turnpoints is not None:self.turnpoints.set_offsets(np.column_stack((turns,xs*100)))
             limited=ts[dry_linear_envelope(p,ts)>1e-12] if p.amp else np.array([])
             if p.q>=1e-15:
                 stop=max(0,math.ceil((p.x0-p.q)/(2*p.q)-1e-12))*p.T0/2

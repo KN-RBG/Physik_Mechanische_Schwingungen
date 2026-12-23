@@ -1,4 +1,5 @@
 OK Startwerte und Anfangszeit 
+OK Beide neuen Kurven-Checkboxen standardmäßig aktiv 
 OK Kurven am Start nur bis t=0 
 OK m: Eingabe und Regler synchron 
 OK D: Eingabe und Regler synchron 
@@ -16,7 +17,7 @@ SCREEN Simulation09_Grenzfall_1366x768.png 1326 722
 OK Kriechfall auswählbar 
 SCREEN Simulation09_Kriechfall_1366x768.png 1326 722
 OK Vollständige Rücksetzung 
-OK Realer Animationsablauf und Pause 0.2508647899999801
+OK Realer Animationsablauf und Pause 0.36588914300000397
 OK Zeit steht in Pause 
 OK Fortschreitender Auslenkungsgraph 
 OK Fortschreitender Energiegraph 
@@ -27,6 +28,20 @@ OK Zeitfenster synchron
 OK Referenz ausblendbar 
 OK Hüllen und Punkte ausblendbar 
 OK Kraftpfeile ausblendbar 
+OK Konstante Reibung unabhängig ausblendbar 
+OK Ausgeblendete konstante Reibung: Trend, Umkehrpunkte und Legendeneinträge verborgen 
+OK Einzelkurve viskos: ung. Referenz und exponentielle Hülle bleiben 
+OK Konstant aus: aktuelle Zeit, Energiekurven und Wagen unverändert 
+SCREEN Simulation09_Einzelkurve_viskos_1366x768.png 1326 722
+OK Viskose Reibung unabhängig ausblendbar 
+OK Ausgeblendete viskose Reibung: Hülle und Legendeneinträge verborgen 
+OK Viskos aus: Energiekurven und Wagen unverändert 
+OK Beide Dämpfungen gleichzeitig ausblendbar 
+OK Alle Auslenkungskurven ausgeblendet: keine leere Legende, Energie weiterhin sichtbar 
+OK Wieder eingeblendete Kurve enthält gesamten bisherigen Verlauf 
+OK Startwerte setzen beide Kurven-Checkboxen auf aktiv 
+OK Checkbox während Bewegung pausiert oder spult nicht zurück 
+OK Animation und Energiekurven laufen nach Ausblenden weiter 
 SCREEN Simulation09_Vergleich_1366x768.png 1326 722
 OK Achsenbeschriftung mit Einheiten 
 OK Legenden vorhanden 
@@ -37,4 +52,4 @@ OK Mathematische Live- und Modellgrößen als MathText
 OK Einheitliche Schriftfamilie in Tk-Controls und Matplotlib DejaVu Sans
 OK Kleine Ansicht: beide vollständigen Datenblöcke oberhalb der Statuszeile 
 OK Keine unbehandelten Tk-Callbackfehler []
-SUMME: 35/35 bestanden
+SUMME: 49/49 bestanden
