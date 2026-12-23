@@ -1,0 +1,78 @@
+OK Offline-Start, vier Grafiken und Wagen 
+OK Defaultparameter, Anfangszustand und Checkboxen 
+OK Keine Zukunftskurven am Anfang 
+OK Anfangswerte, Dezimalkomma und echte Indizes 
+OK Python-Parität: 10290 Fälle / zwei Positionen max. absolute Abweichung 1.49e-08 m; skaliert 1.09e-13
+OK Python-Parität Eigen- und Maximalfrequenz 
+OK Python-Parität exakte ungedämpfte Resonanzklassifikation 
+OK Python-Parität Frequenzamplitude und undefinierte Polwerte 10146 endliche Werte
+OK Python-Parität Phasenrückstand und Undefiniertheit 6816 definierte Werte
+OK Python-Parität: Pol ist +∞, nicht NaN; undefinierte Phase ist NaN 
+Frequenzantwort: maximale relative Amplitudenabweichung 4.34e-16; maximale absolute Phasenabweichung 0 rad
+OK Unabhängige stationäre Resonanzreferenz: cos und sin um T/4 
+OK Unabhängige Phasenreferenz π/2 
+OK Unabhängige ungedämpfte Resonanzreferenz t·sin 
+OK Unabhängige ungedämpfte Nichtresonanzreferenz (Cosinusdifferenz) 
+OK Unabhängiger RK4-Vergleich (6 Dämpfungs-/Resonanzfälle) 4.16882917075867e-11
+OK Direkte Eingabe m 0.41
+OK Direkte Eingabe D 20.1
+OK Direkte Eingabe k 0.8345
+OK Direkte Eingabe se 4.35
+OK Direkte Eingabe fe 1.53
+OK Direkte Eingabe speed 0.53
+OK Regler synchronisiert m 0.18
+OK Regler synchronisiert D 25.5
+OK Regler synchronisiert k 3.65
+OK Regler synchronisiert se 4.7
+OK Regler synchronisiert fe 2.52
+OK Regler synchronisiert speed 1.8
+OK Regler-Tastatur Schritt 
+OK Regler-Tastatur Home 
+OK Ungültige Eingabe m 
+OK Ungültige Eingabe D 
+OK Ungültige Eingabe k 
+OK Ungültige Eingabe se 
+OK Ungültige Eingabe fe 
+OK Ungültige Eingabe speed 
+OK Wissenschaftliche Anzeige als Zehnerpotenz 
+OK Wissenschaftlicher Eingabewert bleibt beim Fokuswechsel erhalten 
+OK Vorwahl weit unter Eigenfrequenz 
+OK Vorwahl exakt Eigenfrequenz 
+OK Rundung der Anzeige verändert exakte Vorwahl nicht 
+OK Vorwahl oberhalb Eigenfrequenz 
+OK Klick im Phasendiagramm setzt Erregerfrequenz 0.644
+OK Klick im Amplitudendiagramm setzt Erregerfrequenz 1.415
+OK Stationärer GUI-Start bei Resonanz mit π/2 
+OK Wechsel aus stationärer Bewegung setzt auf Anfang zurück 
+OK GUI-Einschwingbewegung aus Ruhelage 
+OK Dämpfungsschalter stellt k exakt auf null 
+OK Dämpfungsschalter stellt vorherigen Wert und Regler wieder her 
+OK Direkte Eingabe k=0 schaltet ebenfalls aus 
+OK Ungedämpfte Frequenzkurve: Pol statt endlicher Spitze 
+OK Ungedämpfte Resonanz: progressiver Verlauf und beide Hüllkurven 
+OK Hüllkurve endet bei aktueller Zeit, nicht Fensterende 
+OK Ungedämpft neben Resonanz: keine wachsende Hüllkurve, Pol bleibt 
+OK Dämpfungsvergleich unabhängig ausgeblendet 
+OK Dämpfungsvergleich wieder eingeblendet 
+OK Starke Dämpfung: größter Wert bei Nullfrequenz 
+OK Nullanregung: Schwinger und Erreger ruhen, Phase undefiniert 
+OK Reale Browserwiedergabe schreitet fort 0.48349999999998905
+OK Vergleichsschalter unterbricht Animation nicht 
+OK Pause hält Zeit konstant 
+OK Tempoänderung während Bewegung ohne Phasensprung 
+OK Parameteränderung stoppt und beginnt neu 
+OK Zeitfenster geändert, Zeit bleibt, Kurve rolliert 
+OK Rollierendes Fenster zeigt keinen vorausberechneten Verlauf 
+OK Anfang behält Parameter und Vergleichseinstellung 
+OK Startwerte setzen alle Zustände zurück 
+OK Layout 1366×768: keine horizontale Überbreite, vier lesbare SVGs {'scroll': 1366, 'w': 1366, 'h': 768, 'height': 768, 'svgs': [[369.28125, 135.984375, 19.46875, 388.75], [932.140625, 255.046875, 414.390625, 1346.53125], [460.8125, 257.21875, 414.390625, 875.203125], [460.828125, 257.21875, 885.703125, 1346.53125]]}
+OK PC-Layout 1366×768: Hauptsteuerung vollständig erreichbar 
+OK Layout 1000×690: keine horizontale Überbreite, vier lesbare SVGs {'scroll': 1000, 'w': 1000, 'h': 690, 'height': 690, 'svgs': [[302.625, 106.546875, 18.484375, 321.109375], [636.71875, 217.328125, 344.78125, 981.5], [313.109375, 221.28125, 344.78125, 657.890625], [313.109375, 221.28125, 668.390625, 981.5]]}
+OK PC-Layout 1000×690: Hauptsteuerung vollständig erreichbar 
+OK Layout 1920×1080: keine horizontale Überbreite, vier lesbare SVGs {'scroll': 1920, 'w': 1920, 'h': 1080, 'height': 1080, 'svgs': [[490.296875, 157.859375, 82, 572.296875], [1233.703125, 395.484375, 604.296875, 1838], [611.21875, 391.953125, 604.296875, 1215.515625], [611.234375, 391.953125, 1226.765625, 1838]]}
+OK PC-Layout 1920×1080: Hauptsteuerung vollständig erreichbar 
+OK Layout 390×844: keine horizontale Überbreite, vier lesbare SVGs {'scroll': 390, 'w': 390, 'h': 844, 'height': 1751, 'svgs': [[353.5, 133.515625, 18.25, 371.75], [360.125, 221.609375, 14.9375, 375.0625], [360.125, 248.40625, 14.9375, 375.0625], [360.125, 248.40625, 14.9375, 375.0625]]}
+OK Keine externen Ressourcen im Offline-Lauf ['file:///workspace/scratch/e706dc0bfea3/sim10-html/simulation.html']
+OK Keine JavaScript-Fehler []
+OK Keine Browser-Konsolenwarnungen/-fehler []
+FINAL 76 / 76

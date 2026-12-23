@@ -1,0 +1,11 @@
+Matplotlib is building the font cache; this may take a moment.
+PASS Physikalisch exaktes Preset: (1.1026577908435842, 1.1026577908435842, '1,1027', 0.9068996821171089)
+PASS Exaktheit bei Fokuswechsel: 1.1026577908435842
+PASS Transferfunktion bei Resonanz: (1.5707963267948977, 0.06495190528383289)
+PASS Eingeschwungen starten aktiviert: $f_0$ = 1,103 Hz   |   $f_\mathrm{max}$ = 1,088 Hz   |   $\hat{s}$ = 6,495 cm   |   $\Delta\varphi$ = 1,571 rad
+PASS GUI-Kurven stationär: cos vs. sin exakt: (1.0685896612017132e-14, 1.199040866595169e-14)
+PASS Viertelperiode: Erreger zuerst am Maximum, Schwinger T/4 später: ([0.0, 0.22672492052927723, 0.45344984105855446, 0.6801747615878317, 0.9068996821171089], [3.0, -4.824367949029909e-16, -3.0, 2.1134441994840667e-15, 3.0], [-6.8133943594165254e-15, 6.495190528383289, 4.7243817588848585e-15, -6.495190528383289, -1.1931471435655201e-15])
+PASS Einschwingen aus Ruhelage ist nicht rein stationär: (5.481782375350831, [0.0, 1.041250124632514, -0.09559686399947201, -2.7022681230689494, 0.1329943317139623])
+PASS Ungedämpfte Resonanz: t·sin gegenüber cos, stationär gesperrt: (0.0, '$f_0$ = 1,103 Hz   |   $f_\\mathrm{max}$ = —   |   $\\hat{s}$ = unbeschränkt   |   $\\Delta\\varphi$ = —')
+PASS Keine GUI-Fehler: []
+FINAL 9/9

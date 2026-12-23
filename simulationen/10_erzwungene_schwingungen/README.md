@@ -1,20 +1,32 @@
 # 10 – Erzwungene Schwingungen und Resonanz
 
-**Entwicklungsstand: Python getestet; persönliche Python-Freigabe ausstehend. Nicht offiziell veröffentlicht.**
+**Entwicklungsstand: Python persönlich freigegeben (23.12.2026); HTML getestet, wartet auf persönliche Freigabe. Nicht offiziell veröffentlicht.**
 
-Erregerbewegung über Exzenter und zwei Federn; stationäre Amplituden- und Phasendiagramme, gedämpfte und ungedämpfte Grenzfälle.
+Gefederter horizontaler Schwinger mit motorischem, sinusförmig bewegtem rechten Federende. Veränderliche Masse, Richtgröße, Dämpfung, Erregeramplitude und Erregerfrequenz; progressive Bewegung und Zeitdiagramm, Frequenzantwort mit Resonanzkurve und Phasenrückstand.
 
-Der Schalter **Dämpfung aktiv** setzt den Reibungskoeffizienten exakt auf null und merkt den letzten positiven Wert. Im ungedämpften Fall ist der stationäre Start gesperrt. Bei Anregung mit Eigenfrequenz und nichtverschwindender Erregeramplitude zeigt das Zeitdiagramm die linear wachsende Hüllkurve; im Frequenzdiagramm wird der Pol als ∞ gekennzeichnet statt als künstlich endliche Spitze. Der ungedämpfte verstimmte Fall bleibt korrekt darstellbar. Mechanische Anschläge und reale Verluste sind nicht modelliert.
+- [Python-Prototyp](erzwungene_schwingungen.py) – freigegeben
+- [Eigenständig lauffähige HTML-Testfassung](simulation.html) – persönliche HTML-Freigabe ausstehend
+- [Python-Testbericht](tests/Simulation10_Testbericht.pdf)
+- [HTML-Testbericht und mögliche Abweichungen](HTML_TESTBERICHT.md)
+- [HTML-Screenshot Start](tests/HTML10_Start_1366x768.png)
+- [HTML-Screenshot stationäre Resonanz](tests/HTML10_Resonanz_Eingeschwungen_1366x768.png)
+- [HTML-Screenshot Einschwingvorgang](tests/HTML10_Resonanz_Einschwingvorgang_1366x768.png)
+- [HTML-Screenshot Resonanzkatastrophe](tests/HTML10_Resonanzkatastrophe_1366x768.png)
 
-- [Python-Prototyp](erzwungene_schwingungen.py)
-- [Testbericht](tests/Simulation10_Testbericht.pdf)
-- [Screenshot Simulation10_Start_1366x768.png](tests/Simulation10_Start_1366x768.png)
-- [Screenshot Simulation10_Ungedaempfte_Resonanz_1366x768.png](tests/Simulation10_Ungedaempfte_Resonanz_1366x768.png)
+## Bedienung
 
-- [Screenshot Resonanzkatastrophe, kompaktes Fenster](tests/Simulation10_Resonanzkatastrophe_1000x690.png)
+Die drei Vorwahltasten stellen die Erregerfrequenz unterhalb, exakt auf oder oberhalb der Eigenfrequenz ein. Beim Klick in ein Frequenzdiagramm lässt sich die Frequenz direkt wählen. Die exakte Eigenfrequenz bleibt intern erhalten, auch wenn der Eingabewert gerundet angezeigt wird.
 
-Testergebnis nach Ergänzung der Resonanzkatastrophe (23.12.2026): 15/15 Modelltestgruppen, 41/41 GUI-Prüfgruppen. Tatsächliche grafische Prüfungen erfolgten auf einem virtuellen Linux-Desktop. Windows-Praxistest und HTML-Version stehen noch aus.
+Bei eingeschalteter Dämpfung und **Eingeschwungen starten** zeigt die Antwort im Fall \(f_\mathrm{E}=f_0\) exakt den stationären Phasenrückstand \(\pi/2\) (eine Viertelperiode). Ohne diesen Haken startet der Schwinger aus der Ruhelage; im Einschwingvorgang überlagert sich die freie Bewegung, sodass die momentane Kurvenverschiebung noch nicht exakt einer Viertelperiode entspricht.
 
-Python 3 mit NumPy und Matplotlib; Tkinter gemäß Testbericht. Lokaler Selbsttest: `python erzwungene_schwingungen.py --test`.
+**Dämpfung aktiv** lässt sich vollständig abschalten. Der letzte positive Dämpfungswert wird beim erneuten Einschalten wiederhergestellt. Ohne Dämpfung ist ein eingeschwungener Start gesperrt. Wähle die mittlere Frequenzvorwahltaste und starte: Die Amplitude wächst bei exakter Resonanz unbegrenzt, gestrichelte lineare Hüllkurven erscheinen im Zeitdiagramm, und der Pol wird im Frequenzdiagramm mit ∞ gekennzeichnet (kein erfundenes endliches Maximum).
 
-Typografie-Nachprüfung: [Kapitelbericht](../../TYPOGRAFIE_NACHPRUEFUNG.md). Die neue Fassung verwendet einheitliche Sans-Schrift und echte MathText-Größen/Indizes; Screenshots und Testprotokolle zeigen die überarbeitete Fassung.
+## Qualitätskontrolle
+
+Python: 15/15 Modell- und 41/41 GUI-Prüfgruppen bestanden. Ergänzende gezielte Phasenprüfung: 9/9 Gruppen bestanden. Tatsächlicher GUI-Test unter Linux/Tk/X11; persönliche Python-Freigabe liegt vor.
+
+HTML: **76/76 Browser-Prüfgruppen bestanden**; 10.290 numerische Python-Vergleichsfälle (Positionen, Frequenzen, Frequenzamplituden, Phasen sowie Grenzfallklassifikation), sechs unabhängig integrierte RK4-Referenzfälle, vier Fenstergrößen, tatsächlicher Offline-Browserstart.
+
+Python 3 benötigt NumPy und Matplotlib sowie Tkinter. Selbsttest: `python erzwungene_schwingungen.py --test`. HTML: Datei speichern und per Doppelklick im Browser öffnen; keine Zusatzpakete oder Internetverbindung erforderlich.
+
+Die Integration ins zentrale Portal oder offizielle didaktische Veröffentlichung erfolgt erst nach entsprechender ausdrücklicher Freigabe.

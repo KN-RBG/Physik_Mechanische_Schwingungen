@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 – Erzwungene Schwingungen und Resonanz | Physik Kursstufe</title>
+<style>
+:root{font:15px/1.35 Arial,"DejaVu Sans",sans-serif;color:#253946;background:#f5f7fa;--ink:#253946;--navy:#193c58;--blue:#1759a7;--red:#b6383d;--green:#16805d;--purple:#805ca4;--muted:#536477;--grid:#dce4ec;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:.5rem clamp(.8rem,2.7vw,2rem) .6rem;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header a{color:#c5eafa;font-size:.81rem}h1{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.16;margin:.18rem 0 0;font-weight:650}header small{font-size:.77rem}main{max-width:1800px;margin:.55rem auto;padding:0 .7rem;display:grid;grid-template-columns:minmax(320px,29fr) minmax(0,71fr);gap:.6rem;align-items:start}button,input,select{font:inherit;color:inherit}button{border:1px solid #afc2d0;background:#eef5fa;border-radius:5px;padding:.37rem .55rem;cursor:pointer;line-height:1.25}button:hover{background:#dcebf4}button.primary{color:white;background:#1759a7;border-color:#1759a7}button.primary:hover{background:#124a8b}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1759a7;outline-offset:2px}input[type=range]{accent-color:#1759a7;width:100%;margin:0;min-width:0}input[type=text],select{border:1px solid #afc2d0;border-radius:4px;padding:.22rem .32rem;background:white;text-align:right;width:100%;min-width:0;font-variant-numeric:tabular-nums}input:disabled{opacity:.55;background:#edf0f3;cursor:not-allowed}input[type=checkbox]{accent-color:#1759a7;margin:.12rem .28rem .12rem 0;vertical-align:middle}label:has(input:disabled){color:#84909a}i{font-style:italic;font-weight:normal}sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}sup{vertical-align:.48em}.panel{background:white;border:1px solid var(--border);border-radius:8px;min-width:0;min-height:0;padding:.48rem .7rem;display:flex;flex-direction:column;gap:.22rem}h2{font-size:1.03rem;line-height:1.25;margin:0;color:var(--navy);font-weight:bold}h3{font-size:1rem;line-height:1.22;margin:.05rem 0;color:var(--navy);font-weight:normal}.controls{display:flex;flex-direction:column;gap:.5rem}.params{display:grid;gap:.3rem}.param,.timeRow{display:grid;grid-template-columns:minmax(4.5rem,auto) minmax(0,1fr) 5rem;gap:.45rem;align-items:center}.param label,.timeRow label{font-size:.92rem;white-space:nowrap;min-width:4.7rem}.note{font-size:.84rem;color:var(--muted);margin:0;line-height:1.35}.checkgroup{display:flex;flex-wrap:wrap;align-items:center;gap:.18rem .65rem;font-size:.88rem;line-height:1.4}.checkgroup label{white-space:nowrap}.playbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.playbar button{white-space:nowrap;padding:.34rem .2rem}.read{font-size:.9rem;font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}.read span{white-space:nowrap;display:inline-block;margin-right:.65rem}.status{font-size:.82rem;color:var(--muted);min-height:1.2em;line-height:1.25}.status.error{color:var(--red)}.graphics{height:calc(100vh - 92px);min-height:560px;display:flex;flex-direction:column;gap:.25rem}.plotArea{flex:1;min-height:0;display:grid;grid-template-rows:minmax(150px,1.05fr) minmax(150px,1fr);gap:.55rem}.plot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:.12rem}.lower{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;min-height:0;min-width:0}.graphicTop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.2rem .8rem;font-size:.88rem}.graphicTop label{white-space:nowrap}.graphicTop select{width:auto;margin-left:.3rem}.motionPanel{height:240px}.motionPanel .read{text-align:center}.motionPanel .note{text-align:center}svg{display:block;width:100%;flex:1;min-height:0}svg text{user-select:none;pointer-events:none;font-family:Arial,"DejaVu Sans",sans-serif;fill:var(--ink)}.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem .85rem;font-size:.82rem;line-height:1.25;min-height:1rem}.legend span{white-space:nowrap}.swatch{display:inline-block;width:1.45rem;vertical-align:middle;border-top:2.5px solid;margin-right:.32rem}.swatch.dash{border-top-style:dashed}.swatch.dot{border-top-style:dotted}.tick{font-size:11px}.axis-label{font-size:12px}.hide{display:none!important}.formula{font-size:.91rem;color:var(--navy);margin:.1rem 0 0}
+@media(min-width:881px) and (max-height:850px){:root{font-size:14px}header{padding:.35rem 1rem}main{margin:.38rem auto;gap:.45rem}.panel{padding:.32rem .62rem;gap:.17rem}.controls{gap:.35rem}.params{gap:.23rem}.param,.timeRow{gap:.34rem;grid-template-columns:minmax(4.4rem,auto) minmax(0,1fr) 4.65rem}.graphics{height:calc(100vh - 76px);gap:.22rem}.playbar button{padding:.3rem .18rem}.read{font-size:.87rem;line-height:1.4}.motionPanel{height:205px}}
+@media(min-width:881px) and (max-height:710px){.motionPanel{height:175px}.graphics{min-height:580px}.plotArea{gap:.28rem}.legend{gap:.12rem .5rem}.params{gap:.16rem}.panel{padding:.3rem .55rem}}
+@media(max-width:880px){main{grid-template-columns:1fr;gap:.5rem}.graphics{height:auto;min-height:0}.plotArea{grid-template-rows:290px 295px;gap:.8rem}.motionPanel{height:220px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.status{grid-column:1/-1}}
+@media(max-width:600px){main{padding:0 .45rem}.controls{display:flex}.plotArea{grid-template-rows:260px auto;gap:.6rem}.lower{grid-template-columns:1fr;grid-template-rows:270px 270px;gap:.65rem}.legend{font-size:.8rem;gap:.15rem .5rem}.swatch{width:1rem;margin-right:.26rem}.read{font-size:.87rem}.graphics{padding:.48rem}.checkgroup{font-size:.87rem}.motionPanel{height:215px}}
+</style></head>
+<body>
+<header><div><a href="https://kn-rbg.github.io/Physik_Simulationen/" rel="noopener">← Physik-Simulationen</a><h1>10 – Erzwungene Schwingungen und Resonanz</h1></div><small>Kursstufe JG1/JG2</small></header>
+<main>
+<aside class="controls" aria-label="Steuerung und mechanischer Versuch">
+<section class="panel motionPanel"><h2>Mechanischer Versuch</h2><svg id="motion" role="img" aria-label="Wagen zwischen zwei Federn mit motorischem Erreger"></svg><div id="live" class="read"></div><p class="note">Geführter Exzenter; <i>D</i> = <i>D</i><sub>1</sub> + <i>D</i><sub>2</sub></p></section>
+<section class="panel"><h2>Versuchsparameter</h2><div class="params" id="params"></div>
+<div class="timeRow"><label for="speed-field">Tempo / ×</label><input id="speed-range" type="range" min=".1" max="2" step="any" aria-label="Wiedergabetempo"><input id="speed-field" type="text" inputmode="decimal" aria-label="Wiedergabetempo als Zahl"></div>
+<div class="playbar"><button id="low" aria-label="Erregerfrequenz weit unter Eigenfrequenz"><i>f</i><sub>E</sub> ≪ <i>f</i><sub>0</sub></button><button id="resonance" aria-label="Erregerfrequenz exakt gleich Eigenfrequenz"><i>f</i><sub>E</sub> = <i>f</i><sub>0</sub></button><button id="high" aria-label="Erregerfrequenz weit über Eigenfrequenz"><i>f</i><sub>E</sub> ≫ <i>f</i><sub>0</sub></button></div>
+<div class="playbar"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button><button id="reset">Startwerte</button></div>
+<div class="checkgroup"><label><input id="damping" type="checkbox" checked>Dämpfung aktiv</label><label><input id="stationary" type="checkbox">Eingeschwungen starten</label></div>
+<p class="note">Nur bei Dämpfung: stationäre Bewegung ab <i>t</i> = 0.</p>
+<p class="formula"><i>m</i> <i>s̈</i> + <i>k</i> <i>ṡ</i> + <i>D</i> <i>s</i> = <i>D</i><sub>2</sub> <i>s</i><sub>E</sub></p>
+</section>
+<div id="status" class="status" role="status">Erregung ab dem Start aus der Ruhelage. Frequenz und Dämpfung variieren.</div>
+</aside>
+<section class="panel graphics" aria-label="Zeitverlauf und theoretische Frequenzantwort">
+<h2>Zeitverlauf und theoretische Frequenzantwort</h2>
+<div class="graphicTop"><label for="window">Zeitfenster / s <select id="window"><option>6</option><option selected>12</option><option>24</option><option>60</option></select></label><label><input id="refs" type="checkbox" checked>Vergleich mehrerer Dämpfungen</label></div>
+<div id="info" class="read"></div>
+<div class="plotArea">
+<div class="plot"><h3 id="timeTitle">Bewegung (bis zur aktuellen Zeit)</h3><div class="legend" id="timeLegend"></div><svg id="st" role="img" aria-label="Zeit-Auslenkungs-Diagramm von Erreger und Schwinger"></svg></div>
+<div class="lower">
+<div class="plot"><h3>Resonanzkurve</h3><svg id="amp" role="img" aria-label="Theoretische Amplitude in Abhängigkeit von der Erregerfrequenz"></svg></div>
+<div class="plot"><h3>Phasenrückstand</h3><svg id="phase" role="img" aria-label="Theoretischer Phasenrückstand in Abhängigkeit von der Erregerfrequenz"></svg></div>
+</div></div>
+<div id="freqLegend" class="legend"></div>
+<p id="note" class="note"></p>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const specs={m:{label:"<i>m</i> / kg",min:.1,max:.6,step:.01},D:{label:"<i>D</i> / N/m",min:5,max:30,step:.5},k:{label:"<i>k</i> / kg/s",min:0,max:6,step:.05},se:{label:"<i>ŝ</i><sub>E</sub> / cm",min:0,max:5,step:.1},fe:{label:"<i>f</i><sub>E</sub> / Hz",min:.02,max:8,step:.01},speed:{label:"Tempo / ×",min:.1,max:2,step:.05}};
+const defaults=()=>({m:.25,D:12,k:.4,se:3,fe:1.1,speed:1});
+let p=defaults(),stationary=false,refs=true,lastPositiveK=p.k,win=12,t=0,running=false,last=0;
+const ink="#253946",blue="#1759a7",red="#b6383d",green="#16805d",purple="#805ca4",muted="#536477",grid="#dce4ec",PI=Math.PI;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),w0=q=>Math.sqrt(q.D/q.m),f0=q=>w0(q)/(2*PI),delta=q=>q.k/(2*q.m),zeta=q=>delta(q)/w0(q),Om=q=>2*PI*q.fe,drive=q=>q.se/100*q.D/(2*q.m),spacing=x=>2**(Math.floor(Math.log2(Math.abs(x)))-52);
+function fmax(q){return q.k===0?f0(q):Math.sqrt(Math.max(0,w0(q)**2-2*delta(q)**2))/(2*PI)}
+function resonant(q){return q.k===0&&q.se>0&&Math.abs(q.fe-f0(q))<=4*spacing(f0(q))}
+function transfer(q,f){const w=w0(q),om=2*PI*f,r=(w-om)*(w+om),b=2*delta(q)*om,singular=q.k===0&&Math.abs(f-f0(q))<=4*spacing(f0(q));return {amp:q.se===0?0:singular?Infinity:drive(q)/Math.hypot(r,b),phi:singular||q.se===0?NaN:Math.atan2(b,r)}}
+// Complex arithmetic (real/imaginary pairs). Stable expm1 near the origin
+// and Taylor expansions preserve the approved analytic convolution.
+const C=(r,i=0)=>[r,i],ca=(a,b)=>[a[0]+b[0],a[1]+b[1]],cs=(a,b)=>[a[0]-b[0],a[1]-b[1]],cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],scaleC=(a,k)=>[a[0]*k,a[1]*k],absC=a=>Math.hypot(a[0],a[1]);
+function cd(a,b){const den=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/den,(a[1]*b[0]-a[0]*b[1])/den]}
+function cexp(z){const e=Math.exp(z[0]);return [e*Math.cos(z[1]),e*Math.sin(z[1])]}
+function cexpm1(z){return [Math.expm1(z[0])*Math.cos(z[1])-2*Math.sin(z[1]/2)**2,Math.exp(z[0])*Math.sin(z[1])]}
+function integral(r,w,time){const z=scaleC(cs(r,C(0,w)),time);let phi;
+ if(absC(z)<1e-5){const z2=cm(z,z);phi=ca(ca(C(1),scaleC(z,.5)),ca(scaleC(z2,1/6),scaleC(cm(z2,z),1/24)))}
+ else phi=cd(cexpm1(z),z);
+ return scaleC(cm(cexp(C(0,w*time)),phi),time)
+}
+function integralPrime(r,w,time){const z=scaleC(cs(r,C(0,w)),time);let phi,z2=cm(z,z);
+ if(absC(z)<1e-3){const z3=cm(z2,z);phi=ca(ca(C(.5),scaleC(z,1/3)),ca(scaleC(z2,1/8),ca(scaleC(z3,1/30),scaleC(cm(z3,z),1/144))))}
+ else phi=cd(ca(cm(cs(z,C(1)),cexp(z)),C(1)),z2);
+ return scaleC(cm(cexp(C(0,w*time)),phi),time*time)
+}
+function response(q,time,steady=false){
+ const w=w0(q),om=Om(q),ex=q.se/100*Math.cos(om*time),a=drive(q);
+ if(q.se===0)return {ex,s:0};
+ if(steady&&q.k>0){const {amp,phi}=transfer(q,q.fe);return {ex,s:amp*Math.cos(om*time-phi)}}
+ if(resonant(q))return {ex,s:a/(2*w)*time*Math.sin(w*time)};
+ if(q.k===0){const x=(om-w)*time/2,sinc=x===0?1:Math.sin(x)/x;return {ex,s:a*time/(w+om)*Math.sin((w+om)*time/2)*sinc}}
+ const d=delta(q),dis=d*d-w*w,b=dis>=0?C(Math.sqrt(dis)):C(0,Math.sqrt(-dis)),r1=ca(C(-d),b),r2=cs(C(-d),b),diff=cs(r1,r2);
+ const s=absC(diff)<1e-6*Math.max(1,w)?a*integralPrime(C(-d),om,time)[0]:a*cd(cs(integral(r1,om,time),integral(r2,om,time)),diff)[0];
+ return {ex,s};
+}
+function comparison(q,z){return {...q,k:Math.min(6,2*q.m*w0(q)*z)}}
+function fmtRaw(x,d=3){if(!Number.isFinite(x))return "—";if(Math.abs(x)<.5*10**(-d))return "0";return x.toFixed(d).replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"").replace(".",",").replace("-","−")}
+function fmt(x,d=3,svg=false){if(!Number.isFinite(x))return "—";if(x===0)return "0";if(Math.abs(x)<10**(-d)||Math.abs(x)>=1e5){const e=Math.floor(Math.log10(Math.abs(x))),m=fmtRaw(x/10**e,d);return m+" · 10"+(svg?'<tspan font-size="8" baseline-shift="super">'+String(e).replace("-","−")+'</tspan>':'<sup>'+String(e).replace("-","−")+'</sup>')}return fmtRaw(x,d)}
+const supMap={"-":"⁻","+":"⁺","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"},normalSup=Object.fromEntries(Object.entries(supMap).map(([k,v])=>[v,k]));
+function entryfmt(x,d=4){if(x!==0&&(Math.abs(x)<10**(-d)||Math.abs(x)>=1e5)){const e=Math.floor(Math.log10(Math.abs(x)));return fmtRaw(x/10**e,d)+" · 10"+String(e).split("").map(a=>supMap[a]).join("")}return fmtRaw(x,d)}
+function parse(s){let x=s.trim().replace("−","-").replace(",",".");if(x.includes("·")){const m=x.replace(/\s+/g,"").match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))·10([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);if(!m)throw Error();const e=Number([...m[2]].map(a=>normalSup[a]).join(""));if(Math.abs(e)>300)throw Error();x=m[1]+"e"+e}
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(x))throw Error();const v=Number(x);if(!Number.isFinite(v))throw Error();return v}
+function evenRound(x){const lo=Math.floor(x),f=x-lo;if(f===.5)return lo%2===0?lo:lo+1;return Math.round(x)}
+function snap(k,v){const s=specs[k];return clamp(Number((evenRound((v-s.min)/s.step)*s.step+s.min).toFixed(9)),s.min,s.max)}
+for(const [k,s] of Object.entries(specs))if(k!=="speed"){$("params").insertAdjacentHTML("beforeend",'<div class="param"><label for="'+k+'-field">'+s.label+'</label><input id="'+k+'-range" type="range" min="'+s.min+'" max="'+s.max+'" step="any" aria-label="'+s.label.replace(/<[^>]+>/g,"")+'"><input id="'+k+'-field" type="text" inputmode="decimal" aria-label="'+s.label.replace(/<[^>]+>/g,"")+' als Zahl"></div>')}
+function fieldValue(k){return entryfmt(p[k],k==="speed"?3:4)}
+function syncField(k){$(k+"-range").value=String(p[k]);$(k+"-field").value=fieldValue(k)}
+function syncAll(){Object.keys(specs).forEach(syncField);$("window").value=String(win);$("refs").checked=refs;$("damping").checked=p.k>0;if(p.k===0)stationary=false;$("stationary").checked=stationary;$("k-field").disabled=$("k-range").disabled=$("stationary").disabled=p.k===0}
+function status(s,error=false){$("status").textContent=s;$("status").classList.toggle("error",error)}
+function stop(){running=false;$("play").textContent="Start"}
+function advance(ms){if(running)t+=Math.max(0,ms-last)/1000*p.speed;last=ms}
+function rewind(message){stop();t=0;last=0;status(message);drawTime()}
+function change(k,v){
+ if(p[k]===v){syncAll();return}
+ if(k==="speed"){if(running)advance(performance.now());p={...p,speed:v};syncField(k);drawTime();status("Wiedergabetempo geändert.");return}
+ if(k==="k"&&v>0)lastPositiveK=v;
+ p={...p,[k]:v};syncAll();rewind("Parameter geändert: neuer Versuch ab Beginn. Frequenzdiagramme zeigen die theoretische Frequenzantwort.");drawTheory()
+}
+for(const [k,s] of Object.entries(specs)){
+ $(k+"-range").addEventListener("input",e=>change(k,snap(k,Number(e.target.value))));
+ $(k+"-range").addEventListener("keydown",e=>{const dir=["ArrowRight","ArrowUp"].includes(e.key)?1:["ArrowLeft","ArrowDown"].includes(e.key)?-1:0;if(dir||e.key==="Home"||e.key==="End"){e.preventDefault();change(k,e.key==="Home"?s.min:e.key==="End"?s.max:clamp(Number((p[k]+dir*s.step).toFixed(9)),s.min,s.max))}});
+ const commit=()=>{if($(k+"-field").disabled)return;try{const field=$(k+"-field");if(field.value===fieldValue(k))return;const v=parse(field.value);if(v<s.min||v>s.max)throw Error();change(k,v)}catch{syncField(k);status("Ungültiger Wert. Erlaubt: "+fmtRaw(s.min)+" bis "+fmtRaw(s.max)+".",true)}};
+ $(k+"-field").addEventListener("blur",commit);$(k+"-field").addEventListener("keydown",e=>{if(e.key==="Enter"){commit();e.preventDefault()}})
+}
+$("damping").addEventListener("change",()=>{const enabled=$("damping").checked;change("k",enabled?lastPositiveK:0);status(enabled?"Dämpfung eingeschaltet; letzter Dämpfungswert wiederhergestellt.":"Dämpfung ausgeschaltet. Für die Resonanzkatastrophe die Eigenfrequenz-Taste wählen und starten.")});
+$("stationary").addEventListener("change",()=>{stationary=$("stationary").checked&&p.k>0;syncAll();rewind(stationary?"Eingeschwungene Lösung ab Beginn.":"Erregung ab Beginn, Schwinger anfangs in Ruhe.")});
+$("refs").addEventListener("change",()=>{refs=$("refs").checked;drawTheory()});
+$("window").addEventListener("change",()=>{win=Number($("window").value);drawTime()});
+for(const [id,r] of [["low",.25],["resonance",1],["high",3]])$(id).addEventListener("click",()=>change("fe",clamp(f0(p)*r,.02,8)));
+$("play").addEventListener("click",()=>{if(running){advance(performance.now());stop();status("Pause.")}else{last=performance.now();running=true;$("play").textContent="Pause";status("Bewegung läuft.")}drawTime()});
+$("rewind").addEventListener("click",()=>rewind("Anfangszustand mit aktuellen Parametern."));
+$("reset").addEventListener("click",()=>{p=defaults();lastPositiveK=p.k;stationary=false;refs=true;win=12;syncAll();rewind("Alle Startwerte wiederhergestellt.");drawTheory()});
+function mi(v){return '<tspan font-style="italic">'+v+'</tspan>'}
+function sub(v){return '<tspan font-size="9" baseline-shift="sub" font-style="normal">'+v+'</tspan>'}
+function label(x,y,v,opts=""){return '<text x="'+x+'" y="'+y+'" font-size="12" '+opts+'>'+v+'</text>'}
+function line(x1,y1,x2,y2,c=grid,w=1,dash=""){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function dot(x,y,c,k,r=3){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" data-point="'+k+'"/>'}
+function curve(points,c,k,dash="",width=2){return '<polyline points="'+points.map(([x,y])=>x.toFixed(3)+","+y.toFixed(3)).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+' data-curve="'+k+'"/>'}
+function dims(svg){const r=svg.getBoundingClientRect(),W=Math.max(150,r.width),H=Math.max(65,r.height);svg.setAttribute("viewBox","0 0 "+W+" "+H);return {W,H}}
+function ticks(lo,hi,n){const target=(hi-lo)/Math.max(2,n),b=10**Math.floor(Math.log10(target)),step=([1,2,2.5,5,10].find(v=>v*b>=target-1e-12)||10)*b;let a=[];for(let i=Math.ceil(lo/step-1e-9);i<=Math.floor(hi/step+1e-9);i++)a.push(Number((i*step).toPrecision(12)));return a}
+function chart(svg,xlo,xhi,ylo,yhi,xlab,ylab,phaseTicks=false){
+ const {W,H}=dims(svg),left=W<330?47:57,right=12,top=8,bottom=H-35,innerW=Math.max(12,W-left-right),innerH=Math.max(12,bottom-top),X=x=>left+(x-xlo)/(xhi-xlo)*innerW,Y=y=>bottom-(y-ylo)/(yhi-ylo)*innerH;let out="";
+ for(const x of ticks(xlo,xhi,Math.floor(innerW/65))){const u=X(x);out+=line(u,top,u,bottom)+label(u,bottom+15,fmt(x,2,true),'text-anchor="middle" class="tick"')}
+ let yy=phaseTicks?[[0,"0"],[PI/4,"π/4"],[PI/2,"π/2"],[3*PI/4,"3π/4"],[PI,"π"]]:ticks(ylo,yhi,Math.floor(innerH/28)).map(v=>[v,fmt(v,3,true)]);
+ for(const [y,txt] of yy){const v=Y(y);out+=line(left,v,W-right,v)+label(left-6,v+4,txt,'text-anchor="end" class="tick"')}
+ out+=line(left,top,left,bottom,ink)+line(left,bottom,W-right,bottom,ink)+label(left+innerW/2,H-6,xlab,'text-anchor="middle" class="axis-label"')+label(12,top+innerH/2,ylab,'text-anchor="middle" transform="rotate(-90 12 '+(top+innerH/2)+')" class="axis-label"');
+ out+='<defs><clipPath id="'+svg.id+'-clip"><rect x="'+left+'" y="'+top+'" width="'+innerW+'" height="'+innerH+'"/></clipPath></defs>';
+ return {X,Y,top,bottom,left,right,W,H,innerW,xlo,xhi,ylo,yhi,out};
+}
+function arrow(x,y,x2,y2,c){const dx=x2-x,dy=y2-y,d=Math.hypot(dx,dy);if(d<2)return "";const ux=dx/d,uy=dy/d;return line(x,y,x2,y2,c,1.4)+'<polygon points="'+x2+','+y2+' '+(x2-ux*5-uy*3)+','+(y2-uy*5+ux*3)+' '+(x2-ux*5+uy*3)+','+(y2-uy*5-ux*3)+'" fill="'+c+'"/>'}
+function drawMotion(ex,s){
+ const svg=$("motion"),{W,H}=dims(svg),extent=Math.max(12,Math.abs(s)*1.15,Math.abs(ex)*1.35,p.se*1.7),scale=Math.min(W/100,W*.19/extent),cy=H*.49,left=W*.05,x0=W*.39,x=x0+scale*s,right0=W*.73,mount=right0+scale*ex,mw=Math.max(22,W*.11),mh=Math.max(17,H*.15),radius=Math.max(3,p.se*scale),centerx=right0,centery=cy+Math.min(H*.28,42),angle=Om(p)*t,rail=cy+mh/2+9;
+ let out=label(W*.04,12,mi("s")+" > 0 nach rechts; Maßstab passt sich an",'style="fill:'+muted+'" font-size="11"')+
+ line(left,cy-24,left,rail,ink,3)+line(left,rail,W*.95,rail,ink,2)+line(x0,cy-H*.23,x0,rail+2,blue,1,"3 3")+label(x0,cy-H*.25,"Ruhelage",'text-anchor="middle" style="fill:'+blue+'" font-size="11"')+line(right0,cy-H*.20,right0,rail,red,1,"3 3");
+ for(let i=0;i<6;i++)out+=line(left-10,cy-22+7*i,left-2,cy-18+7*i,muted,1);
+ function spring(a,b){const L=Math.max(.1,b-a),tail=L*.12,points=[[a,cy],[a+tail,cy]];for(let i=0;i<22;i++)points.push([a+tail+(L-2*tail)*(i+.5)/22,cy+(i%2?1:-1)*Math.min(6,H*.036)]);points.push([b-tail,cy],[b,cy]);return curve(points,ink,"spring","",1.5)}
+ out+=spring(left,x-mw/2)+spring(x+mw/2,mount)+'<rect data-cart="1" x="'+(x-mw/2)+'" y="'+(cy-mh/2)+'" width="'+mw+'" height="'+mh+'" fill="#78aa93" stroke="'+ink+'"/>'+label(x,cy+4,mi("m"),'text-anchor="middle"');
+ for(const dx of [-mw*.29,mw*.29])out+=dot(x+dx,cy+mh/2+4,ink,"wheel",3.6);
+ out+=line(mount,cy-10,mount,cy+10,red,3)+'<circle cx="'+centerx+'" cy="'+centery+'" r="'+radius+'" fill="none" stroke="'+muted+'" stroke-width="1.2"/>';
+ const pinx=p.se===0?centerx:centerx+radius*Math.cos(angle),piny=p.se===0?centery:centery+radius*Math.sin(angle);
+ out+=line(centerx,centery,pinx,piny,red,1.7)+line(pinx,piny,mount,cy+10,muted,1,"3 3")+dot(pinx,piny,red,"motor",2.5)+label(W*.97,Math.min(H-4,centery+radius+7),"Motor",'text-anchor="end" style="fill:'+muted+'" font-size="11"');
+ out+=label(Math.max(50,(left+x-mw/2)/2),cy-15,mi("D")+sub("1")+" = "+mi("D")+"/2",'text-anchor="middle" style="fill:'+muted+'"')+label(Math.min(W-50,(x+mw/2+mount)/2),cy-15,mi("D")+sub("2")+" = "+mi("D")+"/2",'text-anchor="middle" style="fill:'+muted+'"');
+ out+=arrow(x0,rail+8,x,rail+8,blue)+label(x0,rail+19,mi("s"),'text-anchor="middle" style="fill:'+blue+'"')+arrow(right0,cy-H*.12,mount,cy-H*.12,red)+label(W*.96,cy-H*.17,mi("s")+sub("E"),'text-anchor="end" style="fill:'+red+'"');
+ svg.innerHTML=out;
+}
+function legendItem(color,txt,type=""){return '<span><b class="swatch '+type+'" style="color:'+color+'"></b>'+txt+'</span>'}
+function drawTime(){
+ const start=Math.max(0,t-win),end=start+win,n=Math.max(1,Math.min(20000,Math.floor((t-start)*Math.max(p.fe,f0(p))*42)+1)),times=Array.from({length:n},(_,i)=>n===1?t:start+(t-start)*i/(n-1)),z=times.map(x=>response(p,x,stationary)),exact=resonant(p),env=exact?times.map(x=>drive(p)*x/(2*w0(p))*100):[];
+ const ex=z[n-1].ex*100,s=z[n-1].s*100,lim=Math.max(1,p.se*1.1,...z.map(r=>Math.abs(r.s)*113),...env.map(v=>v*1.13)),svg=$("st");
+ $("timeTitle").textContent=exact?"Resonanzkatastrophe: Amplitude wächst":"Bewegung (bis zur aktuellen Zeit)";
+ const leg=legendItem(red,"Erreger <i>s</i><sub>E</sub>")+legendItem(blue,"Schwinger <i>s</i>")+(exact?legendItem(blue,"Hüllkurve","dash"):"");if($("timeLegend").innerHTML!==leg)$("timeLegend").innerHTML=leg;
+ const c=chart(svg,start,end,-lim,lim,mi("t")+" / s",mi("s")+" / cm");
+ let out=c.out+'<g clip-path="url(#st-clip)">'+line(c.left,c.Y(0),c.W-c.right,c.Y(0),muted,1);
+ if(n>1){out+=curve(times.map((x,i)=>[c.X(x),c.Y(z[i].ex*100)]),red,"exciter")+curve(times.map((x,i)=>[c.X(x),c.Y(z[i].s*100)]),blue,"oscillator");
+ if(exact)for(const sg of [1,-1])out+=curve(times.map((x,i)=>[c.X(x),c.Y(sg*env[i])]),blue,sg>0?"envelope-pos":"envelope-neg","6 4",1.2)}
+ out+=dot(c.X(t),c.Y(ex),red,"exciter")+dot(c.X(t),c.Y(s),blue,"oscillator")+"</g>";svg.innerHTML=out;
+ drawMotion(ex,s);$("live").innerHTML='<i>t</i> = '+fmt(t,2)+' s · <i>s</i><sub>E</sub> = '+fmt(Math.abs(ex)<1e-12?0:ex,2)+' cm · <i>s</i> = '+fmt(Math.abs(s)<1e-12?0:s,2)+' cm';
+}
+let freqCharts={};
+function freqPath(f,values,c,color,key,dash="",width=2){
+ let out="",seg=[];const flush=()=>{if(seg.length>1)out+=curve(seg,color,key,dash,width);seg=[]};
+ for(let i=0;i<f.length;i++){let y=values[i];if(!Number.isFinite(y)){flush();continue}
+ // Extend past the visible chart edge, then clip; never display a flat capped peak.
+ y=clamp(y,c.ylo-(c.yhi-c.ylo)*5,c.yhi+(c.yhi-c.ylo)*5);seg.push([c.X(f[i]),c.Y(y)])}
+ flush();return out;
+}
+function drawTheory(){
+ const xMax=Math.min(8.2,Math.max(3*f0(p),p.fe*1.06,1)),fm=fmax(p),dense=Math.max(delta(p)/(2*PI),1e-8),f=[...Array.from({length:800},(_,i)=>xMax*i/799),f0(p),fm,p.fe,...Array.from({length:121},(_,i)=>clamp(f0(p)+(-5+i/12)*dense,0,xMax))].sort((a,b)=>a-b).filter((v,i,a)=>i===0||v!==a[i-1]);
+ const z=f.map(x=>transfer(p,x)),ys=z.map(a=>100*a.amp),ps=z.map(a=>a.phi),refsData=refs?[[.08,purple,"schwach"],[.25,green,"mittel"],[.8,muted,"stark"]].map(([ratio,color,txt])=>{const q=comparison(p,ratio),v=f.map(x=>transfer(q,x));return {color,txt:txt+" (<i>ζ</i> = "+fmt(zeta(q),2)+")",y:v.map(a=>100*a.amp),ph:v.map(a=>a.phi)}}):[];
+ let finiteMax=1;for(const values of [ys,...refsData.map(r=>r.y)])for(const y of values)if(Number.isFinite(y))finiteMax=Math.max(finiteMax,y);
+ const ymax=Math.max(1,Math.min(Math.max(10,p.se*38),finiteMax*1.13)),clipped=p.se>0&&(finiteMax>ymax||p.k===0),current=transfer(p,p.fe),ay=100*current.amp,ph=current.phi;
+ let A=chart($("amp"),0,xMax,0,ymax,mi("f")+sub("E")+" / Hz",mi("ŝ")+" / cm"),P=chart($("phase"),0,xMax,-.12,PI+.12,mi("f")+sub("E")+" / Hz","Δ"+mi("φ")+" / rad",true);freqCharts={amp:A,phase:P};
+ let ao=A.out+'<g clip-path="url(#amp-clip)">',po=P.out+'<g clip-path="url(#phase-clip)">',legend="";
+ refsData.forEach((v,i)=>{ao+=freqPath(f,v.y,A,v.color,"ref-"+i,"5 4",1.3);po+=freqPath(f,v.ph,P,v.color,"ref-"+i,"5 4",1.3);legend+=legendItem(v.color,v.txt,"dash")});
+ ao+=freqPath(f,ys,A,blue,"current");po+=freqPath(f,ps,P,blue,"current");
+ const vline=(c,fx,col,dash)=>line(c.X(fx),c.top,c.X(fx),c.bottom,col,1.25,dash);
+ for(const [name,c] of [["amp",A],["phase",P]]){let o=vline(c,f0(p),muted,"2 4")+vline(c,p.fe,red,"6 4");if(name==="amp")ao+=o;else po+=o}
+ legend+=legendItem(blue,"aktuell")+legendItem(muted,"<i>f</i><sub>0</sub>","dot")+legendItem(red,"<i>f</i><sub>E</sub>","dash");
+ if(p.k>0&&p.se>0&&fm>0){ao+=vline(A,fm,green,"6 3 2 3");legend+=legendItem(green,"<i>f</i><sub>max</sub>","dash")}
+ if(Number.isFinite(ay)&&ay<=ymax)ao+=dot(A.X(p.fe),A.Y(ay),red,"current");
+ if(Number.isFinite(ph))po+=dot(P.X(p.fe),P.Y(ph),red,"current");
+ ao+="</g>";po+="</g>";
+ if(p.k===0&&p.se>0){ao+='<g data-pole="true">'+arrow(A.X(f0(p)),A.top+24,A.X(f0(p)),A.top+3,blue)+label(A.X(f0(p)),A.top+36,"∞",'text-anchor="middle" style="fill:'+blue+'"')+"</g>"}
+ if(Number.isFinite(ay)&&ay>ymax&&p.se>0)ao+=arrow(A.X(p.fe),A.top+20,A.X(p.fe),A.top+3,red);
+ $("amp").innerHTML=ao;$("phase").innerHTML=po;$("freqLegend").innerHTML=legend;
+ const maxstr=p.se===0||p.k===0?"—":fmt(fm)+" Hz",ampstr=Number.isFinite(ay)?fmt(ay)+" cm":"unbeschränkt",phstr=Number.isFinite(ph)?fmt(ph)+" rad":"—";
+ $("info").innerHTML='<span><i>f</i><sub>0</sub> = '+fmt(f0(p))+' Hz</span><span><i>f</i><sub>max</sub> = '+maxstr+'</span><span><i>ŝ</i> = '+ampstr+'</span><span>Δ<i>φ</i> = '+phstr+'</span>';
+ let note='Klick in Frequenzdiagramm setzt <i>f</i><sub>E</sub>. Stationär: Schwinger folgt <i>f</i><sub>E</sub>; bei <i>f</i><sub>0</sub> beträgt der Phasenrückstand π/2 (<i>k</i> &gt; 0).';
+ if(p.k===0)note='<i>k</i> = 0: kein Einschwingen. Frequenzkurve: Partikulärlösung; bei <i>f</i><sub>0</sub> Pol (<i>ŝ</i> → ∞).';
+ if(resonant(p))note='Resonanzkatastrophe: keine stationäre Lösung, <i>ŝ</i> → ∞. Hüllkurve wächst linear. Frequenzkurve: Pol, endlicher Achsenausschnitt.';
+ else if(p.k>0&&fm===0&&p.se>0)note='Starke Dämpfung: kein Resonanzmaximum bei positiver Frequenz; größter Modellwert bei <i>f</i> = 0.';
+ if(p.se===0)note='Erregeramplitude null: keine Anregung; Phase und Amplitudenmaximum sind nicht definiert.';
+ if(clipped&&!resonant(p))note+=' Endlicher Achsenausschnitt, keine endliche Spitze.';$("note").innerHTML=note;
+}
+for(const id of ["amp","phase"]){$(id).style.cursor="crosshair";$(id).addEventListener("click",e=>{const c=freqCharts[id];if(!c)return;const rect=$(id).getBoundingClientRect(),x=(e.clientX-rect.left)*c.W/rect.width,y=(e.clientY-rect.top)*c.H/rect.height;if(x<c.left||x>c.W-c.right||y<c.top||y>c.bottom)return;const f=(x-c.left)/c.innerW*c.xhi;change("fe",clamp(Math.round(f*1000)/1000,.02,8))})}
+function draw(){drawTheory();drawTime()}
+let painted=0;
+function loop(ms){if(running&&ms-painted>=40){advance(ms);drawTime();painted=ms}requestAnimationFrame(loop)}
+let pending=false;const ro=new ResizeObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}});["motion","st","amp","phase"].forEach(id=>ro.observe($(id)));
+syncAll();draw();requestAnimationFrame(loop);
+</script>
+</body></html>
