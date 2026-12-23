@@ -1,6 +1,6 @@
 # HTML-Testbericht – Simulation 09: Gedämpfte Schwingungen
 
-**Stand:** 23.12.2026 · Python persönlich freigegeben; HTML entwickelt und getestet, persönliche HTML-/Veröffentlichungsfreigabe ausstehend. Keine offizielle Veröffentlichung.
+**Stand:** 23.12.2026 · Python persönlich freigegeben; HTML entwickelt und getestet, ausdrücklich freigegeben und veröffentlicht am 23.12.2026.
 
 ## Referenz und Umsetzung
 
@@ -32,7 +32,7 @@ Zwei horizontale Federschwinger werden aus gleicher positiver Startauslenkung un
 - Bei wechselnder Browser-/CPU-Auslastung kann sich die Bildwiederholrate ändern. Die Simulationszeit orientiert sich an der Browserzeit, die analytischen Modelle bleiben davon unabhängig.
 - Keine festgestellten funktionalen Abweichungen im Modell, in den Anfangswerten, im Bedienkonzept oder Rücksetzverhalten.
 
-Die HTML-Datei benötigt im Betrieb weder Bibliotheken noch Internet. Der persönliche Windows-/Edge-/Chrome-Praxistest steht aus; Portal, QR-Code und offizielle Übersicht bleiben bis zur Veröffentlichungsfreigabe unverändert.
+Die HTML-Datei benötigt im Betrieb weder Bibliotheken noch Internet. Die automatisierten Tests liefen in der virtuellen Linux-Umgebung; die ausdrückliche Veröffentlichungsfreigabe wurde am 23.12.2026 erteilt. Die veröffentlichte Fassung ist bytegleich mit der getesteten HTML-Datei.
 
 ## Nachvollziehbarkeit
 
