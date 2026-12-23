@@ -3,9 +3,11 @@ test_clock_format_validation (__main__.run_tests.<locals>.Tests.test_clock_forma
 test_equation (__main__.run_tests.<locals>.Tests.test_equation) ... ok
 test_independent_rk4 (__main__.run_tests.<locals>.Tests.test_independent_rk4) ... ok
 test_initial (__main__.run_tests.<locals>.Tests.test_initial) ... ok
+test_near_resonance_no_cancellation (__main__.run_tests.<locals>.Tests.test_near_resonance_no_cancellation) ... ok
 test_peak (__main__.run_tests.<locals>.Tests.test_peak) ... ok
 test_phase_at_natural (__main__.run_tests.<locals>.Tests.test_phase_at_natural) ... ok
 test_phase_limits (__main__.run_tests.<locals>.Tests.test_phase_limits) ... ok
+test_resonance_envelope_and_growth (__main__.run_tests.<locals>.Tests.test_resonance_envelope_and_growth) ... ok
 test_resonance_undamped (__main__.run_tests.<locals>.Tests.test_resonance_undamped) ... ok
 test_static (__main__.run_tests.<locals>.Tests.test_static) ... ok
 test_steady (__main__.run_tests.<locals>.Tests.test_steady) ... ok
@@ -13,6 +15,6 @@ test_undamped_offres (__main__.run_tests.<locals>.Tests.test_undamped_offres) ..
 test_zero_drive (__main__.run_tests.<locals>.Tests.test_zero_drive) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 3.478s
+Ran 15 tests in 1.135s
 
 OK

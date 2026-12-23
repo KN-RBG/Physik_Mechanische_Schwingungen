@@ -16,21 +16,32 @@ OK Vergleichskurven eingeblendet
 OK Startwerte vollständig zurück 
 OK Klick auf Frequenzdiagramm setzt Erregerfrequenz 0.65
 OK Zeitfenster geändert 
-OK Start/Pause lässt echte Simulationszeit fortschreiten 1.1520032949999859
+OK Start/Pause lässt echte Simulationszeit fortschreiten 0.8286688450000383
 OK Progressiver Kurvenaufbau nur bis t 
 OK Pause hält die Zeit fest 
 OK Anfang setzt Zeit und Kurve zurück 
 OK Direkt eingeschwungener Start 
 SCREEN Simulation10_Eingeschwungen_1366x768.png 1326 722
+OK Eingeschwungener Modus vor Abwahl tatsächlich aktiv 
+OK Dämpfung über Checkbox vollständig ausgeschaltet 
+OK Eingeschwungener Start bei abgeschalteter Dämpfung gesperrt 
+OK Dämpfungsschalter stellt letzten positiven Wert wieder her (0.75, 0.75, '0,75')
+OK Direkteingabe k=0 schaltet ebenfalls Dämpfung aus 
 OK Ungedämpft bei Resonanz: keine endliche stationäre Spitze 
+OK Frequenzdiagramm markiert Pol statt endlichen Maximalpunkt 
+OK Zeitdiagramm kennzeichnet Resonanzkatastrophe 
 OK Exakter Resonanzwert bleibt auch beim Fokuswechsel 
 OK Ungedämpfte Resonanz: finite zeitliche Kurve 
+OK Resonanzkatastrophe: Hüllkurve wächst linear und wird nicht abgeschnitten 
 SCREEN Simulation10_Ungedaempfte_Resonanz_1366x768.png 1326 722
+OK Ungedämpfte Bewegung außerhalb Resonanz: keine lineare Hüllkurve 
 OK Starke Dämpfung: größter Wert bei Frequenz null 
 OK Erregeramplitude null: keine Anregung 
 SCREEN Simulation10_Start_1366x768.png 1326 722
-OK Wiedergabetempo 0,5 eingetragen und angewandt (0.2767397419999895, 0.2824146755000072)
+OK Wiedergabetempo 0,5 eingetragen und angewandt (0.333789419000027, 0.3405396744999507)
 OK Alle Hauptbedienelemente in 1000×690 sichtbar 
 SCREEN Simulation10_Kompakt_1000x690.png 1000 690
+SCREEN Simulation10_Resonanzkatastrophe_1000x690.png 1000 690
+OK Startwerte setzen Dämpfung und letzten positiven Wert zurück 
 OK Keine Tkinter-Callback-Ausnahmen []
-FINAL 31 / 31
+FINAL 41 / 41

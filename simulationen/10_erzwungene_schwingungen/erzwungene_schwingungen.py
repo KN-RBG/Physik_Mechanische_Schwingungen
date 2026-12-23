@@ -208,6 +208,10 @@ def _dI(r,w,t):
         phi=np.where(np.abs(z)<1e-3,.5+z/3+z*z/8+z*z*z/30+z**4/144,((z-1)*np.exp(z)+1)/(z*z))
     return np.exp(1j*w*t)*t*t*phi
 
+def is_undamped_resonance(p):
+    """Match the exact preset, not nearby frequencies or a zero-amplitude drive."""
+    return p.k==0 and p.se>0 and abs(p.fe-p.f0)<=np.spacing(p.f0)*4
+
 def response(p,t,stationary=False):
     """Displacements exciter/oscillator in m; from rest or exact steady state.
     Stable analytic convolution across oscillatory, critical, creeping and resonance regimes.
@@ -216,9 +220,13 @@ def response(p,t,stationary=False):
     if p.se==0:return ex,np.zeros_like(t)
     if stationary and p.k>0:
         a,phi=transfer(p,p.fe);return ex,a*np.cos(p.Om*t-phi)
-    if p.k==0 and abs(p.fe-p.f0)<=np.spacing(p.f0)*4:
+    if is_undamped_resonance(p):
         # Exact resonant limit, no stationary solution.
         return ex,p.a/(2*p.w0)*t*np.sin(p.w0*t)
+    if p.k==0:
+        # Difference of cosines, factored to avoid cancellation near resonance.
+        # This is the full response from rest, including the free oscillation.
+        return ex,p.a*t/(p.w0+p.Om)*np.sin((p.w0+p.Om)*t/2)*np.sinc((p.Om-p.w0)*t/(2*PI))
     d=np.sqrt(complex(p.delta*p.delta-p.w0*p.w0))
     r1=-p.delta+d;r2=-p.delta-d
     # Critical damping limit, continuous; only tiny root spacing falls into this branch.
@@ -251,7 +259,7 @@ class App:
         from tkinter import ttk
         from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
         setup_math_typography(root);self._canvas_math={};self._preset_images=[];self._note_raw="";self.tk,self.ttk=tk,ttk;self.root=root;self.p=Params();self.clock=Clock();self.updating=False
-        self.stationary=tk.BooleanVar(value=False);self.refs=tk.BooleanVar(value=True);self.window=tk.StringVar(value="12 s")
+        self.stationary=tk.BooleanVar(value=False);self.damping_on=tk.BooleanVar(value=True);self.last_positive_k=self.p.k;self.refs=tk.BooleanVar(value=True);self.window=tk.StringVar(value="12 s")
         self.vars={};self.scales={};self.entries={};self.status=tk.StringVar(value="Erregung ab dem Start aus der Ruhelage. Frequenz und Dämpfung variieren.")
         self.readout=tk.StringVar();self.note=tk.StringVar();self.live=tk.StringVar();self.after_id=None;self.closed=False;self.last_draw=-1.
         root.title("10 – Erzwungene Schwingungen und Resonanz | Physik Kursstufe JG1/JG2")
@@ -289,7 +297,9 @@ class App:
         self.play=ttk.Button(actions,text="Start",command=self.toggle,style="Primary.TButton");self.play.grid(row=0,column=0,sticky='ew',padx=2)
         self.begin=ttk.Button(actions,text="Anfang",command=self.rewind);self.begin.grid(row=0,column=1,sticky='ew',padx=2)
         self.reset_button=ttk.Button(actions,text="Startwerte",command=self.reset);self.reset_button.grid(row=0,column=2,sticky='ew',padx=2)
-        self.steady_check=ttk.Checkbutton(par,text="Direkt eingeschwungen starten",variable=self.stationary,command=self.change_mode,style='Card.TCheckbutton');self.steady_check.grid(row=8,column=0,columnspan=3,sticky='w',pady=(2,0))
+        modes=ttk.Frame(par,style="Card.TFrame");modes.grid(row=8,column=0,columnspan=3,sticky='ew',pady=(2,0))
+        self.damping_check=ttk.Checkbutton(modes,text="Dämpfung aktiv",variable=self.damping_on,command=self.toggle_damping,style='Card.TCheckbutton');self.damping_check.pack(side='left',padx=(0,8))
+        self.steady_check=ttk.Checkbutton(modes,text="Eingeschwungen starten",variable=self.stationary,command=self.change_mode,style='Card.TCheckbutton');self.steady_check.pack(side='left')
         MathLabel(par,text=r"Nur bei Dämpfung: stationäre Bewegung ab $t=0$.",style='Small.TLabel',color=MUTED).grid(row=9,column=0,columnspan=3,sticky='w')
         MathLabel(par,text=r'$m\ddot{s} + k\dot{s} + Ds = D_2 s_\mathrm{E}$',style='Card.TLabel',color=NAVY).grid(row=10,column=0,columnspan=3,sticky='w',pady=(3,0))
         right=ttk.LabelFrame(body,text="Zeitverlauf und theoretische stationäre Frequenzantwort",padding=5);right.grid(row=0,column=1,sticky='nsew');right.columnconfigure(0,weight=1);right.rowconfigure(2,weight=1)
@@ -298,7 +308,7 @@ class App:
         self.win=ttk.Combobox(top,state='readonly',values=["6 s","12 s","24 s","60 s"],textvariable=self.window,width=8);self.win.pack(side='left');self.win.bind('<<ComboboxSelected>>',lambda _e:self.draw_time(True))
         self.comparison=ttk.Checkbutton(top,text="Vergleich mehrerer Dämpfungen",variable=self.refs,style='Card.TCheckbutton',command=self.draw_theory);self.comparison.pack(side='right',padx=3)
         MathLabel(right,textvariable=self.readout,style="Card.TLabel",anchor='w').grid(row=1,column=0,sticky='ew',padx=3,pady=(4,1))
-        self.theory_legend=None;self.fig=Figure(figsize=(8,5.4),dpi=100,facecolor=WHITE);gs=self.fig.add_gridspec(2,2,left=.13,right=.92,bottom=.25,top=.95,wspace=.35,hspace=.50,height_ratios=[1.06,1])
+        self.theory_legend=None;self.fig=Figure(figsize=(8,5.4),dpi=100,facecolor=WHITE);gs=self.fig.add_gridspec(2,2,left=.13,right=.92,bottom=.25,top=.92,wspace=.35,hspace=.50,height_ratios=[1.06,1])
         self.ax_time=self.fig.add_subplot(gs[0,:]);self.ax_amp=self.fig.add_subplot(gs[1,0]);self.ax_phase=self.fig.add_subplot(gs[1,1]);self.g=FigureCanvasTkAgg(self.fig,master=right);self.g.get_tk_widget().grid(row=2,column=0,sticky='nsew')
         self.g.mpl_connect('button_press_event',self.chart_click)
         self.note_label=MathLabel(right,textvariable=self.note,style='Small.TLabel',color=MUTED,anchor='w');self.note_label.grid(row=3,column=0,sticky='ew',padx=3,pady=(1,3))
@@ -320,12 +330,19 @@ class App:
     def sync(self):
         self.updating=True
         try:
+            # ttk.Scale.set does not move a disabled scale. Temporarily enable
+            # the damping controls before updating, then apply their final state.
+            self.entries['k'].state(['!disabled']);self.scales['k'].state(['!disabled'])
             for key in LIMITS:
                 value=getattr(self.p,key);self.vars[key].set(entryfmt(value));self.scales[key].set(value)
             self.speedvar.set(fmt(self.clock.speed,3,False));self.speedscale.set(self.clock.speed)
+            self.damping_on.set(self.p.k>0)
             if self.p.k==0:
                 self.stationary.set(False);self.steady_check.state(['disabled'])
-            else:self.steady_check.state(['!disabled'])
+                self.entries['k'].state(['disabled']);self.scales['k'].state(['disabled'])
+            else:
+                self.steady_check.state(['!disabled'])
+                self.entries['k'].state(['!disabled']);self.scales['k'].state(['!disabled'])
         finally:self.updating=False
 
     def change(self,key,v):
@@ -333,9 +350,15 @@ class App:
         except (ValueError,TypeError) as e:
             self.status.set(str(e));self.sync();return
         if p==self.p:self.sync();return
+        if key=='k' and p.k>0:self.last_positive_k=p.k
         self.p=p;self.clock.rewind();self.sync();self.update_play();self.draw_theory();self.draw_time(True)
-        self.status.set("Parameter geändert: neuer Versuch ab Beginn. Frequenzdiagramme sind stationäre Modellwerte.")
+        self.status.set("Parameter geändert: neuer Versuch ab Beginn. Frequenzdiagramme zeigen die theoretische Frequenzantwort.")
 
+    def toggle_damping(self):
+        if self.updating:return
+        enabled=self.damping_on.get()
+        self.change('k',self.last_positive_k if enabled else 0.)
+        self.status.set("Dämpfung eingeschaltet; letzter Dämpfungswert wiederhergestellt." if enabled else "Dämpfung ausgeschaltet. Für die Resonanzkatastrophe die Eigenfrequenz-Taste wählen und starten.")
     def slider(self,key,x):
         if self.updating:return
         lo,hi,step=LIMITS[key];v=min(hi,max(lo,round((float(x)-lo)/step)*step+lo))
@@ -368,7 +391,7 @@ class App:
     def rewind(self):
         self.clock.rewind();self.update_play();self.draw_time(True);self.status.set("Anfangszustand mit aktuellen Parametern.")
     def reset(self):
-        self.p=Params();self.clock.rewind();self.clock.set_speed(1.);self.stationary.set(False);self.refs.set(True);self.window.set("12 s");self.sync();self.update_play();self.draw_theory();self.draw_time(True);self.status.set("Alle Startwerte wiederhergestellt.")
+        self.p=Params();self.last_positive_k=self.p.k;self.clock.rewind();self.clock.set_speed(1.);self.stationary.set(False);self.refs.set(True);self.window.set("12 s");self.sync();self.update_play();self.draw_theory();self.draw_time(True);self.status.set("Alle Startwerte wiederhergestellt.")
 
     def format_axes(self,ax,xlabel,ylabel):
         ax.set_xlabel(xlabel,labelpad=2,fontsize=10);ax.set_ylabel(ylabel,labelpad=3,fontsize=10);ax.tick_params(labelsize=10);ax.grid(True,color=GRID,lw=.8);ax.set_axisbelow(True)
@@ -382,14 +405,27 @@ class App:
         self.l_ex,=ax.plot([],[],color=RED,lw=1.6,label=r'Erreger $s_\mathrm{E}$')
         self.l_s,=ax.plot([],[],color=BLUE,lw=2,label=r'Schwinger $s$')
         self.point_ex,=ax.plot([],[],'o',color=RED,ms=4);self.point_s,=ax.plot([],[],'o',color=BLUE,ms=4)
-        ax.legend(loc='upper right',fontsize=10,ncol=2,framealpha=.9)
+        self.l_env_pos,=ax.plot([],[],color=BLUE,ls='--',lw=1,alpha=.7,label='Hüllkurve')
+        self.l_env_neg,=ax.plot([],[],color=BLUE,ls='--',lw=1,alpha=.7)
+        self._env_visible=False
+        ax.legend(handles=[self.l_ex,self.l_s],loc='upper right',fontsize=10,ncol=2,framealpha=.9)
     def draw_time(self,force=False):
         if self.closed:return
         t=self.clock.t;window=float(self.window.get().split()[0]);start=max(0.,t-window)
         n=max(1,int((t-start)*max(self.p.fe,self.p.f0)*42)+1)
         ts=np.linspace(start,t,min(20000,n));xe,s=response(self.p,ts,self.stationary.get());xe*=100;s*=100
         self.l_ex.set_data(ts,xe);self.l_s.set_data(ts,s);self.point_ex.set_data([t],[xe[-1]]);self.point_s.set_data([t],[s[-1]])
-        lim=max(1.,self.p.se*1.1,float(np.max(np.abs(s)))*1.13)
+        resonant=is_undamped_resonance(self.p)
+        env=self.p.a/(2*self.p.w0)*ts*100 if resonant else np.zeros_like(ts)
+        if resonant:
+            self.l_env_pos.set_data(ts,env);self.l_env_neg.set_data(ts,-env)
+        else:
+            self.l_env_pos.set_data([],[]);self.l_env_neg.set_data([],[])
+        if resonant!=self._env_visible:
+            self._env_visible=resonant
+            self.ax_time.set_title("Resonanzkatastrophe: Amplitude wächst" if resonant else "Bewegung (bis zur aktuellen Zeit)",fontsize=12,color=NAVY,loc='left')
+            self.ax_time.legend(handles=[self.l_ex,self.l_s,self.l_env_pos] if resonant else [self.l_ex,self.l_s],loc='upper right',fontsize=10,ncol=1 if resonant else 2,framealpha=.9)
+        lim=max(1.,self.p.se*1.1,float(np.max(np.abs(s)))*1.13,float(np.max(env))*1.13)
         self.ax_time.set_xlim(start,start+window);self.ax_time.set_ylim(-lim,lim)
         self.live.set(r'$t$ = '+mathnum(t,2)+r' s  |  $s_\mathrm{E}$ = '+mathnum(xe[-1],2)+r' cm  |  $s$ = '+mathnum(s[-1],2)+' cm')
         self.draw_mech(float(xe[-1]),float(s[-1]));self.g.draw_idle();self.last_draw=t
@@ -425,8 +461,12 @@ class App:
             ax.set_xlim(0,xmax)
         if p.k>0 and p.se>0 and p.fmax>0:
             aa.axvline(p.fmax,color=GREEN,ls='-.',lw=1.1,label=r'$f_\mathrm{max}$')
+        if p.k==0 and p.se>0:
+            # At f0 there is a pole, not a finite maximum. Mark its asymptote
+            # even if the currently selected drive frequency is elsewhere.
+            aa.annotate(r'$\infty$',xy=(p.f0,.97),xycoords=('data','axes fraction'),xytext=(0,-17),textcoords='offset points',ha='center',va='top',color=BLUE,fontsize=12,arrowprops=dict(arrowstyle='->',color=BLUE,lw=1.2),annotation_clip=False)
         if math.isfinite(ay) and ay<=ymax:aa.plot(p.fe,ay,'o',color=RED,ms=5,zorder=6)
-        elif p.se>0:aa.annotate('↑',xy=(p.fe,ymax*.94),color=RED,fontsize=14,ha='center')
+        elif p.se>0 and math.isfinite(ay):aa.annotate('↑',xy=(p.fe,ymax*.94),color=RED,fontsize=14,ha='center')
         if math.isfinite(ph):ap.plot(p.fe,ph,'o',color=RED,ms=5,zorder=6)
         aa.set_ylim(0,ymax);ap.set_ylim(-.12,PI+.12);ap.yaxis.set_major_locator(FixedLocator([0,PI/4,PI/2,3*PI/4,PI]))
         ap.yaxis.set_major_formatter(FuncFormatter(lambda v,_: {0:"0",1:r"$\pi/4$",2:r"$\pi/2$",3:r"$3\pi/4$",4:r"$\pi$"}.get(round(4*v/PI),"")))
@@ -436,14 +476,15 @@ class App:
         if p.se==0:
             maxstr="—";ampstr="0 cm";phstr="—"
         else:
-            maxstr=(mathnum(p.f0)+" Hz (unbeschr.)" if p.k==0 else mathnum(p.fmax)+" Hz")
+            maxstr=("—" if p.k==0 else mathnum(p.fmax)+" Hz")
             ampstr=(mathnum(ay)+" cm" if math.isfinite(ay) else "unbeschränkt");phstr=mathnum(ph,3)+" rad" if math.isfinite(ph) else "—"
         self.readout.set(r"$f_0$ = "+mathnum(p.f0)+r" Hz   |   $f_\mathrm{max}$ = "+maxstr+r"   |   $\hat{s}$ = "+ampstr+r"   |   $\Delta\varphi$ = "+phstr)
         note=r"Klick in Frequenzdiagramm setzt $f_\mathrm{E}$. Stationär: Schwinger folgt $f_\mathrm{E}$; bei $f_0$ beträgt der Phasenrückstand $\pi/2$ ($k>0$)."
-        if p.k==0:note=r"$k=0$: kein Einschwingen; bei $f_0$ wächst die Amplitude zeitlich. Kurve: mathematische Partikulärlösung außerhalb $f_0$."
+        if p.k==0:note=r"$k=0$: kein Einschwingen. Frequenzkurve: Partikulärlösung; bei $f_0$ Pol ($\hat{s}\to\infty$)."
+        if is_undamped_resonance(p):note=r"Resonanzkatastrophe: keine stationäre Lösung, $\hat{s}\to\infty$. Hüllkurve wächst linear. Frequenzkurve: Pol, endlicher Achsenausschnitt."
         elif p.fmax==0 and p.se>0:note=r"Starke Dämpfung: kein Resonanzmaximum bei positiver Frequenz; größter Modellwert bei $f=0$."
         if p.se==0:note="Erregeramplitude null: keine Anregung; Phase und Amplitudenmaximum sind nicht definiert."
-        if clipped:note+=" Anzeige begrenzt; höhere Amplituden werden nicht als endliche Spitze gezeichnet."
+        if clipped and not is_undamped_resonance(p):note+=" Endlicher Achsenausschnitt, keine endliche Spitze."
         self._note_raw=note;self.wrap_note();self.g.draw_idle()
     def wrap_note(self):
         if not self._note_raw:return
@@ -492,8 +533,8 @@ class App:
         c.create_line(pinx,piny,mount,cy+11,fill=MUTED,dash=(2,2))
         c.create_oval(pinx-3,piny-3,pinx+3,piny+3,fill=RED,outline=WHITE)
         c.create_text(w*.97,min(h-12,centery+radius+2),text="Motor",fill=MUTED,font=(UI_FONT,10),anchor='e')
-        self.canvas_math((left+x-mw/2)/2,cy-17,r'$D_1 = D/2$',MUTED)
-        self.canvas_math((x+mw/2+mount)/2,cy-17,r'$D_2 = D/2$',MUTED)
+        self.canvas_math(max(50,(left+x-mw/2)/2),cy-17,r'$D_1 = D/2$',MUTED)
+        self.canvas_math(min(w-50,(x+mw/2+mount)/2),cy-17,r'$D_2 = D/2$',MUTED)
         c.create_line(x0,cy+mh/2+16,x,cy+mh/2+16,arrow='last' if abs(x-x0)>2 else 'none',fill=BLUE,width=1.5)
         c.create_line(right0,cy-h*.15,mount,cy-h*.15,arrow='last' if abs(mount-right0)>2 else 'none',fill=RED,width=1.5)
         self.canvas_math(w*.96,cy-h*.23,r'$s_\mathrm{E}$',RED,'e')
@@ -547,6 +588,24 @@ def run_tests():
             p=Params(k=0,fe=.5);t=np.linspace(0,12,1000);_,s=response(p,t)
             expect=p.a/(p.w0*p.w0-p.Om*p.Om)*(np.cos(p.Om*t)-np.cos(p.w0*t))
             np.testing.assert_allclose(s,expect,rtol=1e-10,atol=1e-10)
+        def test_resonance_envelope_and_growth(self):
+            for m,D,se in ((.1,5,1.5),(.25,12,3.),(.6,30,5.)):
+                p=Params(m=m,D=D,k=0,se=se);p=replace(p,fe=p.f0)
+                # Positions at successive same-sign extrema of the sine factor.
+                t=(PI/2+2*PI*np.arange(20))/p.w0
+                _,s=response(p,t)
+                np.testing.assert_allclose(s,p.a*t/(2*p.w0),rtol=2e-12,atol=2e-12)
+                np.testing.assert_allclose(np.diff(s),p.a*PI/p.w0**2,rtol=2e-12,atol=2e-12)
+                self.assertTrue(is_undamped_resonance(p))
+                self.assertFalse(is_undamped_resonance(replace(p,fe=p.f0*1.001)))
+                self.assertFalse(is_undamped_resonance(replace(p,se=0)))
+        def test_near_resonance_no_cancellation(self):
+            p=Params(k=0);p=replace(p,fe=p.f0*(1+1e-10))
+            times=np.linspace(0,40,500);_,s=response(p,times)
+            _,limit=response(replace(p,fe=p.f0),times)
+            # Finite-time response converges continuously to its resonant limit.
+            np.testing.assert_allclose(s,limit,rtol=0,atol=3e-7)
+            a,phi=transfer(p,p.fe);self.assertTrue(np.isfinite(a));self.assertAlmostEqual(float(phi),PI)
         def test_steady(self):
             p=Params(k=.9,fe=.8);t=np.linspace(20,25,100);_,s=response(p,t);_,s2=response(p,t,True)
             np.testing.assert_allclose(s,s2,rtol=1e-7,atol=1e-9)
@@ -559,8 +618,8 @@ def run_tests():
         def test_independent_rk4(self):
             # Independent numerical integration of the force equation.
             dt=.001;N=4000
-            for k in (0.,.4,2*math.sqrt(.25*12),6.):
-                p=Params(k=k);t=0.;state=np.zeros(2)
+            for k,ratio in ((0.,.5),(0.,1.),(0.,1.001),(.4,1.),(2*math.sqrt(.25*12),1.),(6.,1.)):
+                p=Params(k=k);p=replace(p,fe=p.f0*ratio);t=0.;state=np.zeros(2)
                 def rhs(t,u):
                     x,v=u
                     return np.array([v,p.a*math.cos(p.Om*t)-p.k/p.m*v-p.D/p.m*x])

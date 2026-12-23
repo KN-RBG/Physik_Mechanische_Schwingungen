@@ -1,0 +1,207 @@
+[
+  {
+    "name": "Tkinter-Start mit Startwerten und Ruhemodus",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Zeitdiagramm beginnt ohne vorausgezeichnete Bewegung",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Masse per Dezimalkomma",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Direkteingabe D",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Direkteingabe k",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Direkteingabe se",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Direkteingabe fe",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Nicht endliche Eingabe zurückgewiesen",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Negative Masse zurückgewiesen",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Federrichtgröße per Regler synchron",
+    "passed": true,
+    "details": "25"
+  },
+  {
+    "name": "Preset unter Eigenfrequenz",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Preset exakt Eigenfrequenz",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Preset oberhalb Eigenfrequenz",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Vergleichskurven ausgeblendet",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Vergleichskurven eingeblendet",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Startwerte vollständig zurück",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Klick auf Frequenzdiagramm setzt Erregerfrequenz",
+    "passed": true,
+    "details": "0.65"
+  },
+  {
+    "name": "Zeitfenster geändert",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Start/Pause lässt echte Simulationszeit fortschreiten",
+    "passed": true,
+    "details": "0.8286688450000383"
+  },
+  {
+    "name": "Progressiver Kurvenaufbau nur bis t",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Pause hält die Zeit fest",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Anfang setzt Zeit und Kurve zurück",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Direkt eingeschwungener Start",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Eingeschwungener Modus vor Abwahl tatsächlich aktiv",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Dämpfung über Checkbox vollständig ausgeschaltet",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Eingeschwungener Start bei abgeschalteter Dämpfung gesperrt",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Dämpfungsschalter stellt letzten positiven Wert wieder her",
+    "passed": true,
+    "details": "(0.75, 0.75, '0,75')"
+  },
+  {
+    "name": "Direkteingabe k=0 schaltet ebenfalls Dämpfung aus",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Ungedämpft bei Resonanz: keine endliche stationäre Spitze",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Frequenzdiagramm markiert Pol statt endlichen Maximalpunkt",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Zeitdiagramm kennzeichnet Resonanzkatastrophe",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Exakter Resonanzwert bleibt auch beim Fokuswechsel",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Ungedämpfte Resonanz: finite zeitliche Kurve",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Resonanzkatastrophe: Hüllkurve wächst linear und wird nicht abgeschnitten",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Ungedämpfte Bewegung außerhalb Resonanz: keine lineare Hüllkurve",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Starke Dämpfung: größter Wert bei Frequenz null",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Erregeramplitude null: keine Anregung",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Wiedergabetempo 0,5 eingetragen und angewandt",
+    "passed": true,
+    "details": "(0.333789419000027, 0.3405396744999507)"
+  },
+  {
+    "name": "Alle Hauptbedienelemente in 1000×690 sichtbar",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Startwerte setzen Dämpfung und letzten positiven Wert zurück",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Keine Tkinter-Callback-Ausnahmen",
+    "passed": true,
+    "details": "[]"
+  }
+]
