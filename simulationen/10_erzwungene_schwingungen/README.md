@@ -1,11 +1,12 @@
 # 10 – Erzwungene Schwingungen und Resonanz
 
-**Entwicklungsstand: Python persönlich freigegeben (23.12.2026); HTML getestet, wartet auf persönliche Freigabe. Nicht offiziell veröffentlicht.**
+**Entwicklungsstand: Python und HTML persönlich freigegeben; veröffentlicht am 23.12.2026.**
 
 Gefederter horizontaler Schwinger mit motorischem, sinusförmig bewegtem rechten Federende. Veränderliche Masse, Richtgröße, Dämpfung, Erregeramplitude und Erregerfrequenz; progressive Bewegung und Zeitdiagramm, Frequenzantwort mit Resonanzkurve und Phasenrückstand.
 
-- [Python-Prototyp](erzwungene_schwingungen.py) – freigegeben
-- [Eigenständig lauffähige HTML-Testfassung](simulation.html) – persönliche HTML-Freigabe ausstehend
+- [Python herunterladen](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/10_erzwungene_schwingungen/erzwungene_schwingungen.py) – freigegeben
+- [HTML-Simulation starten](https://kn-rbg.github.io/Physik_Mechanische_Schwingungen/simulationen/10_erzwungene_schwingungen/simulation.html) – freigegeben und eigenständig lauffähig
+- [Zentrales Simulationsportal](https://kn-rbg.github.io/Physik_Simulationen/) – HTML, Python und QR-Code
 - [Python-Testbericht](tests/Simulation10_Testbericht.pdf)
 - [HTML-Testbericht und mögliche Abweichungen](HTML_TESTBERICHT.md)
 - [HTML-Screenshot Start](tests/HTML10_Start_1366x768.png)
@@ -29,4 +30,4 @@ HTML: **76/76 Browser-Prüfgruppen bestanden**; 10.290 numerische Python-Verglei
 
 Python 3 benötigt NumPy und Matplotlib sowie Tkinter. Selbsttest: `python erzwungene_schwingungen.py --test`. HTML: Datei speichern und per Doppelklick im Browser öffnen; keine Zusatzpakete oder Internetverbindung erforderlich.
 
-Die Integration ins zentrale Portal oder offizielle didaktische Veröffentlichung erfolgt erst nach entsprechender ausdrücklicher Freigabe.
+Die freigegebene HTML- und Python-Fassung sind im zentralen Portal veröffentlicht; die HTML-Datei bleibt gegenüber der freigegebenen Testfassung unverändert.

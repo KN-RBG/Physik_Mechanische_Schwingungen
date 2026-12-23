@@ -13,7 +13,7 @@ Abgestimmt auf Unterrichtsskript Kapitel 4, Kursstufe JG1/JG2.
 | 07 | Horizontaler Federschwinger | Wagen zwischen zwei Federn, Gleichgewicht, resultierende Richtgröße D1 + D2. | Python und HTML freigegeben; veröffentlicht am 23.12.2026 |
 | 08 | Energie bei harmonischen Schwingungen | Potenzielle und kinetische Energie, Energieerhaltung, Energie-Zeit- und Energie-Ort-Diagramme. | Python und HTML freigegeben; veröffentlicht am 23.12.2026 |
 | 09 | Gedämpfte Schwingungen | Konstante und geschwindigkeitsproportionale Reibung, Vergleich der Amplitudenabnahme. | Python und HTML freigegeben; veröffentlicht am 23.12.2026 |
-| 10 | Erzwungene Schwingungen und Resonanz | Erregerbewegung, Resonanzkurven, Phasenverschiebung und Dämpfung. | geplant |
+| 10 | Erzwungene Schwingungen und Resonanz | Erregerbewegung, Resonanzkurven, Phasenverschiebung und Dämpfung. | Python und HTML freigegeben; veröffentlicht am 23.12.2026 |
 
 Die schwingende Flüssigkeitssäule und das schwingende Reagenzglas entfallen. Fourier-Simulationen bleiben als Vertiefungen separat. Elektromagnetische Schwingungen und mechanische Wellen gehören in eigenständige Kapitel.
 

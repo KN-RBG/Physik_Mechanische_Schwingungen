@@ -1,6 +1,6 @@
 # HTML-Testbericht – Simulation 10
 
-Stand: 23.12.2026. **HTML-Testfassung; offizielle Veröffentlichung und persönliche HTML-Freigabe ausstehend.**
+Stand: 23.12.2026. **HTML-Version getestet, ausdrücklich freigegeben und veröffentlicht am 23.12.2026.**
 
 ## Grundlage
 
@@ -43,7 +43,7 @@ Nachvollziehbar in [Phasen-Prüfprogramm](tests/test_phase.py), [Prüfprotokoll]
 
 HTML verwendet die bestehende helle Panel-/dunkle Kopfzeilen-Gestaltung der übrigen Kapitelversionen. Beschriftungen enthalten echte HTML-/SVG-Indizes, kursiv gesetzte Größen, aufrechte Einheiten und Dezimalkommas. Das Bewegungsmodell, die Standardwerte, die laufenden Kurven und Bedienfunktionen entsprechen der freigegebenen Python-Version. SVG statt Matplotlib erzeugt die Grafiken; browserabhängige Rundung der Achsenticks und leichte Layout-/Schriftunterschiede sind möglich. Null-Rundungsrestwerte unter \(10^{-12}\,\mathrm{cm}\) werden im Live-Readout als 0 formatiert, ohne Modellwerte zu ändern. Kein funktionaler Verlust festgestellt.
 
-**Einschränkungen:** Der persönliche Windows-/Edge-/Chrome-Praxistest ist noch ausstehend. Das lineare Modell vernachlässigt mechanische Anschläge, Sättigung, Feder- und Motorträgheit sowie reale Verluste bei abgeschalteter Dämpfung.
+**Einschränkungen:** Die automatisierten Tests liefen in der virtuellen Linux-Umgebung; die ausdrückliche Veröffentlichungsfreigabe wurde am 23.12.2026 erteilt. Die offiziell veröffentlichte HTML-Datei ist bytegleich mit der getesteten Fassung. Das lineare Modell vernachlässigt mechanische Anschläge, Sättigung, Feder- und Motorträgheit sowie reale Verluste bei abgeschalteter Dämpfung.
 
 ## Reproduktion
 
