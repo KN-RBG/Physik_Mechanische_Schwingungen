@@ -1,6 +1,6 @@
 # HTML-Testbericht – Simulation 05: Periodendauer und Richtgröße
 
-**Stand:** 22.12.2026 · Python persönlich freigegeben; HTML-Fassung entwickelt und getestet, persönliche HTML-/Veröffentlichungsfreigabe ausstehend. Keine offizielle Veröffentlichung.
+**Stand der Entwicklung und Tests:** 22.12.2026. **Freigabe/Veröffentlichung:** Python am 22.12.2026, HTML am 23.12.2026 ausdrücklich persönlich freigegeben; veröffentlicht am 23.12.2026.
 
 ## Referenz und Umsetzung
 
@@ -40,9 +40,9 @@ Die verbindliche Python-Datei `periodendauer_richtgroesse.py` aus dem Main-Branc
 - Die Theorieanzeige, Wertebereiche, Anfangsbedingungen, Zeitlogik, Rücksetzfunktionen, Messwertdaten und Fitmodelle weisen keine festgestellten funktionalen Abweichungen auf.
 - Die Beispieldaten auf Prüfbildern dienen ausschließlich der Verifikation. Die HTML-Datei startet im Experimentiermodus ohne vorausgefüllte Tabelle.
 
-## Ausstehend
+## Persönliche Freigabe und Veröffentlichung
 
-Persönlicher Test unter Windows im tatsächlich verwendeten Browser (z. B. Edge oder Chrome) und danach gegebenenfalls ausdrückliche Veröffentlichungsfreigabe. Keine Änderungen an produktiven Simulationen, Portal, QR-Code oder offizieller Kapitelübersicht.
+Die persönliche HTML-Freigabe wurde am 23.12.2026 erteilt. Die offiziell veröffentlichte HTML-Datei ist bytegleich mit der getesteten Fassung. Die Portal-Kachel, Downloads und der QR-Code stehen nach Veröffentlichung im zentralen Simulationsportal bereit. Die zuvor veröffentlichten Simulationen wurden nicht verändert.
 
 ## Nachvollziehbarkeit
 
