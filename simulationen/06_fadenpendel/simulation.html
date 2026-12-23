@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 – Fadenpendel | Physik Kursstufe</title>
+<style>
+:root{font:15px/1.35 Arial,"DejaVu Sans",sans-serif;color:#253946;background:#f5f7fa;--ink:#253946;--navy:#193c58;--blue:#1759a7;--green:#16805d;--red:#b6383d;--purple:#805ca4;--muted:#536477;--grid:#dce4ec;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:.55rem clamp(.8rem,2.7vw,2rem) .6rem}header a{color:#c5eafa;font-size:.81rem}h1{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.16;margin:.18rem 0 0;font-weight:650}header small{font-size:.77rem}main{max-width:1600px;margin:.6rem auto;padding:0 .85rem}button,select,input{font:inherit;color:inherit}button{border:1px solid #afc2d0;background:#eef5fa;border-radius:5px;padding:.4rem .55rem;cursor:pointer;line-height:1.25}button:hover:not(:disabled){background:#dcebf4}button.primary{color:white;background:var(--blue);border-color:var(--blue)}button.primary:hover:not(:disabled){background:#124a8b}button:disabled{opacity:.52;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}input[type=range]{accent-color:var(--blue);width:100%;margin:0;min-width:0}input[type=text],select{border:1px solid #afc2d0;border-radius:4px;padding:.23rem .36rem;background:white;min-width:0}input[type=text]{text-align:right;width:100%;font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:var(--blue)}i{font-style:italic;font-weight:normal}sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}sup{vertical-align:.48em}.panel{background:white;border:1px solid var(--border);border-radius:8px;min-width:0;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.28rem}h2{font-size:1.03rem;line-height:1.25;margin:0;color:var(--navy);font-weight:bold}.experiment{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:.65rem;align-items:stretch;min-height:0;height:calc(100vh - 130px)}.col{display:flex;flex-direction:column;gap:.65rem;min-width:0;min-height:0}.grow{flex:1;min-height:0}.row{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 4.7rem;align-items:center;gap:.5rem;margin:.13rem 0}.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-top:.25rem}.checks{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:.2rem;margin-top:.3rem}.checks label{white-space:nowrap;display:flex;align-items:center;gap:.2rem}.hint{font-size:.78rem;color:var(--muted);margin:0;line-height:1.3}.read{font-variant-numeric:tabular-nums;font-weight:normal;line-height:1.35}.readline,.chart-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem}.motion{display:block;width:100%;height:0;min-height:180px;flex:1}.plot{display:block;width:100%;height:0;min-height:124px;flex:1}.watchN{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.watchN input{width:5rem}.watchN output{margin-left:auto}.theory{color:var(--green);font-weight:normal;line-height:1.36;min-height:2.6em}.force-readouts{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .5rem;min-height:2.6em;line-height:1.35;font-size:.92rem}.force-readouts output{min-width:0;font-variant-numeric:tabular-nums}.legend{display:inline-flex;align-items:center;gap:.25rem;font-size:.84rem;font-weight:normal}.legend:before{content:"";width:1.1rem;height:2px;background:var(--legend-color)}footer{margin-top:.45rem;background:#e6eef4;color:var(--muted);padding:.35rem .6rem;font-size:.79rem;min-height:2rem}svg text{user-select:none;pointer-events:none}svg{overflow:hidden}[hidden]{display:none!important}
+@media(min-width:881px) and (max-height:850px){:root{font-size:14px}header{padding:.35rem 1rem}main{margin:.4rem auto}.panel{padding:.42rem .65rem;gap:.2rem}.experiment{height:calc(100vh - 116px);gap:.45rem}.col{gap:.45rem}.motion{min-height:150px}.plot{min-height:115px}.row{margin:.10rem 0}.buttons{margin-top:.18rem}.hint{font-size:.76rem}button{padding:.33rem .45rem}footer{margin-top:.3rem}}
+@media(min-width:881px) and (max-height:620px){.experiment{height:auto}.motion{height:240px;flex:none}.plot{height:170px;flex:none}}
+@media(max-width:880px){.experiment{grid-template-columns:1fr;height:auto}.motion{height:300px;flex:none}.plot{height:240px;flex:none}.row{grid-template-columns:8.5rem minmax(0,1fr) 4.5rem}.watchN output{margin-left:0}}
+@media(min-width:881px) and (min-height:621px){body{height:100vh;display:flex;flex-direction:column}header{flex:none}main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}.experiment{flex:1;height:auto;min-height:0}footer{flex:none}}
+@media(max-width:440px){main{padding:0 .45rem}.panel{padding:.55rem}.buttons{gap:.25rem}.buttons button{font-size:.86rem}.motion{height:245px}.plot{height:200px}.row{grid-template-columns:7.7rem minmax(0,1fr) 3.8rem;gap:.3rem}.force-readouts{font-size:.83rem}.theory{font-size:.86rem}.legend{font-size:.8rem}}
+</style></head>
+<body>
+<header><a href="https://kn-rbg.github.io/Physik_Simulationen/" rel="noopener">← Physik-Simulationen</a><h1>06 – Fadenpendel</h1><small>Kursstufe JG1/JG2 · Mathematisches Pendel · maximale Winkelauslenkung 15°</small></header>
+<main>
+<section class="experiment">
+<div class="col">
+<section class="panel grow"><h2>Bewegung · gleicher Kraftmaßstab</h2><svg id="motion" class="motion" role="img" aria-label="Fadenpendel mit Auslenkung, Ruhelage und Kraftpfeilen"></svg><div class="force-readouts" aria-label="Aktuelle Kräfte"><output id="fg" style="color:var(--red)"></output><output id="fr" style="color:var(--green)"></output><output id="fgRad" style="color:var(--muted)"></output><output id="ff" style="color:var(--blue)"></output></div></section>
+<section class="panel"><h2>Versuchsparameter</h2><div id="parameters"></div><div class="buttons"><button id="play" class="primary">Start</button><button id="rewind">Zum Anfang</button><button id="reset">Startwerte</button></div><div class="checks"><label><input type="checkbox" id="forces" checked> Kräftezerlegung</label><label><input type="checkbox" id="tension"> Fadenspannung separat</label><label><input type="checkbox" id="theory" checked> Theorie anzeigen</label></div></section>
+</div>
+<div class="col">
+<section class="panel grow"><h2>Zeitverlauf und Rückstellkraft</h2>
+<div class="chart-head"><span>Auslenkung im Zeitverlauf</span><span class="legend" style="--legend-color:var(--blue)">Fadenpendel</span></div>
+<svg id="timePlot" class="plot" role="img" aria-label="Zeit-Auslenkungs-Diagramm"></svg>
+<div class="chart-head"><span>Tangentiale Rückstellkraft</span><span class="legend" style="--legend-color:var(--green)"><i>F</i><sub>rück</sub> = −<i>m g</i> sin(<i>s/l</i>)</span></div>
+<svg id="forcePlot" class="plot" role="img" aria-label="Tangentiale Rückstellkraft in Abhängigkeit von der Bogenlänge"></svg>
+<div class="readline"><output id="nowRead" class="read"></output><label for="window">Zeitfenster / s <select id="window"><option>5</option><option selected>10</option><option>20</option><option>40</option><option>60</option></select></label></div>
+<div id="theoryRead" class="theory read"></div>
+</section>
+<section class="panel"><h2>Virtuelle Stoppuhr – Periodendauer selbst messen</h2><div class="readline"><output id="watchRead" class="read" style="color:var(--blue)"></output><span id="watchState" class="hint"></span></div><div class="buttons"><button id="watchStart" class="primary">Start</button><button id="watchStop">Stopp</button><button id="watchReset">Null</button></div><div class="watchN"><label for="count">Schwingungen <i>N</i></label><input id="count" type="text" inputmode="numeric" value="5"><output id="measRead" class="read" style="color:var(--blue)"></output></div><p class="hint">Stoppuhr zählt nur Simulationszeit bei laufender Bewegung.</p></section>
+</div>
+</section>
+<footer id="status" role="status">Start bei maximaler positiver Auslenkung, ruhend. Parameteränderung beginnt einen neuen Versuch.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),BLUE="#1759a7",GREEN="#16805d",RED="#b6383d",PURPLE="#805ca4",INK="#253946",MUTED="#536477",GRID="#dce4ec",BORDER="#d4dfe8",G=9.81;
+const DEFAULT=Object.freeze({length:1,mass:.25,theta:10}),LIMITS={length:[.2,2,.01],mass:[.1,.6,.01],theta:[0,15,1],tempo:[.1,2,.05]};
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mod=(x,y)=>((x%y)+y)%y,rad=x=>x*Math.PI/180;
+function fmt(v,d=3){if(!Number.isFinite(v))return "—";if(Math.abs(v)<.5*10**(-d))v=0;let n=Number(v.toFixed(d)),tie=Math.abs(v)*2**(d+1);if(Number.isInteger(tie)&&tie%2===1){const factor=10**d,a=Math.abs(v)*factor,f=Math.floor(a);n=Math.sign(v)*(f+(f%2))/factor}return n.toString().replace(".",",").replace("-","−")}
+function fmtH(v,d=3,svg=false){if(Number.isFinite(v)&&v!==0&&(Math.abs(v)<10**(-d)||Math.abs(v)>=1e5)){let e=Math.floor(Math.log10(Math.abs(v)));return fmt(v/10**e,d)+" · 10"+(svg?'<tspan baseline-shift="super" font-size="9">'+fmt(e,0)+'</tspan>':"<sup>"+fmt(e,0)+"</sup>")}return fmt(v,d)}
+function parse(s){s=String(s).trim().replaceAll("−","-").replaceAll(",",".");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)||!Number.isFinite(Number(s)))throw Error("Bitte eine endliche Zahl eingeben.");return Number(s)}
+function count(s){const n=parse(s);if(!Number.isInteger(n)||n<1||n>1000)throw Error("N muss zwischen 1 und 1000 liegen.");return n}
+function rounded(v,step){const q=v/step,f=Math.floor(q),n=q-f===.5?f+(f%2):Math.round(q);return Number((n*step).toFixed(10))}
+function validate(p){for(let k of ["length","mass","theta"]){const [lo,hi]=LIMITS[k];if(!Number.isFinite(p[k])||p[k]<lo||p[k]>hi)throw Error("Ungültiger Parameterbereich.")}return p}
+function period0(p){return 2*Math.PI/Math.sqrt(G/p.length)}
+function period(p){let a=1,b=Math.cos(rad(p.theta)/2);while(Math.abs(a-b)>2e-15){let next=(a+b)/2;b=Math.sqrt(a*b);a=next}return period0(p)/((a+b)/2)}
+function amplitude(p){return p.length*rad(p.theta)}
+function slope(p){return p.mass*G/p.length}
+class Exact{
+  constructor(p,n=8192){this.p={...validate(p)};this.n=n;this.omega=Math.sqrt(G/p.length);this.T=period(p);this.duration=this.T*this.omega;this.h=this.duration/n;this.phi=new Float64Array(n+1);this.speed=new Float64Array(n+1);let a=rad(p.theta),b=0,h=this.h;this.phi[0]=a;
+    for(let i=1;i<=n;i++){let k1a=b,k1b=-Math.sin(a),k2a=b+h*k1b/2,k2b=-Math.sin(a+h*k1a/2),k3a=b+h*k2b/2,k3b=-Math.sin(a+h*k2a/2),k4a=b+h*k3b,k4b=-Math.sin(a+h*k3a);a+=h*(k1a+2*k2a+2*k3a+k4a)/6;b+=h*(k1b+2*k2b+2*k3b+k4b)/6;this.phi[i]=a;this.speed[i]=b}
+    this.closure_error=Math.max(Math.abs(a-rad(p.theta)),Math.abs(b));this.phi[n]=rad(p.theta);this.speed[n]=0
+  }
+  state(t){const p=this.p,z=mod(t*this.omega,this.duration)/this.h,i=Math.min(this.n-1,Math.floor(z)),u=z-i,phi=this.phi[i]+u*(this.phi[i+1]-this.phi[i]),phidot=(this.speed[i]+u*(this.speed[i+1]-this.speed[i]))*this.omega,s=p.length*phi,v=p.length*phidot,force=-p.mass*G*Math.sin(phi);return {phi,phidot,s,v,a:-G*Math.sin(phi),force,radial_g:p.mass*G*Math.cos(phi),tension:p.mass*(G*Math.cos(phi)+p.length*phidot**2),Ekin:.5*p.mass*v*v,Epot:p.mass*G*p.length*(1-Math.cos(phi))}}
+  force(s){return -this.p.mass*G*Math.sin(s/this.p.length)}
+}
+class Clock{
+ constructor(now=0){this.t=0;this.running=false;this.speed=1;this.watch=0;this.watchRunning=false;this.last=now}
+ advance(now){let dt=Math.max(0,now-this.last);this.last=Math.max(now,this.last);if(this.running){let ds=dt*this.speed;this.t+=ds;if(this.watchRunning)this.watch+=ds}return this.t}
+ setRunning(on,now){this.advance(now);this.running=on}
+ setSpeed(v,now){if(!Number.isFinite(v)||v<LIMITS.tempo[0]||v>LIMITS.tempo[1])throw Error("Ungültiges Tempo.");this.advance(now);this.speed=v}
+ watchStart(now){this.advance(now);this.watchRunning=true}
+ watchStop(now){this.advance(now);this.watchRunning=false}
+ watchReset(now){this.advance(now);this.watch=0;this.watchRunning=false}
+ rewind(now){this.advance(now);this.t=0;this.running=false;this.watch=0;this.watchRunning=false}
+}
+const now=()=>performance.now()/1000,stat=s=>$("status").textContent=s;
+let p={...DEFAULT},model=new Exact(p),clock=new Clock(now());
+const fields=[["length","Pendellänge <i>l</i> / m","Pendellänge"],["mass","Masse <i>m</i> / kg","Masse"],["theta","Max. Winkel <i>φ̂</i> / °","Winkelamplitude"],["tempo","Tempo ×","Wiedergabetempo"]];
+$("parameters").innerHTML=fields.map(([k,label,name])=>'<div class="row"><label for="'+k+'-field">'+label+'</label><input type="range" id="'+k+'-range" aria-label="'+name+'" min="'+LIMITS[k][0]+'" max="'+LIMITS[k][1]+'" step="'+LIMITS[k][2]+'"><input type="text" id="'+k+'-field" inputmode="decimal" aria-label="'+name+' als Zahl"></div>').join("");
+function syncParams(){for(let [k] of fields){const v=k==="tempo"?clock.speed:p[k];$(k+"-range").value=v;$(k+"-field").value=fmt(v,2).replace("−","-")}}
+function syncButtons(){ $("play").textContent=clock.running?"Pause":clock.t===0?"Start":"Weiter";$("play").setAttribute("aria-pressed",String(clock.running))}
+function rewind(message="Zurück auf Anfang; Stoppuhr auf null."){clock.rewind(now());syncButtons();stat(message);draw()}
+function setParam(k,v){const [lo,hi,step]=LIMITS[k];if(!Number.isFinite(v)||v<lo||v>hi)throw Error("Ungültige Eingabe. Zulässig: "+fmt(lo)+" bis "+fmt(hi)+".");v=clamp(rounded(v,step),lo,hi);if(k==="tempo"){clock.setSpeed(v,now());syncParams();draw();return}if(Math.abs(p[k]-v)<1e-12){syncParams();return}p=validate({...p,[k]:v});model=new Exact(p);syncParams();rewind("Parameter geändert: neuer Versuch am Startpunkt; Stoppuhr zurückgesetzt.")}
+for(let [k] of fields){let range=$(k+"-range"),field=$(k+"-field");range.addEventListener("input",()=>setParam(k,Number(range.value)));function input(){try{setParam(k,parse(field.value))}catch(e){stat(e.message==="Bitte eine endliche Zahl eingeben."?"Ungültige Eingabe. Zulässig: "+fmt(LIMITS[k][0])+" bis "+fmt(LIMITS[k][1])+".":e.message);syncParams()}}field.addEventListener("change",input);field.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();input();field.blur()}})}
+$("play").addEventListener("click",()=>{clock.setRunning(!clock.running,now());syncButtons();stat(clock.running?"Simulation läuft.":"Simulation pausiert. Die Stoppuhr steht ebenfalls.");draw()});
+$("rewind").addEventListener("click",()=>rewind());
+$("reset").addEventListener("click",()=>{p={...DEFAULT};model=new Exact(p);clock.speed=1;$("forces").checked=true;$("tension").checked=false;$("theory").checked=true;$("window").value="10";$("count").value="5";syncParams();rewind("Alle Startwerte wiederhergestellt.")});
+$("watchStart").addEventListener("click",()=>{if(p.theta===0){stat("Keine Schwingung bei Amplitude null.");return}clock.watchStart(now());stat("Stoppuhr aktiv. Schwingungen zählen und Stopp drücken.");draw()});
+$("watchStop").addEventListener("click",()=>{clock.watchStop(now());stat("Stoppuhr gestoppt. Anzahl vollständig gezählter Schwingungen eingeben.");draw()});
+$("watchReset").addEventListener("click",()=>{clock.watchReset(now());draw()});
+for(let k of ["forces","tension","theory","window","count"])$(k).addEventListener(k==="count"?"input":"change",()=>draw());
+function dims(svg){return [Math.max(1,svg.clientWidth),Math.max(1,svg.clientHeight)]}
+function line(a,b,c=INK,lw=1.5,dash=""){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+lw+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round"/>'}
+function txt(x,y,text,c=INK,size=12,anchor="start",extra=""){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'" '+extra+'>'+text+'</text>'}
+function italic(s){return '<tspan font-style="italic">'+s+'</tspan>'}
+function sub(s){return '<tspan baseline-shift="sub" font-size="9">'+s+'</tspan>'}
+function path(points,c=INK,lw=1.5,dash=""){return '<path d="'+points.map((a,i)=>(i?"L":"M")+a[0].toFixed(3)+" "+a[1].toFixed(3)).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+lw+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round" stroke-linejoin="round"/>'}
+function circle(x,y,r,fill,stroke=fill){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.25"/>'}
+function arrow(a,b,c,lw=2,dash=""){const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<.2)return "";const h=Math.min(8,len*.6),w=h*.42,ux=dx/len,uy=dy/len,base=[b[0]-h*ux,b[1]-h*uy];return line(a,base,c,lw,dash)+'<polygon points="'+b.join(",")+' '+[base[0]-w*uy,base[1]+w*ux].join(",")+' '+[base[0]+w*uy,base[1]-w*ux].join(",")+'" fill="'+c+'"/>'}
+function seq(a,b,n){return Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))}
+function drawMotion(m){const svg=$("motion"),[w,h]=dims(svg),r=.79,phi=m.phi,scale=Math.max(1,Math.min((w-20)/2.38,(h-25)/1.43)),ox=w/2,oy=25+Math.max(0,(h-25-1.43*scale)/2),map=(x,y)=>[ox+x*scale,oy+y*scale],P=(x,y)=>map(x,y);
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const b=[r*Math.sin(phi),r*Math.cos(phi)],bp=P(...b),zero=P(0,r),pivot=P(0,0),out=[Math.sin(phi),Math.cos(phi)],tan=[Math.cos(phi),-Math.sin(phi)];
+  const arc=(a,b,r)=>seq(a,b,45).map(v=>P(r*Math.sin(v),r*Math.cos(v)));
+  let s=txt(7,14,'Schematisch · '+italic("s")+" &gt; 0 nach rechts",MUTED,12)+line(P(-.26,0),P(.26,0),INK,3);
+  for(let z of seq(-.24,.23,8))s+=line(P(z,-.01),P(z+.07,-.07),MUTED,.8);
+  s+=line(pivot,zero,MUTED,1.2,"3 4")+path(arc(-rad(p.theta),rad(p.theta),r),MUTED,1,"5 4")+txt(...P(.32,r-.10),"Ruhelage",MUTED,12);
+  s+=path(arc(0,phi,.23),PURPLE,1.7);
+  if(Math.abs(phi)>.025){let q=P(Math.sign(phi)*.15,.24),q2=P(.23*Math.sin(phi/2),.23*Math.cos(phi/2));s+=line(q2,q,PURPLE,.8)+txt(q[0]+Math.sign(phi)*5,q[1]+4,italic("φ"),PURPLE,13,Math.sign(phi)>0?"start":"end");let a=P(Math.sign(phi)*.34,.93),z=P((r+.06)*Math.sin(phi/2),(r+.06)*Math.cos(phi/2));s+=path(arc(0,phi,r+.06),PURPLE,2)+line(z,a,PURPLE,.8)+txt(a[0]+Math.sign(phi)*5,a[1]+4,italic("s"),PURPLE,13,Math.sign(phi)>0?"start":"end")}
+  s+=line(pivot,bp,INK,2.4)+txt(...P(b[0]*.52-.07,b[1]*.52),italic("l"),INK,13)+circle(...pivot,3,INK)+circle(...bp,.052*scale,"#68a38b",INK);
+  const fs=.37/Math.max(p.mass*G*(3-2*Math.cos(rad(p.theta))),p.mass*G),V=v=>P(b[0]+fs*v[0],b[1]+fs*v[1]),g=[0,p.mass*G],ft=tan.map(v=>v*m.force),fr=out.map(v=>v*m.radial_g),tens=out.map(v=>-v*m.tension);
+  if($("forces").checked){s+=line(V(ft),V(g),MUTED,.8,"2 3")+line(V(fr),V(g),MUTED,.8,"2 3")+arrow(bp,V(g),RED)+arrow(bp,V(ft),GREEN)+arrow(bp,V(fr),MUTED,1.6)}
+  if($("tension").checked)s+=arrow(bp,V(tens),BLUE,2.1,"4 3");
+  svg.innerHTML=s;
+  $("fg").innerHTML=$("forces").checked?'<i>F</i><sub>G</sub> = '+fmtH(p.mass*G,2)+" N (Gewicht)":"";
+  $("fr").innerHTML=$("forces").checked?'<i>F</i><sub>rück</sub> = '+fmtH(m.force,2)+" N (tang.)":"";
+  $("fgRad").innerHTML=$("forces").checked?'<i>F</i><sub>G,r</sub> = '+fmtH(m.radial_g,2)+" N (radial)":"";
+  $("ff").innerHTML=$("tension").checked?'<i>F</i><sub>F</sub> = '+fmtH(m.tension,2)+" N (Faden)":""
+}
+function ticks(lo,hi,n){const raw=(hi-lo)/Math.max(2,n),e=10**Math.floor(Math.log10(raw));let step=[1,2,2.5,5,10].find(s=>s*e>=.8*raw-1e-12)*e;let a=[];for(let v=Math.ceil((lo-1e-12)/step)*step;v<=hi+1e-9;v+=step){a.push(Math.abs(v)<1e-10?0:v);if(a.length>30)break}return a}
+function graph(svg,xlo,xhi,ylo,yhi,xlabel,ylabel,data,point,color){let [w,h]=dims(svg),left=w<400?51:62,right=13,top=10,bottom=37,ww=Math.max(10,w-left-right),hh=Math.max(10,h-top-bottom);
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.dataset.xmin=xlo;svg.dataset.xmax=xhi;svg.dataset.ymin=ylo;svg.dataset.ymax=yhi;
+ const X=x=>left+(x-xlo)/(xhi-xlo)*ww,Y=y=>top+(yhi-y)/(yhi-ylo)*hh,m=(x,y)=>[X(x),Y(y)];
+ const clip=svg.id+"-clip";let s='<defs><clipPath id="'+clip+'"><rect x="'+left+'" y="'+top+'" width="'+ww+'" height="'+hh+'"/></clipPath></defs>';
+ for(let x of ticks(xlo,xhi,w<420?4:6)){s+=line([X(x),top],[X(x),top+hh],x===0?"#aab9c4":GRID,.8)+txt(X(x),top+hh+14,fmtH(x,2,true),MUTED,11,"middle")}
+ for(let y of ticks(ylo,yhi,h<190?4:5)){s+=line([left,Y(y)],[left+ww,Y(y)],y===0?"#aab9c4":GRID,.8)+txt(left-6,Y(y)+3.5,fmtH(y,2,true),MUTED,11,"end")}
+ s+=line([left,top],[left,top+hh],MUTED,1)+line([left,top+hh],[left+ww,top+hh],MUTED,1)+txt(left+ww/2,h-5,xlabel,INK,12,"middle")+txt(13,top+hh/2,ylabel,INK,12,"middle",'transform="rotate(-90 13 '+(top+hh/2)+')"');
+ s+='<g clip-path="url(#'+clip+')">'+path(data.map(a=>m(...a)),color,2)+circle(X(point[0]),Y(point[1]),4,color)+'</g>';
+ svg.innerHTML=s
+}
+function draw(){const m=model.state(clock.t),win=Number($("window").value),start=Math.max(0,clock.t-win),stop=start+win,n=Math.max(2,Math.min(1100,Math.floor((clock.t-start)/model.T*180)+2)),times=seq(start,clock.t,n),yl=Math.max(1,amplitude(p)*100*1.16),span=p.length*rad(15),forces=seq(-span,span,301),fm=Math.max(.05,slope(p)*span*1.15);
+ drawMotion(m);
+ const timeSvg=$("timePlot");graph(timeSvg,start,stop,-yl,yl,italic("t")+" / s",italic("s")+" / cm",times.map(t=>[t,model.state(t).s*100]),[clock.t,m.s*100],BLUE);timeSvg.dataset.lastTime=clock.t;timeSvg.dataset.firstTime=start;timeSvg.dataset.sampleCount=n;
+ graph($("forcePlot"),-span*105,span*105,-fm,fm,italic("s")+" / cm",italic("F")+sub("rück")+" / N",forces.map(s=>[s*100,model.force(s)]),[m.s*100,m.force],GREEN);
+ $("nowRead").innerHTML='<i>t</i> = '+fmt(clock.t,2)+' s &nbsp; <i>φ</i> = '+fmt(m.phi*180/Math.PI,1)+'° &nbsp; <i>s</i> = '+fmt(m.s*100,1)+' cm &nbsp; <i>ŝ</i> = '+fmt(amplitude(p)*100,1)+" cm";
+ $("theoryRead").innerHTML=$("theory").checked?'<i>T</i><sub>theo</sub> = '+fmtH(model.T,4)+' s ('+(p.theta===0?"Grenzwert für verschwindende Auslenkung":"aus der exakten Bewegungsgleichung")+')<br><i>D</i><sub>0</sub> = <i>m g/l</i> = '+fmtH(slope(p),3)+' N/m (Richtgröße an der Ruhelage)':'Theorie ausgeblendet. Periodendauer mit der Stoppuhr bestimmen.<br><i>s</i> = <i>l φ</i> (Bogenmaß)';
+ $("watchRead").innerHTML='Δ<i>t</i> = '+fmt(clock.watch,3)+" s";
+ $("watchState").textContent=clock.watchRunning?(clock.running?"Stoppuhr läuft":"Stoppuhr aktiv, Bewegung steht"):"Stoppuhr gestoppt";
+ let tmes="—";try{const N=count($("count").value);if(clock.watch>0)tmes=fmt(clock.watch/N,4)+" s"}catch(e){tmes="ungültiges <i>N</i>"}
+ $("measRead").innerHTML='<i>T</i><sub>mess</sub> = Δ<i>t</i>/<i>N</i> = '+tmes
+}
+syncParams();syncButtons();draw();
+let lastDraw=0;function frame(ms){clock.advance(ms/1000);if(clock.running&&ms-lastDraw>=38){draw();lastDraw=ms}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+let resizeId;function onResize(){cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(draw)}window.addEventListener("resize",onResize);if(window.ResizeObserver){new ResizeObserver(onResize).observe($("motion"));new ResizeObserver(onResize).observe($("timePlot"))}
+// Public read-only numerical interface for the reproducible local parity test.
+window.sim06=Object.freeze({Exact,Clock,validate,period,period0,slope,amplitude,fmt,fmtH,parse,count,limits:Object.freeze({...LIMITS}),snapshot:()=>({p:{...p},t:clock.t,running:clock.running,speed:clock.speed,watch:clock.watch,watchRunning:clock.watchRunning,period:model.T,state:model.state(clock.t)})});
+</script></body></html>

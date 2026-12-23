@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 – Horizontaler Federschwinger | Physik Kursstufe</title>
+<style>
+:root{font:15px/1.35 Arial,"DejaVu Sans",sans-serif;color:#253946;background:#f5f7fa;--ink:#253946;--navy:#193c58;--blue:#1759a7;--green:#16805d;--red:#b6383d;--purple:#805ca4;--muted:#536477;--grid:#dce4ec;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:.55rem clamp(.8rem,2.7vw,2rem) .6rem}header a{color:#c5eafa;font-size:.81rem}h1{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.16;margin:.18rem 0 0;font-weight:650}header small{font-size:.77rem}main{max-width:1800px;margin:.6rem auto;padding:0 .85rem}button,select,input{font:inherit;color:inherit}button{border:1px solid #afc2d0;background:#eef5fa;border-radius:5px;padding:.42rem .5rem;cursor:pointer;line-height:1.2}button:hover{background:#dcebf4}button.primary{color:white;background:var(--blue);border-color:var(--blue)}button.primary:hover{background:#124a8b}button:focus-visible,input:focus-visible,select:focus-visible,svg:focus-visible{outline:2px solid var(--blue);outline-offset:2px}input[type=range]{accent-color:var(--blue);width:100%;margin:0;min-width:0}input[type=text],select{border:1px solid #afc2d0;border-radius:4px;padding:.22rem .32rem;background:white;min-width:0}input[type=text]{text-align:right;width:100%;font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:var(--blue)}i{font-style:italic;font-weight:normal}sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}sup{vertical-align:.48em}h2{font-size:1.03rem;line-height:1.25;margin:0;color:var(--navy);font-weight:bold}.layout{display:grid;grid-template-columns:minmax(295px,25fr) minmax(0,75fr);gap:.65rem;min-height:calc(100vh - 150px)}.col{display:flex;flex-direction:column;gap:.55rem;min-width:0}.panel{background:white;border:1px solid var(--border);border-radius:8px;min-width:0;padding:.58rem .7rem;display:flex;flex-direction:column;gap:.24rem}.row{display:grid;grid-template-columns:6rem minmax(0,1fr) 4.7rem;align-items:center;gap:.38rem;margin:.11rem 0}.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-top:.18rem}.hint{font-size:.79rem;color:var(--muted);margin:0;line-height:1.3}.read{font-weight:normal;font-variant-numeric:tabular-nums;line-height:1.45}.theory{color:var(--green)}.pair{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap}.checks{display:grid;grid-template-columns:1fr 1fr;gap:.22rem}.checks label{white-space:nowrap}.plots{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;flex:1;min-height:0}.grow{flex:1;min-height:0}.motion,.plot{display:block;width:100%;min-height:0;flex:1;height:0}.plot{min-height:185px}.motion{min-height:220px}.motionPanel{flex:1.1}.plotPanel{min-height:0}#timePlot{cursor:crosshair;touch-action:manipulation}.legend{display:flex;flex-wrap:wrap;gap:.25rem .7rem;font-size:.85rem;min-height:1.2rem}.legend>span{display:inline-flex;align-items:center;gap:.25rem}.legend .formula{display:inline}.legend b{display:inline-block;width:1.25rem;border-top:2px solid currentColor}.lawtext{font-size:.85rem;color:var(--green);min-height:1.2rem}.lawtext:empty{display:none}footer{margin-top:.45rem;background:#e6eef4;color:var(--muted);padding:.35rem .6rem;font-size:.8rem;min-height:1.9rem}svg text{user-select:none;pointer-events:none}[hidden]{display:none!important}
+@media(min-width:881px) and (max-height:850px){:root{font-size:14px}header{padding:.35rem 1rem}main{margin:.4rem auto}.panel{padding:.4rem .55rem;gap:.18rem}.col,.plots,.layout{gap:.42rem}.layout{min-height:calc(100vh - 121px)}.row{margin:.08rem 0}button{padding:.32rem .4rem}footer{margin-top:.3rem}.motion{min-height:185px}.plot{min-height:160px}}
+@media(max-width:880px){.layout{grid-template-columns:1fr;min-height:0}.plots{grid-template-columns:1fr 1fr}.motion{height:250px;flex:none}.plot{height:230px;flex:none}.col{gap:.55rem}.row{grid-template-columns:6rem minmax(0,1fr) 5rem}}
+@media(max-width:620px){main{padding:0 .45rem}.plots{grid-template-columns:1fr}.panel{padding:.5rem}.motion{height:235px}.plot{height:220px}.row{grid-template-columns:5.7rem minmax(0,1fr) 4.5rem}.buttons button{font-size:.88rem}}
+@media(min-width:881px){.layout{height:calc(100vh - 150px);min-height:580px}.motionPanel{min-height:0}}
+@media(min-width:881px) and (max-height:850px){.layout{height:calc(100vh - 121px);min-height:525px}}
+
+/* Grid rows have explicit bounds: intrinsic SVG viewBox ratios must not enlarge the charts. */
+@media(min-width:881px){
+ .layout>.col:last-child{display:grid;grid-template-rows:minmax(0,1.12fr) minmax(0,1fr)}
+ .layout>.col:last-child>*{min-height:0}
+ .plots{grid-template-rows:minmax(0,1fr);height:100%;min-height:0}
+ .plotPanel,.motionPanel{overflow:hidden;min-height:0}
+ .motion,.plot{height:0;min-height:0;flex:1 1 0}
+}
+@media(min-width:881px) and (max-height:740px){
+ :root{font-size:13px}header{padding:.3rem 1rem}main{margin:.35rem auto}
+ .layout{height:calc(100vh - 106px);min-height:510px}
+ .panel{padding:.35rem .5rem;gap:.12rem}.col,.layout,.plots{gap:.35rem}
+ .row{margin:.04rem 0}button{padding:.23rem .35rem}
+ input[type=text],select{padding:.10rem .28rem}
+ .buttons{margin-top:.13rem}.read{line-height:1.35}
+}
+@media(max-width:880px){
+ .layout{height:auto;min-height:0}
+ .motionPanel{flex:none}.motion{height:250px;min-height:0;flex:none}
+ .plots{flex:none;min-height:0;grid-template-rows:none;grid-auto-rows:auto}
+ .plotPanel{min-height:0}.plot{height:230px;min-height:0;flex:none}
+}
+@media(max-width:620px){.motion{height:235px}.plot{height:220px}}
+</style></head>
+<body>
+<header><a href="https://kn-rbg.github.io/Physik_Simulationen/" rel="noopener">← Physik-Simulationen</a><h1>07 – Horizontaler Federschwinger</h1><small>Kursstufe JG1/JG2 · Gleichgewicht, Rückstellkraft und Richtgröße zweier Federn</small></header>
+<main><div class="layout">
+<aside class="col" aria-label="Versuchssteuerung">
+<section class="panel"><h2>Versuchsparameter</h2><div id="parameters"></div><p class="hint" id="ampNote"></p><div class="row"><label for="phase">Startfunktion:</label><select id="phase" style="grid-column:2/4"><option value="cos">cos</option><option value="sin">sin</option></select></div></section>
+<section class="panel"><h2>Wiedergabe und Zeitmessung</h2><div id="timeControl"></div><div class="buttons"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button><button id="reset">Startwerte</button></div><div class="buttons"><button id="mark1"><i>t</i><sub>1</sub> setzen</button><button id="mark2"><i>t</i><sub>2</sub> setzen</button><button id="markClear">Löschen</button></div><output class="read" id="markRead"></output></section>
+<section class="panel"><h2>Darstellung</h2><div class="checks"><label><input id="individual" type="checkbox" checked> Einzelkräfte</label><label><input id="resultant" type="checkbox" checked> Rückstellkraft</label><label><input id="law" type="checkbox"> Kraftgesetz</label><label><input id="theory" type="checkbox"> Theoriewerte</label></div></section>
+<section class="panel"><h2>Gleichgewicht und Momentanwerte</h2><output class="read" id="readout"></output><output class="read theory" id="theoryRead" hidden></output></section>
+</aside>
+<div class="col" aria-label="Versuchsaufbau und Diagramme">
+<section class="panel motionPanel"><h2>Versuchsaufbau: Wagen zwischen zwei Zugfedern</h2><svg id="motion" class="motion" role="img" aria-label="Wagen zwischen zwei gespannten Federn mit Ruhelage, Auslenkung und getrennten Kraftpfeilen"></svg><p class="hint">Kraftpfeile: gleicher Maßstab; zur besseren Lesbarkeit nach unten versetzt.</p></section>
+<div class="plots"><section class="panel plotPanel"><h2>Auslenkung im Zeitverlauf</h2><svg id="timePlot" class="plot" role="img" aria-label="Zeit-Auslenkungs-Diagramm; zum Zeitsprung anklicken"></svg><div class="legend"><span style="color:var(--purple)"><b></b><span class="formula"><i>s</i>(<i>t</i>)</span></span></div></section>
+<section class="panel plotPanel"><h2>Kraft und Auslenkung</h2><svg id="forcePlot" class="plot" role="img" aria-label="Kraft-Auslenkungs-Diagramm mit Einzel- und Rückstellkraft"></svg><div class="legend" id="forceLegend"></div><div class="lawtext" id="lawRead"></div></section></div>
+</div></div><footer id="status" role="status">Setze Zeitmarken beim Durchlaufen gleicher Schwingungszustände.</footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), ANCHOR_DISTANCE=1,WAGON_WIDTH=.12,NATURAL_LENGTH=.26,TOTAL_EXTENSION=ANCHOR_DISTANCE-WAGON_WIDTH-2*NATURAL_LENGTH;
+const BLUE="#1759a7",RED="#b6383d",GREEN="#16805d",PURPLE="#805ca4",INK="#253946",MUTED="#536477",GRID="#dce4ec",BORDER="#d4dfe8";
+const DEFAULT=Object.freeze({m:.25,D1:12,D2:12,A:8,N:4,speed:1,phase:"cos"}), LIMITS={m:[.1,.6,.01],D1:[5,30,.5],D2:[5,30,.5],A:[0,15,.1],N:[1,6,1],speed:[.1,2,.05]};
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)), now=()=>performance.now()/1000, mi=x=>'<tspan font-style="italic">'+x+'</tspan>', sub=x=>'<tspan font-size="75%" baseline-shift="sub">'+x+'</tspan>';
+const forceLabel=[mi("F")+sub("1,"+mi("x")),mi("F")+sub("2,"+mi("x")),mi("F")+sub("res")], forceHTML=["<i>F</i><sub>1,<i>x</i></sub>","<i>F</i><sub>2,<i>x</i></sub>","<i>F</i><sub>res</sub>"],colors=[BLUE,RED,GREEN],keys=["F1","F2","Fres"];
+function fmt(x,d=3,fixed=false){if(!Number.isFinite(x))return "—";if(Math.abs(x)<1e-12)x=0;let s=x.toFixed(d);if(!fixed&&d)s=s.replace(/\.?0+$/,"");return s.replace(".",",").replace("-","−")}
+function numHtml(x,d=3){if(Number.isFinite(x)&&Math.abs(x)>=1e-12&&(Math.abs(x)<10**(-d)||Math.abs(x)>=1e5)){let e=Math.floor(Math.log10(Math.abs(x)));return fmt(x/10**e,d)+" · 10<sup>"+String(e).replace("-","−")+"</sup>"}return fmt(x,d)}
+function numSvg(x,d=3){if(Number.isFinite(x)&&Math.abs(x)>=1e-12&&(Math.abs(x)<10**(-d)||Math.abs(x)>=1e5)){let e=Math.floor(Math.log10(Math.abs(x)));return fmt(x/10**e,d)+" · 10<tspan baseline-shift='super' font-size='75%'>"+String(e).replace("-","−")+"</tspan>"}return fmt(x,d)}
+function parse(s){let q=String(s).trim().replace(",",".").replace("−","-");if(!q||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?$/.test(q))throw Error("Ungültige Zahl");let x=Number(q);if(!Number.isFinite(x))throw Error("Ungültige Zahl");return x}
+function roundEven(x){const f=Math.floor(x),r=x-f;return r===.5?(f%2?f+1:f):Math.round(x)}
+function balance(D1,D2){let D=D1+D2,e1=TOTAL_EXTENSION*D2/D,e2=TOTAL_EXTENSION*D1/D;return {e1,e2,xeq:NATURAL_LENGTH+e1+WAGON_WIDTH/2,F0:D1*e1}}
+function maxAmplitude(D1,D2){let b=balance(D1,D2);return Math.min(15,Math.floor(1000*Math.min(b.e1,b.e2)+1e-10)/10)}
+function info(p){let b=balance(p.D1,p.D2),D=p.D1+p.D2,omega=Math.sqrt(D/p.m),T=2*Math.PI/omega;return {...b,D,omega,T,f:1/T,Amax:maxAmplitude(p.D1,p.D2),duration:p.N*T}}
+function updateParameter(p,k,v){if(!Number.isFinite(v))throw Error("Ungültige Zahl");let [l,h]=LIMITS[k],q={...p,[k]:clamp(v,l,h)};if(k==="N")q.N=roundEven(q.N);q.A=Math.min(q.A,maxAmplitude(q.D1,q.D2));return q}
+function force(p,s){const {e1,e2}=balance(p.D1,p.D2),F1=-p.D1*(e1+s),F2=p.D2*(e2-s);return [F1,F2,F1+F2]}
+function model(p,t){const b=info(p),th=b.omega*t,A=p.A/100,s=p.phase==="cos"?A*Math.cos(th):A*Math.sin(th),v=p.phase==="cos"?-A*b.omega*Math.sin(th):A*b.omega*Math.cos(th),a=-b.omega*b.omega*s,[F1,F2,Fres]=force(p,s);return {s,v,a,F1,F2,Fres,x:b.xeq+s,L1:NATURAL_LENGTH+b.e1+s,L2:NATURAL_LENGTH+b.e2-s,F0:b.F0,D:b.D,T:b.T,f:b.f,omega:b.omega}}
+function trace(p,t){let dur=info(p).duration,u=clamp(t,0,dur),n=Math.max(2,Math.floor(500*u/dur)+2);return Array.from({length:n},(_,i)=>{let x=u*i/(n-1);return [x,100*model(p,x).s]})}
+function traversed(p,t){let phase=p.phase==="cos"?0:-Math.PI/2,kmax=Math.floor((info(p).omega*t+phase)/Math.PI+1e-10),kmin=Math.ceil(phase/Math.PI-1e-10),ext=[model(p,0).s,model(p,t).s];for(let k=kmin;k<=kmax;k++)ext.push(p.A/100*(k%2===0?1:-1));return [Math.min(...ext),Math.max(...ext)]}
+class Clock{constructor(){this.t=0;this.running=false;this.last=null}advance(p,n=now()){if(this.running&&this.last!==null){this.t=Math.min(info(p).duration,this.t+Math.max(0,n-this.last)*p.speed);if(this.t>=info(p).duration)this.running=false}this.last=n;return this.t}seek(p,t){this.t=clamp(t,0,info(p).duration);this.running=false;this.last=null}}
+let p={...DEFAULT},clock=new Clock,marks=[null,null],animation=0;let geometry=null;
+function status(s){$("status").innerHTML=s}
+function row(k,lab,aria){return '<div class="row"><label for="'+k+'-field">'+lab+'</label><input id="'+k+'-range" type="range" aria-label="'+aria+' Schieberegler"><input id="'+k+'-field" type="text" inputmode="decimal" aria-label="'+aria+' als Zahl"></div>'}
+$("parameters").innerHTML=[["m","<i>m</i> / kg","Masse"],["D1","<i>D</i><sub>1</sub> / N/m","Richtgröße 1"],["D2","<i>D</i><sub>2</sub> / N/m","Richtgröße 2"],["A","<i>ŝ</i> / cm","Amplitude"],["N","Perioden","Periodenzahl"],["speed","Tempo","Wiedergabetempo"]].map(x=>row(...x)).join("");
+$("timeControl").innerHTML=row("t","<i>t</i> / s","Zeit");
+function sync(force=false){let b=info(p);for(let k of Object.keys(LIMITS).concat("t")){let r=$(k+"-range"),e=$(k+"-field"),v=k==="t"?clock.t:p[k],lim=k==="t"?[0,b.duration,.001]:k==="A"?[0,b.Amax,.1]:LIMITS[k];r.min=lim[0];r.max=lim[1];r.step="any";r.value=v;if(force||document.activeElement!==e)e.value=fmt(v,k==="t"?3:k==="N"?0:2,true).replace("−","-")}
+$("phase").value=p.phase;$("ampNote").innerHTML="<i>ŝ</i><sub>max</sub> = "+numHtml(b.Amax,1)+" cm; Zugfedern.";$("play").textContent=clock.running?"Pause":"Start"}
+function stop(){clock.advance(p);clock.running=false;if(animation){cancelAnimationFrame(animation);animation=0}}
+function change(k,v){if(k==="t"){stop();clock.seek(p,v);sync(true);render();return}if(k==="speed"){clock.advance(p);p=updateParameter(p,k,v);sync(true);render();return}let q=updateParameter(p,k,v);if(Object.keys(q).every(k=>q[k]===p[k])){sync(true);return}stop();let old=p;p=q;clock.seek(p,0);marks=[null,null];sync(true);render();status(q.A<old.A&&k!=="A"?"Amplitude wurde auf die zulässige Dehnung begrenzt.":"Parameter geändert: Schwingung und Zeitmarken zurückgesetzt.")}
+for(let k of Object.keys(LIMITS).concat("t")){let e=$(k+"-field"),r=$(k+"-range");const commit=()=>{try{let v=parse(e.value);if(k==="t"&&Math.abs(v-clock.t)<.00051)return;change(k,v)}catch{status("Ungültige Eingabe; letzter gültiger Wert wiederhergestellt.");sync(true)}};e.addEventListener("change",commit);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();commit();e.blur()}});r.addEventListener("input",()=>{let step=k==="t"?.001:LIMITS[k][2];change(k,roundEven(Number(r.value)/step)*step)});r.addEventListener("keydown",ev=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(ev.key)){ev.preventDefault();let step=k==="t"?.001:LIMITS[k][2],v=k==="t"?clock.t:p[k];change(k,v+step*(["ArrowRight","ArrowUp"].includes(ev.key)?1:-1))}})}
+$("phase").onchange=()=>{if($("phase").value!==p.phase){stop();p={...p,phase:$("phase").value};clock.seek(p,0);marks=[null,null];sync(true);render()}};
+function rewind(){stop();clock.seek(p,0);marks=[null,null];sync(true);render();status("Zurück zum Anfang; Zeitmarken gelöscht.")}
+$("rewind").onclick=rewind;
+$("reset").onclick=()=>{stop();p={...DEFAULT};clock.seek(p,0);marks=[null,null];$("individual").checked=$("resultant").checked=true;$("law").checked=$("theory").checked=false;sync(true);render();status("Startwerte wiederhergestellt.")};
+function tick(){animation=0;clock.advance(p);sync();render();if(clock.running)animation=requestAnimationFrame(tick)}
+$("play").onclick=()=>{if(clock.running){stop();sync();render();return}if(clock.t>=info(p).duration-1e-9)rewind();clock.running=true;clock.last=now();sync();tick()};
+for(let i=0;i<2;i++)$("mark"+(i+1)).onclick=()=>{clock.advance(p);marks[i]=clock.t;sync();render()};
+$("markClear").onclick=()=>{marks=[null,null];render()};
+for(let id of ["individual","resultant","law","theory"])$(id).onchange=render;
+const line=(x,y,x2,y2,c=GRID,w=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+const textAt=(x,y,s,c=INK,anchor="middle",size=12)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'">'+s+'</text>';
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const poly=(pts,c,w=2,dash="")=>'<polyline points="'+pts.map(z=>z.map(v=>v.toFixed(2)).join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+function dims(svg){let W=Math.max(1,svg.clientWidth),H=Math.max(1,svg.clientHeight);svg.setAttribute("viewBox","0 0 "+W+" "+H);return {W,H}}
+function arrow(x,y,x2,c,w=2){if(Math.abs(x2-x)<.25)return circle(x,y,3,c);let sign=Math.sign(x2-x),l=Math.min(8,Math.abs(x2-x)),a=x2-sign*l;return line(x,y,x2,y,c,w)+'<path d="M'+a+' '+(y-l*.43)+' L'+x2+' '+y+' L'+a+' '+(y+l*.43)+' Z" fill="'+c+'"/>'}
+function spring(a,b,y,c,amp){let len=b-a,lead=Math.min(17,len*.10),pts=[[a,y],[a+lead,y]];for(let i=0;i<=190;i++){let u=i/190;pts.push([a+lead+(len-2*lead)*u,y+amp*Math.sin(2*Math.PI*12*u)*Math.pow(Math.sin(Math.PI*u),.2)])}pts.push([b-lead,y],[b,y]);return poly(pts,c,1.7)}
+function drawMotion(d,b){let svg=$("motion"),{W,H}=dims(svg),left=Math.max(46,W*.105),right=W-left,space=right-left,X=x=>left+space*x,track=H*.43,y=H*.29,wh=Math.min(7,H*.033),wagonH=Math.min(H*.18,44),wagonY=track-wh*2-wagonH;let wx=X(d.x),half=space*WAGON_WIDTH/2,size=W<420?10:12,eq=X(b.xeq),s="";
+s+=line(left,track,right,track,MUTED,2);for(let [x,dir] of [[left,-1],[right,1]]){s+=line(x,H*.17,x,track-2,INK,3);for(let i=0;i<7;i++){let v=H*.17+i*(track-H*.17)/7;s+=line(x,v,x+dir*7,v+5,MUTED,.7)}}
+s+=textAt(left,12,"links",MUTED,"start",size)+textAt(right,12,"rechts",MUTED,"end",size)+line(eq,H*.16,eq,H*.56,MUTED,1.1,"4 4")+textAt(eq,H*.145,"Ruhelage "+mi("x")+sub("Gl"),MUTED,"middle",size);
+s+=spring(left,wx-half,y,BLUE,Math.min(11,H*.052))+spring(wx+half,right,y,RED,Math.min(11,H*.052))+textAt((left+wx-half)/2,y-14,mi("D")+sub("1"),BLUE,"middle",size)+textAt((right+wx+half)/2,y-14,mi("D")+sub("2"),RED,"middle",size);
+s+='<rect x="'+(wx-half)+'" y="'+wagonY+'" width="'+(half*2)+'" height="'+wagonH+'" rx="2" fill="#b6d7ce" stroke="'+INK+'" stroke-width="1.5"/>'+circle(wx-half*.55,track-wh,wh,MUTED)+circle(wx+half*.55,track-wh,wh,MUTED)+textAt(wx,wagonY+wagonH/2+4,mi("m"),INK,"middle",size+1);
+let dy=H*.53;if(Math.abs(d.s)>1e-7)s+=arrow(eq,dy,wx,PURPLE,1.8);s+=textAt((eq+wx)/2,dy-5,Math.abs(d.s)>1e-7?mi("s"):mi("s")+" = 0",PURPLE,"middle",size)+textAt(right,dy,mi("s")+" &gt; 0 →",PURPLE,"end",size);
+const visible=[$("individual").checked,$("individual").checked,$("resultant").checked],ref=Math.max(b.F0+p.D1*p.A/100,b.F0+p.D2*p.A/100,b.D*p.A/100,.01),scale=.20*space/ref;
+keys.forEach((k,i)=>{if(!visible[i])return;let yy=H*(.67+i*.13),val=d[k],c=colors[i];s+=textAt(3,yy+4,forceLabel[i],c,"start",size)+arrow(wx,yy,wx+scale*val,c,2.6)+textAt(W-2,yy+4,numSvg(val)+" N",c,"end",size)});
+svg.innerHTML=s}
+function niceTicks(lo,hi,target=5){let v=(hi-lo)/Math.max(1,target),base=10**Math.floor(Math.log10(v)),step=[1,2,2.5,5,10].find(x=>x*base>=v)*base;let a=Math.ceil(lo/step-1e-9),b=Math.floor(hi/step+1e-9),out=[];for(let k=a;k<=b;k++)out.push(Math.abs(k*step)<1e-12?0:k*step);return out}
+function grid(svg,xlim,ylim,xlab,ylab){let {W,H}=dims(svg),left=W<340?52:58,right=W-13,top=12,bottom=H-35, X=x=>left+(x-xlim[0])/(xlim[1]-xlim[0])*(right-left),Y=y=>bottom-(y-ylim[0])/(ylim[1]-ylim[0])*(bottom-top),s="",font=W<340?10:11;
+for(let x of niceTicks(...xlim,W<340?4:6)){s+=line(X(x),top,X(x),bottom,x===0?"#aab9c4":GRID,.8)+textAt(X(x),bottom+14,numSvg(x,2),INK,"middle",font)}
+for(let y of niceTicks(...ylim,5)){s+=line(left,Y(y),right,Y(y),y===0?"#aab9c4":GRID,.8)+textAt(left-6,Y(y)+3,numSvg(y,2),INK,"end",font)}
+s+=line(left,top,left,bottom,BORDER)+line(left,bottom,right,bottom,BORDER)+textAt((left+right)/2,H-5,xlab,INK,"middle",12)+'<g transform="translate(12 '+((top+bottom)/2)+') rotate(-90)">'+textAt(0,0,ylab,INK,"middle",12)+'</g>';
+return {W,H,left,right,top,bottom,X,Y,s,clip:'<clipPath id="clip'+svg.id+'"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/></clipPath>'}}
+function drawTime(d,b){let svg=$("timePlot"),amp=Math.max(p.A,1),g=grid(svg,[0,b.duration],[-1.22*amp,1.22*amp],mi("t")+" / s",mi("s")+" / cm"),{X,Y,top,bottom,left,right}=g;geometry={left,right,top,bottom,duration:b.duration};let s=g.clip+g.s+'<g clip-path="url(#cliptimePlot)">'+line(left,Y(p.A),right,Y(p.A),PURPLE,.8,"2 3")+line(left,Y(-p.A),right,Y(-p.A),PURPLE,.8,"2 3")+line(X(clock.t),top,X(clock.t),bottom,MUTED,1,"4 4");
+let pts=trace(p,clock.t);if(clock.t>0)s+='<g data-trace>'+poly(pts.map(([x,y])=>[X(x),Y(y)]),PURPLE,2.1)+'</g>';s+=circle(X(clock.t),Y(100*d.s),3.7,PURPLE);
+marks.forEach((m,i)=>{if(m!==null&&m>=0&&m<=clock.t+1e-9){let c=[BLUE,GREEN][i];s+='<g data-marker="'+(i+1)+'">'+line(X(m),top,X(m),bottom,c,1.6,"2 3")+circle(X(m),Y(100*model(p,m).s),3.8,c)+'</g>'}});svg.innerHTML=s+"</g>"}
+function drawForce(d,b){let svg=$("forcePlot"),lim=Math.max(1,p.A*1.14),bounds=[force(p,-lim/100),force(p,lim/100)].flat(),bound=1.19*Math.max(.1,...bounds.map(Math.abs)),g=grid(svg,[-lim,lim],[-bound,bound],mi("s")+" / cm",mi("F")+" / N"),{X,Y}=g,vis=[$("individual").checked,$("individual").checked,$("resultant").checked],show=$("law").checked,[min,max]=traversed(p,clock.t),fmin=force(p,min),fmax=force(p,max),guide1=force(p,-lim/100),guide2=force(p,lim/100);let s=g.clip+g.s+'<g clip-path="url(#clipforcePlot)">';
+for(let i=0;i<3;i++){if(!vis[i])continue;if(show)s+='<g data-guide="'+keys[i]+'">'+line(X(-lim),Y(guide1[i]),X(lim),Y(guide2[i]),colors[i],1,"4 4")+'</g>';s+='<g data-force="'+keys[i]+'">'+line(X(min*100),Y(fmin[i]),X(max*100),Y(fmax[i]),colors[i],2.1)+circle(X(d.s*100),Y(d[keys[i]]),3.8,colors[i])+'</g>'}
+svg.innerHTML=s+"</g>";$("forceLegend").innerHTML=vis.map((v,i)=>v?'<span style="color:'+colors[i]+'"><b></b><span class="formula">'+forceHTML[i]+'</span></span>':"").join("");$("lawRead").innerHTML=show&&vis[2]?'<i>F</i><sub>res</sub> = −<i>D</i><sup>*</sup> · <i>s</i>, &nbsp;<i>D</i><sup>*</sup> = <i>D</i><sub>1</sub> + <i>D</i><sub>2</sub>':""}
+function render(){const b=info(p),d=model(p,clock.t);
+$("readout").innerHTML='<div class="pair"><span><i>x</i><sub>Gl</sub> = '+numHtml(b.xeq*100,2)+' cm</span><span><i>F</i><sub>0</sub> = '+numHtml(b.F0,2)+' N</span></div><div class="pair"><span><i>ŝ</i> = '+numHtml(p.A,2)+' cm</span><span><i>D</i><sup>*</sup> = '+numHtml(b.D,2)+' N/m</span></div><div class="pair"><span><i>s</i> = '+numHtml(d.s*100,2)+' cm</span><span><i>v</i> = '+numHtml(d.v,2)+' m/s</span></div>';
+$("theoryRead").hidden=!$("theory").checked;$("theoryRead").innerHTML='<div class="pair"><span><i>T</i> = '+numHtml(b.T,4)+' s</span><span><i>f</i> = '+numHtml(b.f,4)+' Hz</span></div><div class="pair"><span><i>ω</i> = '+numHtml(b.omega,4)+' rad/s</span><span><i>T</i> = 2π√(<i>m</i>/<i>D</i><sup>*</sup>)</span></div>';
+$("markRead").innerHTML='<i>t</i><sub>1</sub>: '+(marks[0]===null?"—":numHtml(marks[0])+" s")+' &nbsp; <i>t</i><sub>2</sub>: '+(marks[1]===null?"—":numHtml(marks[1])+" s")+' &nbsp; Δ<i>t</i>: '+(marks.includes(null)?"—":numHtml(Math.abs(marks[1]-marks[0]))+" s");
+drawMotion(d,b);drawTime(d,b);drawForce(d,b)}
+$("timePlot").addEventListener("click",ev=>{let r=$("timePlot").getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,g=geometry;if(g&&x>=g.left&&x<=g.right&&y>=g.top&&y<=g.bottom)change("t",(x-g.left)/(g.right-g.left)*g.duration)});
+let resize=0;new ResizeObserver(()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(render)}).observe($("motion"));new ResizeObserver(()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(render)}).observe($("forcePlot"));sync(true);render();
+</script></body></html>

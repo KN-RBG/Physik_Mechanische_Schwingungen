@@ -1,0 +1,267 @@
+[
+  {
+    "name": "Offline-Start und vier Grafiken",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Defaultparameter und Beginn",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Keine Zukunftskurven, vollständige Ortskurven",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Anfangswerte in Anzeige (Dezimalkomma, echte Indizes)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Python-Parität: 423 Fälle / 9 Werte",
+    "passed": true,
+    "detail": "max. absolute Abweichung 2.22e-16"
+  },
+  {
+    "name": "Energieerhaltung und Nichtnegativität",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ortsenergie exakt gleich Zeitenergie",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ortsbereich außerhalb Amplitude abgewiesen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Viertelperiode vollständig kinetisch / Halbperiode potenziell",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Doppelter Energiefrequenz",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Direkte Eingabe m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Direkte Eingabe D",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Direkte Eingabe amp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Direkte Eingabe N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Direkte Eingabe speed",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Regler synchronisiert m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Regler synchronisiert D",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Regler synchronisiert amp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Regler synchronisiert N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Regler synchronisiert speed",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe D",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe amp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Eingabe speed",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zeitregler stoppt und setzt Zeitpunkt",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Energieverteilung in Viertelperiode",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zeitdiagramme werden fortschreitend gezeichnet",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Fortschreitender Kurvenaufbau mit Zeitschieber",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Kurven/Punkte ausgeblendet ep",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Kurven/Punkte ausgeblendet ek",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Kurven/Punkte ausgeblendet eg",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Einzeln wieder eingeblendet",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Tempoänderung pausiert: Phase erhalten",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Parameteränderung stoppt und startet bei 0",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Echte Browserwiedergabe und Pause",
+    "passed": true,
+    "detail": "sim=1.0888, browser clicks=1.0563"
+  },
+  {
+    "name": "Pause hält Zeit konstant",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Tempoänderung bei laufender Animation erhält Phase und Laufzustand",
+    "passed": true,
+    "detail": "{'p': {'m': 0.6, 'D': 5, 'amp': 8, 'N': 4, 'speed': 0.5}, 't': 2.4433499999999757, 'running': True, 'vis': {'ep': True, 'ek': True, 'eg': True}, 'end': 8.706236948324245}"
+  },
+  {
+    "name": "Anfang stoppt und setzt Zeit 0",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Start nach Ende beginnt neu",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Automatisches Ende der Animation",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Nullamplitude, keine Energie, Balken leer",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Reset vollständig",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "1920x1080: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [1920, 1920], 'control': 1075.796875, 'svgs': [{'w': 771, 'h': 303, 'overflow': []}, {'w': 948, 'h': 366, 'overflow': []}, {'w': 771, 'h': 366, 'overflow': []}, {'w': 948, 'h': 367, 'overflow': []}]}"
+  },
+  {
+    "name": "1920x1080: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "1366x768: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [1366, 1366], 'control': 757.1875, 'svgs': [{'w': 581, 'h': 180, 'overflow': []}, {'w': 715, 'h': 235, 'overflow': []}, {'w': 581, 'h': 235, 'overflow': []}, {'w': 715, 'h': 236, 'overflow': []}]}"
+  },
+  {
+    "name": "1366x768: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "1000x690: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [1000, 1000], 'control': 673.140625, 'svgs': [{'w': 416, 'h': 141, 'overflow': []}, {'w': 513, 'h': 196, 'overflow': []}, {'w': 416, 'h': 196, 'overflow': []}, {'w': 513, 'h': 197, 'overflow': []}]}"
+  },
+  {
+    "name": "1000x690: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "390x844: Grafikbeschriftungen und horizontale Seitenbreite",
+    "passed": true,
+    "detail": "{'page': [390, 390], 'control': 1538.25, 'svgs': [{'w': 358, 'h': 156, 'overflow': []}, {'w': 358, 'h': 211, 'overflow': []}, {'w': 358, 'h': 211, 'overflow': []}, {'w': 358, 'h': 210, 'overflow': []}]}"
+  },
+  {
+    "name": "390x844: 12 Randfälle ohne abgeschnittene Beschriftungen",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "Keine externen Ressourcenabrufe",
+    "passed": true,
+    "detail": "['file:///workspace/scratch/e706dc0bfea3/sim08-html/simulation.html']"
+  },
+  {
+    "name": "Keine JS-Fehler, Konsolenwarnungen oder -fehler",
+    "passed": true,
+    "detail": "([], [])"
+  }
+]

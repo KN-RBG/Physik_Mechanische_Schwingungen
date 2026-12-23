@@ -1,0 +1,47 @@
+OK Start aus lokaler HTML-Datei bei offline Browser
+OK Startwerte und Anfangsbedingungen
+OK Einzelmodell und keine Näherungsauswahl
+OK Deutsche Anzeige, Dezimalkomma und echte Subskripte
+OK Anfangsdiagramm nur bis t=0
+OK Layout 1366×768: keine horizontale Überbreite, Bedienelemente und SVGs mit positiver Fläche
+OK Layout 1366×768: alle Bedienelemente ohne Scrollen
+OK Python-Parität: 63 Parameterkombinationen × 301 Zeitpunkte, 10 Zustandsgrößen
+PARITÄT {"cases": 63, "points": 18963, "period_error_s": 0.0, "errors": {"phi": 2.7755575615628914e-16, "phidot": 2.1094237467877974e-15, "s": 5.551115123125783e-16, "v": 1.3322676295501878e-15, "a": 2.7200464103316335e-15, "force": 1.6653345369377348e-15, "radial_g": 8.881784197001252e-16, "tension": 1.7763568394002505e-15, "Ekin": 5.273559366969494e-16, "Epot": 1.3322676295501878e-15}, "max_closure": 4.45501383179725e-15}
+OK Grenzfälle: 15°, Nullamplitude, Vorzeichen und Energie
+OK Numerische Winkelgrenzen, Formatierung, Parse
+OK Zeitbasis bei Tempoänderung, Pause und Stoppuhr
+OK Länge: Dezimalkomma und Regler synchron
+OK Masse synchron
+OK Winkelregler maximal 15°
+OK Winkel > 15° abgewiesen
+OK Negative Winkelamplitude abgewiesen
+OK Winkeleingabe im erlaubten Bereich
+OK Ungültige Zahl abgewiesen
+OK Kräftezerlegung ausgeblendet
+OK Kräftezerlegung wieder sichtbar
+OK Fadenspannung separat dargestellt
+OK Theorie ausblendbar
+OK Theorie exakt gekennzeichnet
+OK Zeitfenster geändert
+OK Wiedergabetempo synchron
+OK Stoppuhr zählt bei ruhender Bewegung nicht
+OK Zeitdiagramm schreitet fort und scrollt erst nach Zeitfenster
+OK Stoppuhr misst nur physikalische Simulationszeit
+OK Pause friert Zeit und Stoppuhr ein
+OK Stoppuhr unabhängig gestoppt
+OK Ungültige Schwingungszahl erkannt
+OK Gemessene Zeit durch N
+OK Stoppuhr Null
+OK Layout 1920×1080: keine horizontale Überbreite, Bedienelemente und SVGs mit positiver Fläche
+OK Layout 1920×1080: alle Bedienelemente ohne Scrollen
+OK Layout 1000×660: keine horizontale Überbreite, Bedienelemente und SVGs mit positiver Fläche
+OK Layout 1000×660: alle Bedienelemente ohne Scrollen
+OK Layout 390×844: keine horizontale Überbreite, Bedienelemente und SVGs mit positiver Fläche
+OK Layout 1366×768: keine horizontale Überbreite, Bedienelemente und SVGs mit positiver Fläche
+OK Layout 1366×768: alle Bedienelemente ohne Scrollen
+OK Parameteränderung setzt Versuch und Stoppuhr zurück
+OK Zurückspulen
+OK Nullamplitude ohne Stoppuhr und als Grenzwert gekennzeichnet
+OK Vollständiger Reset
+OK Keine externen Ressourcen oder JavaScript-Fehler
+RESULT 45/45

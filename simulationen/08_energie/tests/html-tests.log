@@ -1,0 +1,54 @@
+OK Offline-Start und vier Grafiken 
+OK Defaultparameter und Beginn 
+OK Keine Zukunftskurven, vollständige Ortskurven 
+OK Anfangswerte in Anzeige (Dezimalkomma, echte Indizes) 
+OK Python-Parität: 423 Fälle / 9 Werte max. absolute Abweichung 2.22e-16
+OK Energieerhaltung und Nichtnegativität 
+OK Ortsenergie exakt gleich Zeitenergie 
+OK Ortsbereich außerhalb Amplitude abgewiesen 
+OK Viertelperiode vollständig kinetisch / Halbperiode potenziell 
+OK Doppelter Energiefrequenz 
+OK Direkte Eingabe m 
+OK Direkte Eingabe D 
+OK Direkte Eingabe amp 
+OK Direkte Eingabe N 
+OK Direkte Eingabe speed 
+OK Regler synchronisiert m 
+OK Regler synchronisiert D 
+OK Regler synchronisiert amp 
+OK Regler synchronisiert N 
+OK Regler synchronisiert speed 
+OK Ungültige Eingabe m 
+OK Ungültige Eingabe D 
+OK Ungültige Eingabe amp 
+OK Ungültige Eingabe N 
+OK Ungültige Eingabe speed 
+OK Zeitregler stoppt und setzt Zeitpunkt 
+OK Energieverteilung in Viertelperiode 
+OK Zeitdiagramme werden fortschreitend gezeichnet 
+OK Fortschreitender Kurvenaufbau mit Zeitschieber 
+OK Kurven/Punkte ausgeblendet ep 
+OK Kurven/Punkte ausgeblendet ek 
+OK Kurven/Punkte ausgeblendet eg 
+OK Einzeln wieder eingeblendet 
+OK Tempoänderung pausiert: Phase erhalten 
+OK Parameteränderung stoppt und startet bei 0 
+OK Echte Browserwiedergabe und Pause sim=1.0888, browser clicks=1.0563
+OK Pause hält Zeit konstant 
+OK Tempoänderung bei laufender Animation erhält Phase und Laufzustand {'p': {'m': 0.6, 'D': 5, 'amp': 8, 'N': 4, 'speed': 0.5}, 't': 2.4433499999999757, 'running': True, 'vis': {'ep': True, 'ek': True, 'eg': True}, 'end': 8.706236948324245}
+OK Anfang stoppt und setzt Zeit 0 
+OK Start nach Ende beginnt neu 
+OK Automatisches Ende der Animation 
+OK Nullamplitude, keine Energie, Balken leer 
+OK Reset vollständig 
+OK 1920x1080: Grafikbeschriftungen und horizontale Seitenbreite {'page': [1920, 1920], 'control': 1075.796875, 'svgs': [{'w': 771, 'h': 303, 'overflow': []}, {'w': 948, 'h': 366, 'overflow': []}, {'w': 771, 'h': 366, 'overflow': []}, {'w': 948, 'h': 367, 'overflow': []}]}
+OK 1920x1080: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK 1366x768: Grafikbeschriftungen und horizontale Seitenbreite {'page': [1366, 1366], 'control': 757.1875, 'svgs': [{'w': 581, 'h': 180, 'overflow': []}, {'w': 715, 'h': 235, 'overflow': []}, {'w': 581, 'h': 235, 'overflow': []}, {'w': 715, 'h': 236, 'overflow': []}]}
+OK 1366x768: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK 1000x690: Grafikbeschriftungen und horizontale Seitenbreite {'page': [1000, 1000], 'control': 673.140625, 'svgs': [{'w': 416, 'h': 141, 'overflow': []}, {'w': 513, 'h': 196, 'overflow': []}, {'w': 416, 'h': 196, 'overflow': []}, {'w': 513, 'h': 197, 'overflow': []}]}
+OK 1000x690: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK 390x844: Grafikbeschriftungen und horizontale Seitenbreite {'page': [390, 390], 'control': 1538.25, 'svgs': [{'w': 358, 'h': 156, 'overflow': []}, {'w': 358, 'h': 211, 'overflow': []}, {'w': 358, 'h': 211, 'overflow': []}, {'w': 358, 'h': 210, 'overflow': []}]}
+OK 390x844: 12 Randfälle ohne abgeschnittene Beschriftungen []
+OK Keine externen Ressourcenabrufe ['file:///workspace/scratch/e706dc0bfea3/sim08-html/simulation.html']
+OK Keine JS-Fehler, Konsolenwarnungen oder -fehler ([], [])
+FINAL 53 / 53
