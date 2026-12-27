@@ -1,5 +1,15 @@
 # Physik_Mechanische_Schwingungen
 
+## Aktueller Bestands- und Prüfstand – 27.12.2026
+
+12 Angebote im öffentlichen Portal, davon 11 mit HTML. Technische Veröffentlichung, persönliche Freigabe und Unterrichtspraxistest sind getrennte Informationen. Die Beta-Hinweise gelten weiterhin; native Windows- und Unterrichtspraxistests wurden am 27.12. nicht durchgeführt. Offene Praxistests sind kein Nachweis eines Funktionsfehlers. Die Verbesserungspakete (18 HTML-DPR-Fassungen, Induktionsübersicht, Dokumentation) wurden am 27.12.2026 um 11:09 Uhr persönlich zur Veröffentlichung freigegeben. Die folgenden neuen Versionsstände werden mit diesem Release bereitgestellt; deren Live-Abnahme ist separat nach dem Deployment erforderlich.
+
+Einzelne Versionen, HTML- und Python-Ziele, persönliche Freigaben, bekannte Probleme und tatsächliche Tests: [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md).
+
+---
+
+**Frühere Entwicklungsdokumentation (historischer Stand; aktuelle Abweichungen siehe oben):**
+
 Physik Kursstufe JG1/JG2 – Simulationen zu den mechanischen Schwingungen gemäß Unterrichtsskript Kapitel 4.
 
 - [Projektplan](PROJEKTPLAN.md)
